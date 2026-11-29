@@ -248,6 +248,21 @@ term: moment of inertia = I | extensive
     ( ) two
     ( ) They are not joined
 
+- One axis at a time   @table.rel.axis
+  can: Move every variable of an equation along one axis of the table and say when the equation holds again.
+  bite: An equation of the table stays an equation when all its variables move together along one axis. Move p, m and v to the angular frame and p = m v becomes L = I ω. Move only one of them and what is left is not an equation of the table. Along the order axis the mass stays where it is: p = m v becomes F = m a.
+  figure: axis frame p = m v ;; axis frame F = m a ;; axis order p = m v ;; axis order L = I ω
+  ? choice: Every variable of F = m a moves to the angular frame. What does the equation become?
+    (x) τ = I α
+    ( ) τ = m α
+    ( ) L = I ω
+    ( ) F = I α
+  ? choice: p = m v moves one step up the order axis. What does it become?
+    (x) F = m a
+    ( ) L = I ω
+    ( ) F = I a
+    ( ) p = m a
+
 ### The three factors   @table.factors
     can: Name the factor that separates any two neighbors in the table.
     !! Unit 1 names two factors, time duration and inertia factor. The radius
@@ -291,6 +306,7 @@ term: moment of inertia = I | extensive
 - One step   @table.path.one
   can: Go from one variable to a neighbor with the single factor between them.
   bite: Find the two variables in the table. If they are neighbors, exactly one factor separates them, and the units tell you whether to multiply or divide.
+  figure: phrases {accelerate object at [3 m/s²] for [4 s]} ;; phrases {change velocity(the.object) by ? in [4 s]}
   links: @sf.idea.use
   ? numeric: {accelerate object at [a = 3 m/s² | 2..6 m/s²] for [t = 4 s | 2..5 s]} {change velocity(it) by ?}
     = a * t

@@ -613,8 +613,8 @@
 
 - The model walks the steps   @fr.roots.cline.tree
   can: Follow one word at a time from an everyday English sentence to its French, and reword either sentence phrase by phrase.
-  bite: Here the steps are not written by hand. The sentence is given once, as a tree, and the model climbs it: each verb to its rarer twin, then the nouns, then the small words, then the order of the phrases, and at last the French. The name of each step stands above the sentence. Under these, two sentences are drawn phrase by phrase in both languages: point at a phrase and scroll to hear the other ways to say that phrase alone.
-  figure: cline {look 3f at the.star} ;; cline {wait 1p for the.teacher} ;; cline {look 1s at the.door(the.house)} ;; cline {give 3f the.book to the.student} ;; phrases {melt the.sun the.ice} ;; phrases {change velocity(the.object) by ? in [4 s]}
+  bite: Here the steps are not written by hand. The sentence is given once, as a tree, and the model climbs it: each verb to its rarer twin, then the nouns, then the small words, then the order of the phrases, and at last the French. The name of each step stands above the sentence. In the first two sentences nothing is in a fixed order: each phrase climbs on its own when you scroll on it, and a phrase pushed past its last rung carries the whole sentence across into French. Under these, two sentences are drawn phrase by phrase in both languages: point at a phrase and scroll to hear the other ways to say that phrase alone.
+  figure: cline free {wait 1p for the.teacher} ;; cline free {look 1s at the.door(the.house)} ;; cline {look 3f at the.star} ;; cline {look 1s at the.door(the.house)} ;; cline {give 3f the.book to the.student} ;; phrases {melt the.sun the.ice} ;; phrases {change velocity(the.object) by ? in [4 s]}
   ? choice: "I regard the portal of the mansion" is odd English. Why is it worth saying once?
     (x) Each of its words sits where the French word sits: je regarde la porte de la maison
     ( ) It is the usual way to say it in formal English
