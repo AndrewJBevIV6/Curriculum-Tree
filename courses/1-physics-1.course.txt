@@ -233,6 +233,21 @@ term: moment of inertia = I | extensive
     | angular, intensive, order two?     = angular acceleration
     | path, extensive, order two?        = force
 
+- Any two variables, one equation   @table.rel.pair
+  can: Write the equation that joins any two variables of the table.
+  bite: Any two variables of the table are joined by an equation, and the table says which. Neighbors are one step apart: a time step, a frame step or an inertia step. Variables farther apart are joined by one step inside another. Force and velocity are two steps apart, so their equation has two layers: F = m Δv/Δt.
+  figure: table pair
+  ? choice: Force and velocity are two steps apart in the table. Which equation joins them?
+    (x) F = m Δv/Δt
+    ( ) F = m v
+    ( ) F = Δv/Δt
+    ( ) F = m v Δt
+  ? choice: How many steps apart are torque and path velocity?
+    (x) three: a time step, a frame step and an inertia step
+    ( ) one
+    ( ) two
+    ( ) They are not joined
+
 ### The three factors   @table.factors
     can: Name the factor that separates any two neighbors in the table.
     !! Unit 1 names two factors, time duration and inertia factor. The radius

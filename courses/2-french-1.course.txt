@@ -611,6 +611,16 @@
     ( ) It needs "pour" before its object
     ( ) It is not related to any English word
 
+- The model walks the steps   @fr.roots.cline.tree
+  can: Follow one word at a time from an everyday English sentence to its French, and reword either sentence phrase by phrase.
+  bite: Here the steps are not written by hand. The sentence is given once, as a tree, and the model climbs it: each verb to its rarer twin, then the nouns, then the small words, then the order of the phrases, and at last the French. The name of each step stands above the sentence. Under these, two sentences are drawn phrase by phrase in both languages: point at a phrase and scroll to hear the other ways to say that phrase alone.
+  figure: cline {look 3f at the.star} ;; cline {wait 1p for the.teacher} ;; cline {look 1s at the.door(the.house)} ;; cline {give 3f the.book to the.student} ;; phrases {melt the.sun the.ice} ;; phrases {change velocity(the.object) by ? in [4 s]}
+  ? choice: "I regard the portal of the mansion" is odd English. Why is it worth saying once?
+    (x) Each of its words sits where the French word sits: je regarde la porte de la maison
+    ( ) It is the usual way to say it in formal English
+    ( ) French speakers say it that way in English
+    ( ) It shows that French has no word for "door"
+
 ### Greek in both languages   @fr.roots.greek
     can: Recognize a word of Greek origin and its Latin counterpart.
 
