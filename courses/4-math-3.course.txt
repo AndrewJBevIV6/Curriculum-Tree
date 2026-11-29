@@ -33,7 +33,7 @@
 - A ratio belongs to the angle   @m3.trig.ratio.same
   can: Explain why a ratio of sides depends only on the angle.
   bite: Scale a right triangle up or down and every side grows by the same factor, so the ratio of any two sides does not change. The ratio depends on the angle and on nothing else. That is why a ratio object can be dragged larger or smaller, or carried anywhere in a layout, and still show the same number.
-  ? choice: A ratio object is scrolled to three times its size. What happens to the number it shows?
+  ? choice: A ratio object is scrolled to three times its size. {happen ? to "the number it shows"}
     (x) it stays the same
     ( ) it triples
     ( ) it becomes a third
@@ -413,7 +413,7 @@
 - Independent and dependent choices   @m3.count.slot.fill
   can: Count the ways to fill slots with and without repetition.
   bite: Fill slots one at a time and multiply the number of choices at each. If items can be repeated, every slot has the same choices and the choices are independent: 5 items in 4 slots gives $5 \cdot 5 \cdot 5 \cdot 5 = 5^4$. If an item is used up when chosen, each slot has one choice fewer than the last and the choices depend on each other: 7 items in 5 slots gives $7 \cdot 6 \cdot 5 \cdot 4 \cdot 3$, a factorial cut short.
-  ? numeric: Five items fill four slots, and items can be repeated. How many ways?
+  ? numeric: {fill five.item+ four.slot+} Items can be repeated. How many ways?
     = 625
   ? numeric: [n = 7 | 6 | 8] items fill [k = 5 | 3 | 4] slots, and an item is used up once chosen. How many ways?
     = fact(n) / fact(n - k)
@@ -549,11 +549,11 @@
   bite: In $(A + B + C + D)^5$ each of the five factors contributes one of four letters. A term such as $A^2BCD$ has a polynomial coefficient, the factorial of the total over the factorial of every category: $\frac{5!}{2!\,1!\,1!\,1!}$, a mapping of five factors onto letters with those degrees. A polynomial coefficient is also a product of binomial coefficients, one for each split of a nested two-way tree. Open the one in the figure. The distinct terms are all the ways to share 5 among four exponents, which are the lattice points of a tetrahedron: $\frac{8!}{5!\,3!} = 56$ of them.
   figure: coef 2 1 1 1
   links: @m3.count.slot.map @m3.simplex.lattice.shape
-  ? numeric: How many distinct terms does $(A + B + C + D)^5$ have after like terms are collected?
+  ? numeric: {have:-p "$(A + B + C + D)^5$" ?#distinct.term+ ~"after like terms are collected"}
     = 56
   ? numeric: What is the coefficient of $A^2BCD$ in $(A + B + C + D)^5$?
     = 60
-  ? numeric: How many distinct terms does $(A + B + C)^4$ have?
+  ? numeric: {have:-p "$(A + B + C)^4$" ?#distinct.term+}
     = 15
     why: Share 4 among three exponents: a triangle of lattice points, $\frac{6!}{4!\,2!}$.
   ? numeric: What is the coefficient of $A^2B^2$ in $(A + B + C)^4$?
@@ -625,14 +625,14 @@
 - Dice   @m3.simplex.lattice.dice
   can: Count the ways to roll a given total without listing them.
   bite: How many ways can 3 dice total 8? Take one pip off each die, so each shows 0 to 5 and the total is 5. Now you are spreading 5 pips over 3 dice: lattice points on a triangle, $\binom{5+2}{2} = 21$. The general count for spreading $s$ pips over $d$ dice is $\binom{s+d-1}{d-1}$. It is exact as long as no die would need more than 5 extra pips. When some could, subtract the arrangements where a die overflows.
-  ? numeric: In how many ways can 3 dice total 8? Order matters.
+  ? numeric: {total.can 3.die+ "8" in ?#way+} Order matters.
     = 21
-  ? numeric: In how many ways can 4 dice total 9?
+  ? numeric: {total.can 4.die+ "9" in ?#way+}
     = 56
     why: Spread 5 extra pips over 4 dice: $\binom{8}{3}$.
-  ? numeric: In how many ways can 2 dice total 7?
+  ? numeric: {total.can 2.die+ "7" in ?#way+}
     = 6
-  ? numeric: In how many ways can 6 dice total 24?
+  ? numeric: {total.can 6.die+ "24" in ?#way+}
     = 3431
     why: Spread 18 extra pips over 6 dice, $\binom{23}{5} = 33649$, then correct for dice above 5 extra: subtract $6\binom{17}{5}$, add back $15\binom{11}{5}$, subtract $20\binom{5}{5}$. That is 33649 − 37128 + 6930 − 20.
 
@@ -648,12 +648,12 @@
     | place 3      = 6
     | place 4      = 3
     | place 5      = 1
-  ? choice: Why does each layer of the table have fewer cells than the one before?
+  ? choice: {have:-p "each layer of the table" "fewer cells than the one before" ?why}
     (x) moving the first B along by one leaves one place fewer for the others
     ( ) the letters run out
     ( ) later arrangements repeat earlier ones
     ( ) the table is cut off to save space
-  ? numeric: How many arrangements does AAAAABB have? Its table is a single triangle.
+  ? numeric: {have:-p "AAAAABB" ?#arrangement+} Its table is a single triangle.
     = 21
 
 - Tabulating three letters   @m3.simplex.lattice.tab3

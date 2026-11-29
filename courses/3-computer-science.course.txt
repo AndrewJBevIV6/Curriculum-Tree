@@ -161,7 +161,7 @@
   ? numeric: $2^{28}$ is closest to which of these when written in scientific notation: give the power of ten. (For example, for 4.29e9 answer 9.)
     = 8
     why: $2^{28} = 2^{30} / 4$, about a billion over four: 2.68e8.
-  ? choice: A lock has 28 switches, each up or down. How many settings are there?
+  ? choice: A lock has 28 switches, each up or down. {have:-p the.lock ?#setting+}
     (x) about 2.68e8
     ( ) 2e28
     ( ) 56
@@ -171,12 +171,12 @@
 - Address space   @cs.data.pow.addr
   can: Find how many bytes a machine can address from the width of its addresses.
   bite: An address is a number that names one byte of memory. If addresses are 32 bits wide there are $2^{32}$ of them, so the machine can name $2^{32}$ bytes: about 4.29 billion bytes, 4 gibibytes.
-  ? numeric: A byte-addressed machine has 32-bit addresses. How many bytes can it address?
+  ? numeric: A byte-addressed machine has 32-bit addresses. {address.can:-p it ?#byte+}
     = 4294967296
     = 4.29e9
     ~ 2e32 :: That entry means 2 × 10^32. Work out 2^32.
     why: 2^32 addresses, one byte each: about 4.29 billion.
-  ? numeric: Addresses are 16 bits wide. How many bytes can be addressed?
+  ? numeric: Addresses are 16 bits wide. {address.can:-p the.machine ?#byte+}
     = 65536
 
 ## The machine   @cs.mach
@@ -189,7 +189,7 @@
 - The contract   @cs.mach.isa.def
   can: Describe the instruction set architecture as the contract between hardware and software.
   bite: The instruction set architecture, or ISA, is what software can count on: the instructions, the registers, how instructions are encoded, and how memory behaves. How fast the clock runs, how many pipeline stages there are and how big the caches are belong to one particular chip, not to the contract. RISC-V is a load/store architecture: only load and store instructions touch memory, and all arithmetic happens between registers.
-  ? choice: What does an instruction set architecture specify?
+  ? choice: {specify a.instruction.set.architecture ?}
     (x) The contract software sees: instructions, registers, encodings, and memory behaviour
     ( ) The clock speed
     ( ) How many pipeline stages the processor has
@@ -261,7 +261,7 @@
 - Caches   @cs.mach.mem.cache
   can: Explain locality and compute an average access time and a cache capacity.
   bite: A cache is a small fast memory that keeps recently used data close. It works because programs reuse what they just used (temporal locality) and use what sits next to it (spatial locality). The average access time is the hit time, which every access pays, plus the miss rate times the miss penalty, which only the misses pay. A cache's capacity is sets × ways per set × bytes per block.
-  ? choice: Why do caches work at all?
+  ? choice: {work cache+ ?why ~"at all"}
     ( ) Compilers copy the whole program into the cache
     (x) Programs reuse recent data (temporal locality) and touch nearby data (spatial locality)
     ( ) Caches are larger than main memory
@@ -379,7 +379,7 @@
 - Halving   @cs.alg.search.bin
   can: Count the comparisons a binary search makes.
   bite: If the list is sorted, look at the middle item. It tells you which half the target is in, and the other half is discarded. Each comparison halves what is left, so $N$ items take about $\log_2 N$ comparisons. A million is about $2^{20}$, so a million sorted items take about 20 comparisons.
-  ? numeric: Worst case, about how many comparisons does binary search need over 1 000 000 sorted items?
+  ? numeric: Binary search runs over 1 000 000 sorted items. {need:-p it ?#comparison+ ~"at most"} Round to a whole number.
     = 20
     = 19.93
     ~ 1000000 :: That is a linear search. Each comparison of a binary search halves what is left.
@@ -395,7 +395,7 @@
     ( ) short
     ( ) made of numbers
     ( ) stored twice
-  ? choice: A sorted list doubles in length. How many more comparisons does binary search need?
+  ? choice: A sorted list doubles in length. {need:-p "binary search" ?#more.comparison+}
     (x) one more
     ( ) twice as many
     ( ) the same number
@@ -434,7 +434,7 @@
     ( ) a million
     ( ) a trillion
     ( ) twenty
-  ? choice: Why is merging two sorted halves quick?
+  ? choice: {be "merging two sorted halves" "quick" ?why}
     (x) only the front items of the two halves ever need comparing
     ( ) the halves are already in one list
     ( ) no comparisons are needed
@@ -516,7 +516,7 @@
 - WebSockets   @cs.net.live.ws
   can: Explain why a live app uses a WebSocket and how the connection starts.
   bite: In plain HTTP the server can only answer. A WebSocket starts life as an ordinary HTTP request that asks to upgrade; the server agrees with status 101, and from then on the connection stays open and either side can send whole messages at any time. A chat server's job is then to forward each message to the other sockets in the same room. A page served over https must use wss.
-  ? choice: Why is plain HTTP awkward for a live chat?
+  ? choice: {be "plain HTTP" "awkward for a live chat" ?why}
     ( ) HTTP connections are always encrypted
     ( ) HTTP has no status codes
     ( ) HTTP cannot carry text
@@ -526,7 +526,7 @@
     ( ) A POST request with a JSON body
     ( ) A UDP packet to the server
     ( ) A raw TCP connection on port 9000
-  ? typed: Which HTTP status code does the server send to accept the upgrade?
+  ? typed: {send the.server ?HTTP.status.code ~"to accept the upgrade"}
     = 101
   ? choice: Compared with raw TCP, a WebSocket delivers:
     ( ) Unordered datagrams
@@ -678,7 +678,7 @@
     ( ) Your browser told it
     ( ) Your email provider shared it
     (x) The link in your email carried a token or the encoded address, so the kit knew which recipient was clicking
-  ? choice: Why does each email carry its own unique link token instead of one shared link?
+  ? choice: {carry:-p each.email "its own unique link token" ?why ~"instead of one shared link"}
     (x) The kit can track who clicked, pre-fill details, and refuse or expire a link once a scanner has visited it
     ( ) It makes the email shorter
     ( ) Email servers require unique links
@@ -744,7 +744,7 @@
 - Sender checks   @cs.ph.mail.auth
   can: Match each email mechanism to what it checks.
   bite: Three mechanisms check where a message came from, and all three are about domains. SPF is a list, published in DNS, of the servers allowed to send for a domain. DKIM is a signature over the message that anyone can check with a key published in DNS. DMARC asks whether the domain you see in the From line agrees with what SPF or DKIM vouched for. None of them checks the display name, which is free text. And a message from a stolen account passes all of them, because it really did come from that domain.
-  ? choice: The invitation comes from your friend's real Gmail account, so it passes the sender checks (SPF, DKIM, DMARC). {prove the.check+ ?}
+  ? choice: The invitation comes from your friend's real Gmail account, so it passes the sender checks (SPF, DKIM, DMARC). {prove those.check+ ? ~really}
     (x) The mail came from a server allowed to send for that domain, so it is not forged, though the account itself may be stolen
     ( ) The sender is honest
     ( ) Nothing at all
@@ -794,7 +794,7 @@
     ~ evite.com.rsvp-view.zonetide.vu :: That is the whole host name. Which part of it was registered?
     ~ view.zonetide.vu :: That still includes part of a subdomain label. Which name was registered?
     why: Read the host name from the right: vu is the top-level domain, and zonetide.vu is the name somebody registered. Everything to its left is theirs to make up.
-  ? choice: Why does the scammer write evite.com at the left end of that address?
+  ? choice: {write:-p the.scammer "evite.com" at "the left end of that address" ?why}
     (x) People read a web address from the left, so a familiar name there looks right; but ownership is read from the right
     ( ) Evite allows it
     ( ) It is required by DNS
@@ -847,7 +847,7 @@
     (x) Automated domain validation (ACME): prove control of the domain by serving a token or adding a DNS record; no identity is checked
     ( ) They can't; new domains have no certificates
     ( ) By paying a certificate authority to vouch for them
-  ? choice: {record "a public Certificate Transparency log" "every publicly trusted certificate"} How can defenders use that against this scheme?
+  ? choice: {record "a public Certificate Transparency log" "every publicly trusted certificate"} {use.can:-p defender+ that ?how against this.scheme}
     ( ) Read the scammers' traffic
     ( ) Revoke all .vu certificates
     (x) Watch the logs for new certificates on lookalike names, and block those domains before the emails go out
@@ -936,7 +936,7 @@
 - Chains and patches   @cs.ph.exploit.chain
   can: Explain why attacks need several bugs and why updating quickly matters.
   bite: One bug is usually not enough: the first gives control only inside the sandbox, and a second is needed to get out. A patch closes a bug and also reveals where it was, so machines that have not updated are briefly at greater risk. An unknown bug, a zero-day, loses its value once it is seen in the wild, which is why such bugs are not spent on mass email.
-  ? choice: Why does a working browser attack usually need a chain of two or more bugs?
+  ? choice: {need:-p a.working.browser.attack "a chain of two or more bugs" ?why ~usually}
     ( ) Each bug works only on alternate days
     ( ) Browsers require two clicks
     (x) The first bug gives code execution only inside the renderer's sandbox; a second bug (a sandbox escape) is needed to reach the rest of the system
@@ -1082,7 +1082,7 @@
     | 8       = 3
     | 64      = 6
     | 1024    = 10
-  ? numeric: A card is drawn from 32 equally likely cards. How many bits does naming the card carry?
+  ? numeric: A card is drawn from 32 equally likely cards. {carry:-p "naming the card" ?#bit+}
     = 5
 
 - Surprise   @cs.info.bits.surprise
@@ -1093,7 +1093,7 @@
     | $\tfrac14$      = 2
     | $\tfrac18$      = 3
     | 1               = 0
-  ? choice: Which report carries the most information?
+  ? choice: {carry ?report "the most information"}
     (x) "it snowed in Bogalusa in July"
     ( ) "it was hot in Bogalusa in July"
     ( ) "the sun rose this morning"
@@ -1105,7 +1105,7 @@
 - Short codes for common things   @cs.info.comp.freq
   can: Explain why frequent symbols get short codes.
   bite: Compression gives short codes to what shows up often and long codes to what shows up rarely. On average the message gets shorter. Morse code does this: E, the most common letter in English, is a single dot. No code can be made uniquely readable if one symbol's code is the beginning of another's, so the codes are chosen with that in mind.
-  ? choice: In a good code for English text, which letter should get the shortest code?
+  ? choice: Take a good code for English text. {get.should:-p ?letter the.shortest.code}
     (x) e
     ( ) q
     ( ) z
@@ -1190,7 +1190,7 @@
     ( ) 3
     ( ) 2 and then 3
     why: The first condition is false, the second is true, and the chain stops there.
-  ? choice: In a chain of `if … else if … else`, how many of the blocks run?
+  ? choice: Take a chain of `if … else if … else`. {run ?#block+}
     (x) exactly one
     ( ) every block whose condition is true
     ( ) at least two
