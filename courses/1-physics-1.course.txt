@@ -151,6 +151,7 @@ term: moment of inertia = I | extensive
 - Momentum and angular momentum   @table.vars.mom
   can: Say what momentum p and angular momentum L measure and in what units.
   bite: Momentum p is velocity with the inertia factor counted in: mass times velocity, kg m/s. Angular momentum L is the same for turning: moment of inertia times angular velocity, kg m²/s. Two objects at one velocity share that velocity, and the heavier one has more momentum.
+  figure: tiles [4 kg] [3 m/s] [17 kg m²] [2 s⁻¹]
   ? numeric: What is the momentum of a [m = 4 kg | 2..9 kg] object moving at [v = 3 m/s | 2..8 m/s]?
     = m * v
     why: {[m] :: inertia factor} × {[v] :: velocity}.

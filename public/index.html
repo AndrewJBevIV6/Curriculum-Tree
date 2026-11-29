@@ -162,6 +162,8 @@ main { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; }
 .u { cursor: pointer; } .u .ut { display: none; } .u.open .us { display: none; } .u.open .ut { display: inline; } .wd { display: inline-block; }
 .linkbtn { border: 0; background: none; padding: 0; font: inherit; font-weight: 400; color: var(--muted); text-decoration: underline; cursor: pointer; }
 .figwrap.frfig { display: grid; gap: 8px; justify-items: start; }
+.figwrap.clinefig { display: grid; gap: 8px; justify-items: start; cursor: ns-resize; outline: none; margin: 10px 0; } .clineline { font-size: 1.35rem; line-height: 2.1; display: flex; flex-wrap: wrap; gap: 6px; } .clineseg { padding: 1px 10px; border-radius: 9px; background: hsl(178 45% 50% / .13); box-shadow: inset 0 0 0 1.2px hsl(178 40% 45% / .35); } .clineline.fr .clineseg { background: hsl(268 60% 55% / .13); box-shadow: inset 0 0 0 1.2px hsl(268 45% 50% / .4); } .clineseg.new { animation: clinenew .7s ease-out; } @keyframes clinenew { from { background: hsl(45 95% 60% / .7); } } .clinenote { min-height: 1.4em; } .clinepips { display: inline-flex; gap: 6px; cursor: pointer; padding: 4px 0; } .clinepips i { width: 9px; height: 9px; border-radius: 3px; background: var(--line); } .clinepips i.fr { box-shadow: inset 0 0 0 1.5px hsl(268 45% 50%); } .clinepips i.on { background: hsl(178 45% 40%); } .clinepips i.fr.on { background: hsl(268 50% 50%); }
+.calc.expo > summary { color: var(--ink); }
 .frline { font-size: 1.5rem; line-height: 1.9; } .frw { border-bottom: 2px solid transparent; border-radius: 4px; padding: 0 1px; cursor: default; transition: background .15s; }
 .frw:hover { background: hsl(var(--h, 230) 70% 50% / .1); } .frw.fused { border-bottom: 2px dotted hsl(var(--h, 230) 45% 50% / .7); } .frw.apart { border: 1.5px solid hsl(var(--h, 230) 45% 50% / .6); padding: 0 5px; }
 .frw i { font-style: normal; } .frw i.mute { opacity: .38; } .frw i.graph { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; } .frw i.relic, .frw i.as { text-decoration: underline dotted; text-underline-offset: 4px; } .frw i.snd { font-weight: 700; }
@@ -275,7 +277,7 @@ button.st-leaf { cursor: pointer; } .st-leaf.st-A { background: hsl(212 85% 60% 
 .polynew { animation: polyin .45s ease-out both; } @keyframes polyin { from { opacity: 0; } } @media (prefers-reduced-motion: reduce) { .polynew { animation: none; } }
 .polylab { font: 650 15px var(--font); } .polylab.it { font: italic 600 18px var(--math); } .polylab.small { font-size: 11.5px; } .polylab.iso, .polyfam .iso, .polystmt b.iso { fill: hsl(212 70% 40%); color: hsl(212 70% 40%); } .polylab.rt, .polyfam .rt, .polystmt b.rt { fill: hsl(28 85% 36%); color: hsl(28 85% 36%); } .polylab.apo { fill: hsl(150 50% 28%); }
 .polymark { stroke-width: 2.2; stroke-linecap: round; } .polymark.iso, .polyarc.iso { stroke: hsl(212 70% 46%); } .polymark.rt, .polyarc.rt { stroke: hsl(28 85% 42%); } .polyarc { fill: none; stroke-width: 1.8; }
-.polystmt { font-size: 1.08rem; min-height: 5.6em; max-width: 36em; line-height: 1.85; } .ptile { display: inline-block; padding: 3px 7px; border-radius: 9px; } .ptile.rt { background: hsl(28 85% 89%); box-shadow: inset 0 0 0 1.2px hsl(28 70% 62%); } .ptile.iso { background: hsl(212 80% 91%); box-shadow: inset 0 0 0 1.2px hsl(212 60% 68%); } .ptile:has(.ptile) { padding: 6px 9px; border-radius: 12px; } .ptile:has(.ptile .ptile) { padding: 9px 11px; } .polystep { font: 700 .78rem var(--font); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; } .polyfam { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .82rem; } .polyfam span { opacity: .6; } .polyfam span.on { opacity: 1; } .polyfam span > i:first-child { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; background: currentColor; } .polyfam i.it { font-family: var(--math); }
+.polystmt { font-size: 1.08rem; min-height: 5.6em; max-width: 36em; line-height: 1.85; } .ptile { display: inline-block; padding: 3px 7px; border-radius: 9px; } .ptile.rt { background: hsl(28 85% 89%); box-shadow: inset 0 0 0 1.2px hsl(28 70% 62%); } .ptile.iso { background: hsl(212 80% 91%); box-shadow: inset 0 0 0 1.2px hsl(212 60% 68%); } .ptile.fn { background: var(--paper); box-shadow: inset 0 0 0 1.2px hsl(220 10% 66%); } .ptile:has(.ptile) { padding: 6px 9px; border-radius: 12px; } .ptile:has(.ptile .ptile) { padding: 9px 11px; } .polystep { font: 700 .78rem var(--font); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; } .polyfam { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .82rem; } .polyfam span { opacity: .6; } .polyfam span.on { opacity: 1; } .polyfam span > i:first-child { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; background: currentColor; } .polyfam i.it { font-family: var(--math); }
 .btn.hextint { background: hsl(var(--h) 70% 91%); border-color: hsl(var(--h) 45% 72%); color: hsl(var(--h) 45% 24%); } .hexring { border: 1px solid color-mix(in srgb, currentColor 28%, transparent); background: color-mix(in srgb, currentColor 7%, transparent); border-radius: 7px; cursor: ns-resize; padding: 2px 5px; display: inline-block; } .hexring:hover { border-color: color-mix(in srgb, currentColor 60%, transparent); }
 .hexl { background: hsl(235 70% 90%); border-radius: 9px; padding: 3px 6px; display: inline-block; } .hexg:has(.hexl) { padding: 7px 10px 9px; border-radius: 12px; } .hexl:has(.hexg) { padding: 5px 8px; border-radius: 12px; } .cpow { font: 600 .68rem var(--font); color: var(--muted); border: 1px dashed var(--line); border-radius: 6px; padding: 1px 4px; margin-left: 4px; cursor: pointer; } .cbox.pw > .cpow { color: var(--ink); border-style: solid; border-color: var(--ink); }
 .ring.long { display: inline; overflow: visible; -webkit-box-decoration-break: slice; box-decoration-break: slice; padding: 1px 7px 2px; line-height: 1.7; } .ring.long .rg { display: inline; } .ring.long .rl { display: inline; margin-left: 6px; vertical-align: 1px; }
@@ -3667,7 +3669,7 @@ if (typeof document !== 'undefined') (() => {
   const WORD = { ok: 'Mastered', no: 'Not yet mastered' };
   // Development aid: nodes whose features are new or changed in the current pass. Each gets a small arrow off the left end of its
   // title card, and so does every node on the way down to it. Reset this list at the start of each pass.
-  const FRESH = ['@m3.trig.use.poly', '@fr.sounds.vowels.hold', '@cs.mach.mem.cache', '@cs.alg.search.bin', '@cs.alg.grow.sort', '@cs.net.live.ws', '@cs.ph.social.kit', '@cs.ph.link.domain', '@cs.ph.exploit.chain', '@cs.info.bits.surprise', '@cs.info.comp.freq', '@cs.ph.infra.cert', '@m3.trig.ratio.same', '@m3.simplex.lattice.dice', '@m3.simplex.lattice.tab'];
+  const FRESH = ['@m3.trig.use.poly', '@table.vars.mom', '@fr.roots.cline.walk'];
   const prefs = { auto: false, save: () => {} };   // set from saved state when a course starts
 
   // ---------- rich text: [boxed givens], {term :: note}, $maths$ ----------
@@ -3834,7 +3836,7 @@ if (typeof document !== 'undefined') (() => {
         else z += '<line class="polymark rt" x1="' + ax + '" y1="' + (by + 10) + '" x2="' + BR[0].toFixed(1) + '" y2="' + (by + 10) + '"/>' + T(ax + w / 2, by + 32, '<tspan font-style="italic">L</tspan>/2', 'rt big') + arc(Math.PI / 2 - h, Math.PI / 2, ar, 'rt') + T(ax + 8, ay - 10, HALF[unit], 'rt', 'start');
         if (dq >= 3) z += T(ax - 8, ay + H * 0.6, dq === 3 ? 'apothem' : '<tspan font-style="italic">a</tspan>', 'apo', 'end');
         zoom.innerHTML = z + '</svg>'; }
-      const hd = 180 / n, cot = 1 / Math.tan(h), f = x => String(parseFloat(x.toFixed(3))), A = SI('\\tfrac12\\,' + PW(RING(TF[unit]))), CT = '(\\cot ' + A + ')';   // the half angle keeps its tiles wherever it stands
+      const hd = 180 / n, cot = 1 / Math.tan(h), f = x => String(parseFloat(x.toFixed(3))), A = SI('\\tfrac12\\,' + PW(RING(TF[unit]))), CT = '\\htmlClass{ptile fn}{\\cot\\,' + A + '}';   // a container tile needs no parentheses round its one child:   // the half angle keeps its tiles wherever it stands
       const val = d => (unit === 0 ? ' = ' + f(d) + '^\\circ' : unit === 1 ? ' \\approx ' + f(d * Math.PI / 180) : '');
       const AREA = '\\tfrac12\\left(\\tfrac{L}{2}\\right)^{2}' + CT;
       const lines = [
@@ -4491,7 +4493,21 @@ if (typeof document !== 'undefined') (() => {
     line.lang = 'fr'; draw(); el.append(line, sib, way, note, bar);
     return { el };
   };
-  const makeFigure = spec => { const s = String(spec || '').trim(); return /^polygon/.test(s) ? polygonFigure(s) : /^arcs/.test(s) ? arcsFigure(s) : /^tabulate/.test(s) ? tabulateFigure(s) : /^hexagon/.test(s) ? hexagonFigure() : /^structure/.test(s) ? structureFigure(s) : /^coef/.test(s) ? coefFigure(s) : /^wrap/.test(s) ? wrapFigure() : /^french/.test(s) ? frenchFigure(s) : /^vowels/.test(s) ? vowelFigure() : /^table/.test(s) ? tableFigure(s) : /^rings/.test(s) ? pulleyFigure(s) : /^roll/.test(s) ? rollFigure(s) : /^spin/.test(s) ? spinFigure(s) : /^components/.test(s) ? componentsFigure(s) : null; };
+  // figure: cline seg | seg | seg :: note > seg | seg | seg :: note > ... The segments line up from step to step; the last step is the French.
+  // English moves toward French one attested word at a time; French never moves toward English, so the crossing (the "glossocline")
+  // is the last step alone.
+  const clineFigure = spec => {
+    const steps = spec.replace(/^cline\s*/, '').split(/\s+>\s+/).map(x => { const [body, note] = x.split(/\s+::\s+/); return { segs: body.split(/\s+\|\s+/), note: note || '' }; }), LAST = steps.length - 1;
+    const el = $('div', 'figwrap clinefig'), line = $('div', 'clineline'), note = $('div', 'quiet clinenote'), pips = $('span', 'clinepips'); let q = 0, was = 0;
+    const draw = () => { const st = steps[q], pv = steps[was]; line.lang = q === LAST ? 'fr' : 'en'; line.classList.toggle('fr', q === LAST);
+      line.replaceChildren(...st.segs.map((t, i) => { const g = $('span', 'clineseg' + (q !== was && pv.segs[i] !== t ? ' new' : '')); g.textContent = t; return g; }));
+      note.textContent = st.note; pips.innerHTML = steps.map((_, i) => '<i class="' + (i === q ? 'on' : '') + (i === LAST ? ' fr' : '') + '"></i>').join(''); was = q; };
+    el.addEventListener('wheel', ev => { eat(ev); const d = notch(el, ev), to = Math.max(0, Math.min(LAST, q + d)); if (to !== q) { q = to; draw(); } }, { passive: false });
+    pips.onclick = () => { q = q === LAST ? 0 : q + 1; draw(); }; pips.title = 'Scroll on the sentence, or click here, for the next step';
+    el.tabIndex = 0; el.addEventListener('keydown', ev => { const d = ev.key === 'ArrowRight' || ev.key === 'ArrowDown' ? 1 : ev.key === 'ArrowLeft' || ev.key === 'ArrowUp' ? -1 : 0; if (!d) return; ev.preventDefault(); q = Math.max(0, Math.min(LAST, q + d)); draw(); });
+    el.append(line, note, pips); draw(); return { el };
+  };
+  const makeFigure = spec => { const s = String(spec || '').trim(); return /^cline/.test(s) ? clineFigure(s) : /^tiles/.test(s) ? (() => { const t = calcTool({ prompt: s }, true); return t ? { el: t } : null; })() : /^polygon/.test(s) ? polygonFigure(s) : /^arcs/.test(s) ? arcsFigure(s) : /^tabulate/.test(s) ? tabulateFigure(s) : /^hexagon/.test(s) ? hexagonFigure() : /^structure/.test(s) ? structureFigure(s) : /^coef/.test(s) ? coefFigure(s) : /^wrap/.test(s) ? wrapFigure() : /^french/.test(s) ? frenchFigure(s) : /^vowels/.test(s) ? vowelFigure() : /^table/.test(s) ? tableFigure(s) : /^rings/.test(s) ? pulleyFigure(s) : /^roll/.test(s) ? rollFigure(s) : /^spin/.test(s) ? spinFigure(s) : /^components/.test(s) ? componentsFigure(s) : null; };
 
   // ---------- answer fields ----------
   // units: a list of answer units to offer as buttons. The first is preselected and marked recommended.
@@ -4574,12 +4590,13 @@ if (typeof document !== 'undefined') (() => {
   // powers. Beside it, a calculator screen shows the line to type and the keys to press, so the structure built by
   // hand here is one the student can reproduce on a real calculator. It never fills in the answer.
   let calcModel = 'TI-84'; try { const m = localStorage.getItem('ct.calc'); if (m === 'TI-30X IIS') calcModel = m; } catch (e) { /* private mode */ }
-  const calcTool = it => {
+  const calcTool = (it, expo) => {
     const seen = new Set(), tiles = []; String(it.prompt).replace(/\[([^\[\]=|]+)\]/g, (_, x) => { const q = Core.parseQ(x.trim()); if (q && !q.vec && isFinite(q.num) && !seen.has(x.trim())) { seen.add(x.trim()); tiles.push({ text: x.trim(), num: q.num, unit: q.unit || '' }); } return _; });
     if (tiles.length < 2) return null;
+    let mdl = expo ? 'No keys' : calcModel;   // an exposition opens with no calculator input: there the tiles are the point
     // Constants sit in the tray beside the givens: a bare 2 (for halves and doubles), π, and g when the problem does not already give it.
     const consts = [{ text: '2', num: 2, unit: '', c: 1 }, { text: 'π', num: Math.PI, unit: '', c: 1, pi: 1 }].concat(tiles.some(t => t.num === 9.8) ? [] : [{ text: 'g = 9.8 m/s²', num: 9.8, unit: 'm/s²', c: 1 }], [{ text: 'G = 6.67×10⁻¹¹ N m²/kg²', num: 6.67e-11, unit: 'N m²/kg²', c: 1 }, { text: 'k = 8.99×10⁹ N m²/C²', num: 8.99e9, unit: 'N m²/C²', c: 1 }]);
-    const el = $('details', 'calc', '<summary>Work it out with tiles</summary>'), body = $('div', 'calcbody'), tray = $('div', 'ctray'), frac = $('div', 'cfrac'), top = $('div', 'czone'), bot = $('div', 'czone'), lcd = $('div', 'lcd'), keys = $('div', 'ckeys'), unitLine = $('div', 'quiet');
+    const el = $('details', 'calc' + (expo ? ' expo' : ''), '<summary>' + (expo ? 'Assemble an expression with tiles' : 'Work it out with tiles') + '</summary>'), body = $('div', 'calcbody'), tray = $('div', 'ctray'), frac = $('div', 'cfrac'), top = $('div', 'czone'), bot = $('div', 'czone'), lcd = $('div', 'lcd'), keys = $('div', 'ckeys'), unitLine = $('div', 'quiet');
     top.dataset.z = 'num'; bot.dataset.z = 'den'; frac.append(top, $('div', 'cbar'), bot); const scr = $('div', 'calcscreen'); scr.append(lcd, keys);
     body.append($('div', 'quiet', 'Click a given to place it above the fraction bar; drag it below the fraction bar to divide by it. Click a placed tile to change its power. Drag a sum or a difference in, then drop givens into it. Drop a given onto a term to multiply that term. Any tile can be dragged out again, to the other side of the bar or back to the tray.'), tray, frac, scr, unitLine); el.append(body);
     // The work is a tree. Each side of the bar is a product of nodes. A node is a tile, a sum (any number of terms) or a difference (two slots).
@@ -4622,19 +4639,19 @@ if (typeof document !== 'undefined') (() => {
     // a control key is one box, and a chord (2nd then another key) sits in a container named for what it makes.
     const K = (label, cls) => ({ k: label, cls: cls || '' }), T = s => ({ s }), CH = (name, ...ks) => ({ name, ks });
     // The two calculators in the room differ only in a few keys: on the TI-30X IIS, \u03c0 has a key of its own and EE is the second function of another key.
-    const MODELS = { 'TI-84': { pi: () => CH('π', K('2nd', 'second'), K('^')), ee: () => CH('ᴇ', K('2nd', 'second'), K(',')) }, 'TI-30X IIS': { pi: () => K('π'), ee: () => CH('ᴇ', K('2nd', 'second'), K('x⁻¹')) } };
-    const model = $('div', 'seg cmodel'); Object.keys(MODELS).forEach(name => { const b = btn('segb', name); b.onclick = () => { calcModel = name; try { localStorage.setItem('ct.calc', name); } catch (e) { /* private mode */ } draw(); }; model.append(b); }); scr.prepend(model);
+    const MODELS = { 'TI-84': { pi: () => CH('π', K('2nd', 'second'), K('^')), ee: () => CH('ᴇ', K('2nd', 'second'), K(',')) }, 'TI-30X IIS': { pi: () => K('π'), ee: () => CH('ᴇ', K('2nd', 'second'), K('x⁻¹')) }, 'No keys': { pi: () => K('π'), ee: () => K('EE') } };
+    const model = $('div', 'seg cmodel'); Object.keys(MODELS).forEach(name => { const b = btn('segb', name); b.onclick = () => { mdl = name; if (name !== 'No keys') { calcModel = name; try { localStorage.setItem('ct.calc', name); } catch (e) { /* private mode */ } } draw(); }; model.append(b); }); body.insertBefore(model, scr); if (expo) el.open = true;
     const keyHtml = t => (t.s !== undefined ? '<span class="ctyped">' + esc(t.s) + '</span>' : t.ks ? t.ks.map(keyHtml).join('') + '<i>' + esc(t.name) + '</i>' : '<kbd class="' + t.cls + '">' + t.k + '</kbd>');
     const keysHtml = list => list.reduce((a, t) => { const l = a[a.length - 1]; if (l && l.s !== undefined && t.s !== undefined) l.s += t.s; else a.push(Object.assign({}, t)); return a; }, []).map(t => '<span class="cslot' + (t.ks ? ' cchord" title="Two keys, one after the other, make ' + esc(t.name) : '') + '">' + keyHtml(t) + '</span>').join('');
     const draw = () => {
       tray.replaceChildren(...tiles.map(trayTile), $('i', 'csep'), ...consts.map(trayTile), $('i', 'csep'), trayBox('sum', '( + )', 'A sum: any number of terms'), trayBox('diff', '( − )', 'A difference: first minus second'));
-      const N = Z.num, D = Z.den, any = N.length + D.length > 0; [...model.children].forEach(b => b.setAttribute('aria-checked', String(b.textContent === calcModel)));
+      const N = Z.num, D = Z.den, any = N.length + D.length > 0; [...model.children].forEach(b => b.setAttribute('aria-checked', String(b.textContent === mdl))); scr.style.display = mdl === 'No keys' ? 'none' : '';
       top.replaceChildren(...N.map((n, i) => nodeEl(n, N, i, 'num'))); bot.replaceChildren(...D.map((n, i) => nodeEl(n, D, i, 'den')));
       if (!N.length) top.append($('span', 'quiet', any ? '1' : 'above the fraction bar')); if (!D.length) bot.append($('span', 'quiet', 'below the fraction bar'));
       // the typed line and the keys, built side by side
       let line = ''; const ks = [];
       const digits = s => { if (s[0] === '-') ks.push(K('(-)'), T(s.slice(1))); else ks.push(T(s)); };
-      const numKeys = w => { const e = sci(w.t); if (w.t.pi) { ks.push(MODELS[calcModel].pi()); return 'π'; } if (!e) { const n = numText(w.t.num); digits(n); return n; } digits(e[0]); ks.push(MODELS[calcModel].ee()); digits(e[1]); return e[0] + 'ᴇ' + e[1]; };
+      const numKeys = w => { const e = sci(w.t); if (w.t.pi) { ks.push(MODELS[mdl].pi()); return 'π'; } if (!e) { const n = numText(w.t.num); digits(n); return n; } digits(e[0]); ks.push(MODELS[mdl].ee()); digits(e[1]); return e[0] + 'ᴇ' + e[1]; };
       const factor = w => { if (w.t.pi || sci(w.t)) { if (w.p === 0.5) { line += '√('; ks.push(CH('√(', K('2nd', 'second'), K('x²'))); line += numKeys(w) + ')'; ks.push(K(')')); } else { line += numKeys(w) + sup(w.p); if (w.p === 2) ks.push(K('x²')); else if (w.p === 3) ks.push(K('^'), T('3')); } return; } const n = numText(w.t.num); if (w.p === 0.5) { line += '√(' + n + ')'; ks.push(CH('√(', K('2nd', 'second'), K('x²'))); digits(n); ks.push(K(')')); } else { line += n + sup(w.p); digits(n); if (w.p === 2) ks.push(K('x²')); else if (w.p === 3) ks.push(K('^'), T('3')); } };
       const term = t => { if (!t) { line += '?'; ks.push(T('?')); } else if (t.k === 'tile') factor(t); else t.f.forEach((w, i) => { if (i) { line += '*'; ks.push(K('×', 'op')); } factor(w); }); };
       const node = (n, bare) => { if (n.k === 'tile') return factor(n); const bp = n.p && n.p !== 1 ? n.p : 0; if (bp) bare = false; if (bp === 0.5) { line += '√('; ks.push(CH('√(', K('2nd', 'second'), K('x²'))); } else if (!bare) { line += '('; ks.push(K('(')); } const ts = n.k === 'sum' ? n.terms : [n.a, n.b]; if (!ts.length) { line += '?'; ks.push(T('?')); } ts.forEach((t, i) => { if (i) { line += n.k === 'sum' ? '+' : '-'; ks.push(K(n.k === 'sum' ? '+' : '−', 'op')); } term(t); }); if (!bare) { line += ')'; ks.push(K(')')); } if (bp === 2) { line += '²'; ks.push(K('x²')); } };
@@ -4648,7 +4665,9 @@ if (typeof document !== 'undefined') (() => {
       const u1 = w => (w.t.unit ? (w.p === 0.5 ? '√' : '') + (/\//.test(w.t.unit) ? '(' + w.t.unit + ')' : w.t.unit) + sup(w.p) : ''), ut = t => (!t ? '' : t.k === 'tile' ? u1(t) : t.f.map(u1).filter(Boolean).join('·'));
       let clash = false; const un = n => { if (n.k === 'tile') return u1(n); const ts = (n.k === 'sum' ? n.terms : [n.a, n.b]).filter(Boolean).map(ut); if (new Set(ts).size > 1) clash = true; const u0 = ts[0] || ''; return !u0 || !n.p || n.p === 1 ? u0 : n.p === 0.5 ? '√(' + u0 + ')' : '(' + u0 + ')²'; };
       const us = list => list.map(un).filter(Boolean).join('·'), dn = us(D);
-      unitLine.textContent = any ? 'The calculator sees only the numbers. The units are yours to carry: ' + ((us(N) || '1') + (dn ? ' / ' + (/·/.test(dn) ? '(' + dn + ')' : dn) : '')) + '. ' + (clash ? 'The terms of a sum or difference must share one unit; these do not yet.' : 'Convert first if the units do not match.') : '';
+      const uAll = (us(N) || '1') + (dn ? ' / ' + (/·/.test(dn) ? '(' + dn + ')' : dn) : '');
+      if (mdl === 'No keys') unitLine.textContent = any ? (whole ? 'This comes to ' + tiNum(result) + (uAll === '1' ? '' : ' ' + uAll) + '. ' : '') + (clash ? 'The terms of a sum or difference must share one unit; these do not yet.' : '') : '';
+      else unitLine.textContent = any ? 'The calculator sees only the numbers. The units are yours to carry: ' + uAll + '. ' + (clash ? 'The terms of a sum or difference must share one unit; these do not yet.' : 'Convert first if the units do not match.') : '';
     };
     draw(); return el;
   };

@@ -592,6 +592,25 @@
    can: Use the Greek and Latin roots that English and French share to recognize and spell words.
    !! From Andrew's conceptual checks. He wants these highlighted: the close lexical relationship between English and French is the lever for the whole course.
 
+### English on its way to French   @fr.roots.cline
+    can: Find, behind an everyday English sentence, the English that sits closest to the French.
+
+- One word at a time, then across   @fr.roots.cline.walk
+  can: Restate an English sentence with a rarer English word that French shares, then say it in French.
+  bite: English often has two words for one thing: an everyday one, and a rarer one that came in from French or Latin. The rarer one may sound formal, bookish or old. Swap it in and the English sentence moves a step toward the French one, while still being English. Scroll on each sentence below. Every step but the last is real English. The last step crosses into French.
+  figure: cline The lesson | starts | at eight o'clock. :: everyday English > The lesson | commences | at eight o'clock. :: formal English > La leçon | commence | à huit heures. :: French ;; cline He | answers | the question. :: everyday English > He | responds to | the question. :: formal English > Il | répond à | la question. :: French ;; cline She | helps | her mother. :: everyday English > She | aids | her mother. :: formal English > Elle | aide | sa mère. :: French ;; cline I | am looking at | the house. :: everyday English > I | regard | the house. :: bookish English > Je | regarde | la maison. :: French ;; cline We | are waiting for | the train. :: everyday English > We | await | the train. :: formal English: the "for" is gone, as in French > We | attend | the train. :: archaic English: "attend" once meant "wait for" > Nous | attendons | le train. :: French
+  ? match: Match each rarer English verb to the French verb it shares a root with.
+    | commence              = commencer
+    | respond               = répondre
+    | aid                   = aider
+    | regard                = regarder
+    | attend (old sense)    = attendre
+  ? choice: "We attend the train" once meant "we wait for the train". What does that tell you about "attendre"?
+    (x) It means "to wait for", and takes its object with no preposition
+    ( ) It means "to be present at"
+    ( ) It needs "pour" before its object
+    ( ) It is not related to any English word
+
 ### Greek in both languages   @fr.roots.greek
     can: Recognize a word of Greek origin and its Latin counterpart.
 
