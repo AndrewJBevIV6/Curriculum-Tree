@@ -257,6 +257,14 @@ term: moment of inertia = I | extensive
     ( ) τ = m α
     ( ) L = I ω
     ( ) F = I α
+  ? place: Every variable of F = m a moves to the angular frame. Set the tiles and build the equation that results.
+    = frame: τ = I α
+  ? place: Build the equation that p = m v becomes one step up the order axis.
+    = order: F = m a
+  ? place: Build the path-frame partner of L = I ω.
+    = frame: p = m v
+  ? place: Build the angular-frame equation that sits one order below τ = I α.
+    = order: L = I ω
   ? choice: p = m v moves one step up the order axis. What does it become?
     (x) F = m a
     ( ) L = I ω
@@ -306,7 +314,7 @@ term: moment of inertia = I | extensive
 - One step   @table.path.one
   can: Go from one variable to a neighbor with the single factor between them.
   bite: Find the two variables in the table. If they are neighbors, exactly one factor separates them, and the units tell you whether to multiply or divide.
-  figure: phrases {accelerate object at [3 m/s²] for [4 s]} ;; phrases {change velocity(the.object) by ? in [4 s]}
+  figure: phrases {accelerate object at [3 m/s²] for [4 s]} ;; phrases {change velocity(the.object) by ? in [4 s]} ;; cline math An object accelerates | at | [3 m/s²] | for | [4 s]. | How much does its velocity change? :: word problem > An object has | acceleration | [3 m/s²] | over duration | [4 s]. | What is its change in velocity? :: quantities named > Given | a = | [3 m/s²] | and Δt = | [4 s], | find Δv. :: symbols named > Δv | = | a | · | Δt :: relation > Δv | = | [3 m/s²] | · | [4 s] :: symbolic expression
   links: @sf.idea.use
   ? numeric: {accelerate object at [a = 3 m/s² | 2..6 m/s²] for [t = 4 s | 2..5 s]} {change velocity(it) by ?}
     = a * t
