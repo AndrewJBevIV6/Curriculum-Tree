@@ -32,53 +32,56 @@
 
 - A ratio belongs to the angle   @m3.trig.ratio.same
   can: Explain why a ratio of sides depends only on the angle.
-  bite: Scale a right triangle up or down and every side grows by the same factor, so the ratio of any two sides does not change. The ratio depends on the angle and on nothing else. That is why a ratio object can be dragged larger or smaller, or carried anywhere in a layout, and still show the same number.
-  ? choice: A ratio object is scrolled to three times its size. {happen ? to "the number it shows"}
+  bite: When a right triangle is scaled up or down, every side grows by the same factor, so that the ratio of any two sides does not change. The ratio depends on the angle and on nothing else. That is why a ratio object can be dragged larger or smaller, or carried anywhere in a layout, and still show the same number.
+  ? choice #q2x39: A ratio object is scrolled to three times its size. {happen ? to "the number it shows"}
+    paper: A right triangle is enlarged to three times its size, with its angles unchanged. What happens to the ratio between two of its sides?
     (x) it stays the same
     ( ) it triples
     ( ) it becomes a third
     ( ) it grows by nine
-  ? choice: Take two right triangles. {share the.triangle+ "an acute angle of 35°"} What must be true?
+  ? choice #q28gn: Take two right triangles. {share the.triangle+ "an acute angle of 35°"} What must be true?
     (x) the ratios between corresponding sides are equal
     ( ) the triangles are the same size
     ( ) their hypotenuses are equal
     ( ) their areas are equal
 
-- Three shapes, six functions   @m3.trig.ratio.shapes
+- The six functions drawn by three shapes   @m3.trig.ratio.shapes
   can: Match each ratio-object shape and polarity to its function.
-  bite: A right triangle has three sides, so there are three ways to pick two of them, and a ratio object draws just the two it compares. The fan draws the hypotenuse and the adjacent leg, both leaving the angle: cosine. The elbow draws the adjacent leg and then the opposite leg, meeting at the right angle: tangent. The ramp draws the hypotenuse and the opposite leg: sine. Clicking the object flips its polarity, which swaps which length is measured against which, and gives the reciprocal: secant, cotangent, cosecant. A fourth shape, the scythe, draws an arc and its radius. Its ratio, arc over radius, is the angle itself in radians.
-  ? match: Match each pair of lengths to the function that compares them.
+  bite: A right triangle has three sides, so there are three ways to pick two of them, and a ratio object draws just the two it compares. The fan draws the hypotenuse and the adjacent leg, which both leave the angle, and its ratio is the cosine. The elbow draws the adjacent leg and then the opposite leg, which meet at the right angle, and its ratio is the tangent. The ramp draws the hypotenuse and the opposite leg, whose ratio is the sine. Clicking the object flips its polarity, which swaps which length is measured against which and so gives the reciprocal, which is the secant, the cotangent or the cosecant. A fourth shape, the scythe, draws an arc and its radius. Its ratio, arc over radius, is the angle itself in radians.
+  ? match #qgbb7: Match each pair of lengths to the function that compares them.
     | adjacent over hypotenuse      = cosine
     | opposite over adjacent        = tangent
     | opposite over hypotenuse      = sine
     | hypotenuse over adjacent      = secant
     | adjacent over opposite        = cotangent
     | hypotenuse over opposite      = cosecant
-  ? match: Match each shape to the two lengths it draws.
+  ? match #qugub: Match each shape to the two lengths it draws.
     | fan        = hypotenuse and adjacent leg
     | elbow      = adjacent leg and opposite leg
     | ramp       = hypotenuse and opposite leg
     | scythe     = arc and radius
-  ? row: Which shape carries each function?
+  ? row #q5235: Which shape carries each function?
     | cosine        = fan
     | cotangent     = elbow
     | cosecant      = ramp
     | secant        = fan
     | tangent       = elbow
     | sine          = ramp
-  ? row: A ratio object has its polarity flipped. What does it show now?
+  ? row #q92f5: A ratio object has its polarity flipped. What does it show now?
     | sine        = cosecant
     | tangent     = cotangent
     | cosine      = secant
     | secant      = cosine
-  ? numeric: A right triangle has legs 3 and 4 and hypotenuse 5. What is the sine of the angle across from the side of length 3?
+  ? numeric #qmv3b: A right triangle has legs 3 and 4 and hypotenuse 5. What is the sine of the angle across from the side of length 3?
+    pfig: triangle 3 4 5
     = 0.6
     = 3/5
-  ? numeric: In the same triangle, what is the secant of that angle?
+  ? numeric #qe6um: A right triangle has legs 3 and 4 and hypotenuse 5. What is the secant of the angle across from the side of length 3?
+    pfig: triangle 3 4 5
     = 1.25
     = 5/4
     why: Hypotenuse over adjacent: 5 over 4.
-  ? choice: A hypotenuse of length [h = 10 | 5 | 20] meets an angle whose cosine is 0.8. How long is the adjacent leg?
+  ? choice #q4kkv: A hypotenuse of length [h = 10 | 5 | 20] meets an angle whose cosine is 0.8. How long is the adjacent leg?
     (x) [= h * 0.8]
     ( ) [= h * 0.6]
     ( ) [= h / 0.8]
@@ -91,29 +94,29 @@
 
 - Three kinds of pair   @m3.trig.pairs.two
   can: Name each function's reciprocal, Pythagorean and complementary partner.
-  bite: Put the six functions at the corners of a hexagon. Reciprocal pairs sit opposite each other, and each pair lives on one shape: sine and cosecant on the ramp, tangent and cotangent on the elbow, cosine and secant on the fan. Pythagorean pairs are neighbors that join two different shapes, and there is one for each pair of shapes: sine with cosine, tangent with secant, cotangent with cosecant. They are tied by $\sin^2 + \cos^2 = 1$, $\tan^2 + 1 = \sec^2$ and $\cot^2 + 1 = \csc^2$. Complementary pairs are the ones named with "co-": sine and cosine, tangent and cotangent, secant and cosecant. Use the buttons to light each kind.
+  bite: When the six functions are put at the corners of a hexagon, reciprocal pairs sit opposite each other, and each pair lives on one shape: sine and cosecant on the ramp, tangent and cotangent on the elbow, cosine and secant on the fan. Pythagorean pairs are neighbors that join two different shapes, and there is one for each pair of shapes: sine with cosine, tangent with secant, cotangent with cosecant. They are tied by $\sin^2 + \cos^2 = 1$, $\tan^2 + 1 = \sec^2$ and $\cot^2 + 1 = \csc^2$. Complementary pairs are the ones named with "co-": sine and cosine, tangent and cotangent, secant and cosecant. The buttons light each kind in turn.
   figure: hexagon
-  ? row: Name the reciprocal partner.
+  ? row #qekwz: Name the reciprocal partner.
     | sine        = cosecant
     | tangent     = cotangent
     | secant      = cosine
-  ? row: Name the Pythagorean partner.
+  ? row #qdy93: Name the Pythagorean partner.
     | sine          = cosine
     | tangent       = secant
     | cotangent     = cosecant
-  ? row: Name the complementary partner.
+  ? row #qugmt: Name the complementary partner.
     | sine        = cosine
     | tangent     = cotangent
     | secant      = cosecant
-  ? match: Match each Pythagorean pair to its identity.
+  ? match #qqdvm: Match each Pythagorean pair to its identity.
     | sine and cosine            = $\sin^2 + \cos^2 = 1$
     | tangent and secant         = $\tan^2 + 1 = \sec^2$
     | cotangent and cosecant     = $\cot^2 + 1 = \csc^2$
-  ? row: Which two shapes does each Pythagorean pair join?
+  ? row #qzerf: Which two shapes does each Pythagorean pair join?
     | sine and cosine            = ramp and fan
     | tangent and secant         = elbow and fan
     | cotangent and cosecant     = elbow and ramp
-  ? choice: Take the two members of a reciprocal pair. {share the.member+ ?}
+  ? choice #qfuah: Take the two members of a reciprocal pair. {share the.member+ ?}
     (x) they live on the same shape
     ( ) they are neighbors on the hexagon
     ( ) they both start with "co-"
@@ -121,8 +124,8 @@
 
 - From any function to any other   @m3.trig.pairs.path
   can: Find the Pythagorean pair behind any two functions and write one in terms of the other.
-  bite: Any two of the six functions can be written in terms of each other. Either they are the same function, or they are direct reciprocals (same shape), or they live on two different shapes. In that last case exactly one Pythagorean pair joins those two shapes, and your two functions are that pair after zero, one or two reciprocal flips. Tangent and secant are a Pythagorean pair as they stand: zero flips. Tangent and cosine: flip cosine to secant, one flip. Cotangent and cosine: flip both, two flips. So to write cosine from cotangent: flip to tangent, use $\sec^2 = \tan^2 + 1$, flip secant to cosine. (A square root gives the size; the quadrant gives the sign.)
-  ? row: Which Pythagorean pair is behind each pair of functions?
+  bite: Any two of the six functions can be written in terms of each other. Either they are the same function, or they are direct reciprocals (same shape), or they live on two different shapes. In that last case exactly one Pythagorean pair joins those two shapes, and your two functions are that pair after zero, one or two reciprocal flips. Tangent and secant are a Pythagorean pair as they stand, which takes zero flips. Tangent and cosine take one flip, since cosine has to be flipped to secant, and cotangent and cosine take two, since both have to be flipped. So cosine is written from cotangent by flipping to tangent, using $\sec^2 = \tan^2 + 1$, and then flipping secant to cosine. (A square root gives the size; the quadrant gives the sign.)
+  ? row #qgbdx: Which Pythagorean pair is behind each pair of functions?
     | cosecant, cotangent     = cotangent and cosecant
     | tangent, cosecant       = cotangent and cosecant
     | sine, cotangent         = cotangent and cosecant
@@ -131,7 +134,7 @@
     | secant, tangent         = tangent and secant
     | sine, tangent           = cotangent and cosecant
     | cotangent, cosine       = tangent and secant
-  ? row: How many reciprocal flips does it take to reach that Pythagorean pair?
+  ? row #qdreh: For each pair of functions, how many reciprocal flips does it take to reach the Pythagorean pair that is behind it?
     slider: 0 | 1 | 2
     | tangent, secant         = 0
     | tangent, cosine         = 1
@@ -139,29 +142,29 @@
     | cosecant, secant        = 2
     | sine, cotangent         = 1
     | sine, cosine            = 0
-  ? row: What kind of pair is each?
+  ? row #qmas5: What kind of pair is each?
     | sine, cosecant          = direct reciprocals
     | cosine, cosine          = the same function
     | secant, tangent         = Pythagorean pair
     | tangent, cotangent      = direct reciprocals
-  ? choice: Which gives cotangent from cosecant (as a size)?
+  ? choice #qnqxr: Which gives cotangent from cosecant (as a size)?
     (x) $\sqrt{\csc^2 - 1}$
     ( ) $\sqrt{1 - \csc^2}$
     ( ) $1 / \csc$
     ( ) $\sqrt{\csc^2 + 1}$
-  ? choice: Which gives sine from secant (as a size)?
+  ? choice #qc5tf: Which gives sine from secant (as a size)?
     (x) $\sqrt{1 - 1/\sec^2}$
     ( ) $\sqrt{\sec^2 - 1}$
     ( ) $1 / \sec$
     ( ) $\sqrt{1 + 1/\sec^2}$
     why: One flip, secant to cosine, lands on the pair sine and cosine.
-  ? choice: Which gives cosecant from tangent (as a size)?
+  ? choice #qfnf4: Which gives cosecant from tangent (as a size)?
     (x) $\sqrt{1 + 1/\tan^2}$
     ( ) $\sqrt{\tan^2 + 1}$
     ( ) $\sqrt{1 - 1/\tan^2}$
     ( ) $1 / \tan$
     why: One flip, tangent to cotangent, lands on the pair cotangent and cosecant.
-  ? numeric: The tangent of an acute angle is 0.75. What is its secant?
+  ? numeric #q7s44: The tangent of an acute angle is 0.75. What is its secant?
     = 1.25
     why: $\sec^2 = \tan^2 + 1 = 0.5625 + 1 = 1.5625$.
 
@@ -172,19 +175,19 @@
 - Inverse-obverse composition   @m3.trig.inv.comp
   can: Find what $\cos^{-1}(\cos\theta)$ and $\sin^{-1}(\sin\theta)$ return.
   figure: wrap
-  bite: Sine and cosine take an angle and return information about it, but some is lost: whole laps make no difference, for one. The figure winds the whole number line of the angle around a center so that you can see what each composition keeps. So an inverse function cannot return the original angle. It returns a default angle that has the same value. For the cosine pair, the default keeps how far the angle is from the zero direction: $\cos^{-1}(\cos\theta)$ is the angle of the minor arc, between 0° and 180°, with laps and the sense of turning forgotten. For the sine pair, the default lies between −90° and 90°: it keeps how far the angle is above or below the horizontal.
-  ? row: What is $\cos^{-1}(\cos\theta)$ for each angle? Answer in degrees.
+  bite: Sine and cosine take an angle and return information about it, but some of it is lost, since whole laps, for one thing, make no difference. The figure winds the whole number line of the angle around a center so that you can see what each composition keeps. So an inverse function cannot return the original angle. It returns a default angle that has the same value. For the cosine pair, the default keeps how far the angle is from the zero direction: $\cos^{-1}(\cos\theta)$ is the angle of the minor arc, between 0° and 180°, with laps and the sense of turning forgotten. For the sine pair, the default lies between −90° and 90°: it keeps how far the angle is above or below the horizontal.
+  ? row #qmvc6: What is $\cos^{-1}(\cos\theta)$ for each angle? Answer in degrees.
     | 60°       = 60
     | 300°      = 60
     | 400°      = 40
     | −50°      = 50
     | 190°      = 170
-  ? row: What is $\sin^{-1}(\sin\theta)$ for each angle? Answer in degrees.
+  ? row #qv5bd: What is $\sin^{-1}(\sin\theta)$ for each angle? Answer in degrees.
     | 30°       = 30
     | 150°      = 30
     | 200°      = -20
     | 390°      = 30
-  ? choice: What does $\cos^{-1}(\cos\theta)$ keep of the original angle?
+  ? choice #q6gkb: What does $\cos^{-1}(\cos\theta)$ keep of the original angle?
     (x) how far it is from the zero direction, as a minor arc
     ( ) how many laps it made
     ( ) whether it turned clockwise or counterclockwise
@@ -196,30 +199,35 @@
 - Regular polygons   @m3.trig.use.poly
   can: Find the area of a regular polygon from its edge length.
   figure: polygon 8
-  bite: Cut a regular polygon with $n$ sides into $n$ equal triangles meeting at the center. Each has the edge $L$ as its base and a central angle of $360°/n$. Halve one and you have a right triangle with the angle $180°/n$ at the center and $L/2$ across from it. Its other leg, the height of the triangle, is $\tfrac{L}{2}\cot(180°/n)$. That center-to-edge-midpoint length is the apothem. The hypotenuse, from the center to a vertex, is the circumradius: $\tfrac{L}{2}\csc(180°/n)$. So each triangle has area $\tfrac{L^2}{4}\cot(180°/n)$, and the polygon has $n$ of them.
-  ? row: For a regular pentagon cut this way, how many degrees is:
+  bite: A regular polygon with $n$ sides can be cut into $n$ equal triangles that meet at the center, each of which has the edge $L$ as its base and a central angle of $360°/n$. Halving one of them leaves a right triangle with the angle $180°/n$ at the center and $L/2$ across from it. Its other leg, the height of the triangle, is $\tfrac{L}{2}\cot(180°/n)$. That center-to-edge-midpoint length is the apothem. The hypotenuse, from the center to a vertex, is the circumradius: $\tfrac{L}{2}\csc(180°/n)$. So each triangle has area $\tfrac{L^2}{4}\cot(180°/n)$, and the polygon has $n$ of them.
+  ? row #qny4d: A regular pentagon is cut into five equal triangles that meet at its center, and one of them is then halved into two right triangles. How many degrees is:
+    pfig: polygon 5
     | the central angle of one triangle        = 72
     | the angle at the center after halving    = 36
-  ? match: Match each line in a regular polygon to its name.
+  ? match #qsk8c: Match each line in a regular polygon to its name.
     | center to the midpoint of an edge     = apothem
     | center to a vertex                    = circumradius
     | vertex to the next vertex             = edge
-  ? row: With the half-angle $180°/n$ at the center and $L/2$ across from it, which function of the half-angle gives each length when multiplied by $L/2$?
+  ? row #qb6kv: With the half-angle $180°/n$ at the center and $L/2$ across from it, which function of the half-angle gives each length when multiplied by $L/2$?
     | apothem          = cotangent
     | circumradius     = cosecant
-  ? numeric: A regular hexagon has edge length [L = 2 | 4 | 6 | 10]. How long is its apothem?
+  ? numeric #qchvw: A regular hexagon has edge length [L = 2 | 4 | 6 | 10]. How long is its apothem?
+    pfig: polygon 6
     = L * sqrt(3) / 2
     why: Half the edge times $\cot 30° = \sqrt3$.
-  ? numeric: A regular pentagon has edge length $L$. Its area is what number times $L^2$?
+  ? numeric #qx258: A regular pentagon has edge length $L$. Its area is what number times $L^2$?
+    pfig: polygon 5
     = 1.7205
     why: $\tfrac54\cot 36°$.
-  ? numeric: A regular dodecagon has edge length $L$. Its area is what number times $L^2$?
+  ? numeric #q3x89: A regular dodecagon has edge length $L$. Its area is what number times $L^2$?
+    pfig: polygon 12
     = 11.196
     why: $\tfrac{12}{4}\cot 15° = 3 \times 3.732$.
-  ? numeric: A regular heptagon has edge length $L$. Its area is what number times $L^2$?
+  ? numeric #q9syn: A regular heptagon has edge length $L$. Its area is what number times $L^2$?
+    pfig: polygon 7
     = 3.634
     why: $\tfrac74\cot(180°/7)$.
-  ? numeric: What is the ratio of the area of a regular octagon of edge $L$ to the area of a square of edge $L$?
+  ? numeric #q5e5j: What is the ratio of the area of a regular octagon of edge $L$ to the area of a square of edge $L$?
     = 4.828
     why: $2\cot 22.5° = 2 + 2\sqrt2$.
 
@@ -228,21 +236,21 @@
 
 - Every term picks one from each angle   @m3.trig.sum.pick
   can: Count and sign the terms in the expansion of a sum of angles.
-  bite: Stack ratio objects, each one built on an arm of the one before. At each angle you either stay along the arm, which costs a factor of cosine, or step off sideways, which costs a factor of sine and turns you a quarter turn. After $n$ angles there are $2^n$ ways through, each a product of $n$ factors. A product with no sines points along the start. One sine: a quarter turn, the sine direction. Two sines: a half turn, so it counts against the cosine. Three: against the sine. That gives $\cos(\alpha+\beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta$ and $\sin(\alpha+\beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta$. The count of products with $k$ sines is a binomial coefficient.
+  bite: Suppose that ratio objects are stacked, each one built on an arm of the one before. At each angle you either stay along the arm, which costs a factor of cosine, or step off sideways, which costs a factor of sine and turns you a quarter turn. After $n$ angles there are $2^n$ ways through, each a product of $n$ factors. A product with no sines points along the start. One sine makes a quarter turn, which is the sine direction, two sines make a half turn, so that the product counts against the cosine, and three count against the sine. That gives $\cos(\alpha+\beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta$ and $\sin(\alpha+\beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta$. The count of products with $k$ sines is a binomial coefficient.
   links: @m3.binom.count.choose
-  ? numeric: Expanding for three angles, how many products are there in all?
+  ? numeric #qqezx: The sine or cosine of a sum of three angles expands into products of sines and cosines, each product taking one factor from each angle. How many products are there in all?
     = 8
-  ? row: With three angles, how many products have this many sine factors?
+  ? row #qaerb: In the expansion for a sum of three angles, how many products have this many sine factors?
     | none      = 1
     | one       = 3
     | two       = 3
     | three     = 1
-  ? row: Where does a product with this many sine factors go?
+  ? row #q5v2p: In the expansion for a sum of angles, a product goes into the sine or the cosine of the sum, and is added or subtracted. Where does a product with this many sine factors go?
     | none      = cosine, added
     | one       = sine, added
     | two       = cosine, subtracted
     | three     = sine, subtracted
-  ? choice: Which is $\cos(\alpha + \beta)$?
+  ? choice #qynq8: Which is $\cos(\alpha + \beta)$?
     (x) $\cos\alpha\cos\beta - \sin\alpha\sin\beta$
     ( ) $\cos\alpha\cos\beta + \sin\alpha\sin\beta$
     ( ) $\sin\alpha\cos\beta + \cos\alpha\sin\beta$
@@ -251,21 +259,21 @@
 ## The central dogma of algebra   @m3.dogma
    can: Build addition, multiplication and exponentiation by repetition and predict how they interact.
 
-### Three operations, each from the last   @m3.dogma.build
+### Three operations, each built from the one before   @m3.dogma.build
     standard: N-RN.A.1
     can: Say how each operation is repeated use of the one before.
 
 - Iteration   @m3.dogma.build.iter
   can: Describe each operation as repeating the one below it.
-  bite: Start with incrementation: adding one. Repeat it and you have addition, since $a + 3$ is "add one, three times". Repeat addition and you have multiplication: $a \cdot 3$ is $a + a + a$. Repeat multiplication and you have exponentiation: $a^3$ is $a \cdot a \cdot a$. Addition, multiplication and exponentiation are the three operations whose interactions make up most of algebra.
-  ? match: Match each operation to what it repeats.
+  bite: The starting point is incrementation, which is adding one. Repeating it gives addition, since $a + 3$ is "add one, three times". Repeating addition gives multiplication, since $a \cdot 3$ is $a + a + a$, and repeating multiplication gives exponentiation, since $a^3$ is $a \cdot a \cdot a$. Addition, multiplication and exponentiation are the three operations whose interactions make up most of algebra.
+  ? match #qdgs9: Match each operation to what it repeats.
     | addition           = incrementation
     | multiplication     = addition
     | exponentiation     = multiplication
-  ? row: Write as a single operation.
+  ? row #qtwmv: Write as a single operation.
     | $a + a + a + a$                    = $4a$
     | $a \cdot a \cdot a \cdot a$        = $a^4$
-  ? choice: $5 \cdot 3$ unpacks one level down as:
+  ? choice #q26mg: $5 \cdot 3$ unpacks one level down as:
     (x) $5 + 5 + 5$
     ( ) $5 \cdot 5 \cdot 5$
     ( ) $5 + 3$
@@ -277,22 +285,22 @@
 
 - Regrouping and reordering   @m3.dogma.rules.props
   can: Say what the associative and commutative properties allow, and which operations have them.
-  bite: Draw an expression as a tree: an operation on top, the things it combines underneath. Two changes to the tree's shape are worth naming. Regrouping moves a grouping from one pair to another. Reordering swaps two things under the same operation. Addition and multiplication allow both without changing the value, so their trees can be drawn flat, with no inner grouping at all. Try both changes under each operation, and then try them on a power.
+  bite: An expression can be drawn as a tree, with an operation on top and the things that it combines underneath. Two changes to the tree's shape are worth naming. Regrouping moves a grouping from one pair to another. Reordering swaps two things under the same operation. Addition and multiplication allow both without changing the value, so their trees can be drawn flat, with no inner grouping at all. Both changes can be tried in the figure under each operation, and then on a power.
   figure: structure properties
-  ? row: Does the value stay the same?
+  ? row #qqj4u: Does the value stay the same?
     | regrouping a sum              = yes
     | reordering a product          = yes
     | regrouping a power            = no
     | reordering a power            = no
-  ? match: Match each property to the change it allows.
+  ? match #qa2gr: Match each property to the change it allows.
     | associative      = moving the grouping
     | commutative      = swapping the order
-  ? numeric: Raise [a = 2 | 3 | 5] to the power [b = 3 | 2]. Then raise the result to the power [c = 2 | 3]. What do you get?
+  ? numeric #q5pwz: Raise [a = 2 | 3 | 5] to the power [b = 3 | 2]. Then raise the result to the power [c = 2 | 3]. What do you get?
     = a^(b * c)
     why: A power of a power multiplies the exponents: [a] to the power [= b * c].
-  ? numeric: What is $2^{(3^2)}$?
+  ? numeric #q83x8: What is $2^{(3^2)}$?
     = 512
-  ? choice: Why can $A + B + C$ be written with no parentheses at all?
+  ? choice #q9z56: Why can $A + B + C$ be written with no parentheses at all?
     (x) addition is associative, so every grouping gives the same value
     ( ) addition is always done left to right
     ( ) parentheses are optional in algebra
@@ -301,12 +309,12 @@
 - Multiplication over addition   @m3.dogma.rules.dist
   can: Distribute a factor over a sum and say why it works.
   links: @m3.dogma.rules.props
-  bite: A count on a sum is the sum repeated. Take $3(A + B)$ apart in the figure: unpack the count, remove the inner groupings, swap terms until like ones are together, group them, and pack each group back into a count. Every step is one of the two properties, and the result is $3A + 3B$. Distribution is what a repeated sum looks like after regrouping and reordering.
+  bite: A count on a sum is the sum repeated. In the figure, $3(A + B)$ can be taken apart by unpacking the count, removing the inner groupings, swapping terms until like ones are together, grouping them, and packing each group back into a count. Every step is one of the two properties, and the result is $3A + 3B$. Distribution is what a repeated sum looks like after regrouping and reordering.
   figure: structure distribute
-  ? typed: Expand $4(x + y)$.
+  ? typed #qf7kb: Expand $4(x + y)$.
     = 4x + 4y
     = 4y + 4x
-  ? choice: Why does $3(a + b) = 3a + 3b$?
+  ? choice #qgtef: Why does $3(a + b) = 3a + 3b$?
     (x) three copies of the sum, regrouped, hold three $a$'s and three $b$'s
     ( ) multiplication always goes first
     ( ) it is a definition with no reason behind it
@@ -314,23 +322,23 @@
 
 - Exponentiation over multiplication   @m3.dogma.rules.pow
   can: Distribute an exponent over a product.
-  bite: The same reasoning one level up. $(ab)^3$ means $ab \cdot ab \cdot ab$. Regroup and there are three $a$'s and three $b$'s multiplied: $a^3 b^3$. An exponent distributes over a product for the same reason a factor distributes over a sum.
-  ? typed: Expand $(xy)^4$.
+  bite: The same reasoning holds one level up. $(ab)^3$ means $ab \cdot ab \cdot ab$, which after regrouping is three $a$'s and three $b$'s multiplied, or $a^3 b^3$. An exponent distributes over a product for the same reason a factor distributes over a sum.
+  ? typed #qhce3: Expand $(xy)^4$.
     = x^4 y^4
     = x^4y^4
-  ? numeric: What is the cube of the product [a = 2 | 3 | 4] × [b = 5 | 10]?
+  ? numeric #q3dau: What is the cube of the product [a = 2 | 3 | 4] × [b = 5 | 10]?
     = (a * b)^3
     why: Cube each factor and multiply, or cube the product [= a * b] directly.
 
 - Adding and multiplying exponents   @m3.dogma.rules.exp
   can: Combine exponents on the same base.
-  bite: $a^2 \cdot a^3$ is two $a$'s times three $a$'s: five in all, so $a^5$. A sum in the exponent is a product below. $(a^2)^3$ is three copies of two $a$'s: six in all, so $a^6$. A product in the exponent is a power of a power.
-  ? row: Simplify to a single power of $a$: give the exponent.
+  bite: $a^2 \cdot a^3$ is two $a$'s times three $a$'s, which makes five in all, so it is $a^5$. A sum in the exponent is a product below. $(a^2)^3$ is three copies of two $a$'s, which makes six in all, so it is $a^6$. A product in the exponent is a power of a power.
+  ? row #qrq2d: Simplify to a single power of $a$: give the exponent.
     | $a^2 \cdot a^5$       = 7
     | $(a^2)^5$             = 10
     | $a^3 \cdot a^3$       = 6
     | $(a^3)^3$             = 9
-  ? match: Match each expression to its equal.
+  ? match #qsr5q: Match each expression to its equal.
     | $a^{m+n}$      = $a^m \cdot a^n$
     | $a^{mn}$       = $(a^m)^n$
     | $(ab)^n$       = $a^n b^n$
@@ -338,16 +346,16 @@
 
 - The one that does not distribute   @m3.dogma.rules.not
   can: Recognize that an exponent does not distribute over a sum.
-  bite: Distribution works between neighbors: multiplication over addition, exponentiation over multiplication. It does not skip a level. $(a + b)^2$ is not $a^2 + b^2$. Try numbers: $(1 + 2)^2 = 9$, but $1^2 + 2^2 = 5$. What $(a + b)^n$ actually becomes is the subject of the next unit.
-  ? choice: Which of these is false in general?
+  bite: Distribution works between neighbors, which means multiplication over addition and exponentiation over multiplication, and it does not skip a level. $(a + b)^2$ is not $a^2 + b^2$, as numbers will show: $(1 + 2)^2 = 9$, but $1^2 + 2^2 = 5$. What $(a + b)^n$ actually becomes is the subject of the next unit.
+  ? choice #qgz9b: Which of these is false in general?
     (x) $(a + b)^2 = a^2 + b^2$
     ( ) $(ab)^2 = a^2 b^2$
     ( ) $2(a + b) = 2a + 2b$
     ( ) $a^2 \cdot a^3 = a^5$
-  ? numeric: What is $(3 + 4)^2 - (3^2 + 4^2)$?
+  ? numeric #qefvp: What is $(3 + 4)^2 - (3^2 + 4^2)$?
     = 24
     why: 49 − 25. The missing 24 is $2 \cdot 3 \cdot 4$, the middle term.
-  ? row: Does the outer operation distribute over the inner one?
+  ? row #qa5cv: Does the outer operation distribute over the inner one?
     | a factor over a sum               = yes
     | an exponent over a product        = yes
     | an exponent over a sum            = no
@@ -355,18 +363,18 @@
 - True or false   @m3.dogma.rules.tf
   can: Judge a claimed rewriting of a power, product or sum.
   bite: Two questions settle each case. Which operation is outside and which is inside? Are they neighbors, with the outside one built from the inside one? A factor outside a sum distributes. An exponent outside a product distributes. An exponent outside a sum does not, and neither does a factor outside a product: $3(ABC)$ is three copies of $ABC$ added, not $3A \cdot 3B \cdot 3C$. In the exponent, a sum becomes a product of powers and a product becomes a power of a power.
-  ? row: True or false?
+  ? row #qcrmn: True or false?
     | $(x+2)^7 = x^7 + 2^7$                              = false
     | $A^{2+3+7} = A^2 \cdot A^3 \cdot A^7$              = true
     | $A^{2+3+7} = A^2 + A^3 + A^7$                      = false
     | $3(ABC) = 3A \cdot 3B \cdot 3C$                    = false
     | $(ABC)^4 = A^4 \cdot B^4 \cdot C^4$                = true
     | $13(A+B+C) = 13A + 13B + 13C$                      = true
-  ? row: True or false?
+  ? row #qaecx: True or false?
     | $A^{3 \cdot 5 \cdot 2} = A^3 \cdot A^5 \cdot A^2$  = false
     | $A^{3 \cdot 5 \cdot 2} = ((A^3)^5)^2$              = true
     | $A^{3 \cdot 5 \cdot 2} = ((A^5)^2)^3$              = true
-  ? row: Can the outside operation be distributed directly over the inside?
+  ? row #qbek7: Can the outside operation be distributed directly over the inside?
     | $(x+2)^7$          = no
     | $(x+y+z)^3$        = no
     | $(ABC)^4$          = yes
@@ -376,31 +384,31 @@
 - Base-nested powers and towers   @m3.dogma.rules.nest
   can: Simplify a power of a power and read a tower of exponents.
   bite: When the base is itself a power, the exponents multiply: $((A^{39})^{5/3})^{4/13}$ has exponent $39 \cdot \tfrac53 \cdot \tfrac{4}{13} = 20$. A tower is different. With no parentheses, $5^{2^3}$ means $5^{(2^3)}$: the exponent is worked out first, so it is $5^8$, eight copies of 5 multiplied. That is not $(5^2)^3 = 5^6$.
-  ? numeric: $((A^{39})^{5/3})^{4/13}$ simplifies to $A$ to what power?
+  ? numeric #quu2x: $((A^{39})^{5/3})^{4/13}$ simplifies to $A$ to what power?
     = 20
-  ? numeric: Evaluate $(3^{4/3})^6$.
+  ? numeric #q57yn: Evaluate $(3^{4/3})^6$.
     = 6561
     why: The exponents multiply to 8, and $3^8 = 6561$.
-  ? numeric: Written as a product of fives, how many copies of 5 are in $5^{2^3}$?
+  ? numeric #qrf2j: Written as a product of fives, how many copies of 5 are in $5^{2^3}$?
     = 8
-  ? row: True or false?
+  ? row #qrfx6: True or false?
     | $3^{5^2} = (3^5)^2$                  = false
     | $5^{2^3} = 5^{(2^3)}$                = true
-  ? numeric: $3^{5^2}$ is 3 to what power?
+  ? numeric #q3g6x: $3^{5^2}$ is 3 to what power?
     = 25
 
 - Undoing a power   @m3.dogma.rules.undo
   standard: F-BF.B.4a N-RN.A.1
   can: Isolate a variable from under a fractional power.
-  bite: A power is undone by the reciprocal power, because the exponents multiply to 1. To isolate $\varphi$ in $32 + (\varphi - 100)^{5/4} = 64$, peel from the outside in: subtract 32, raise both sides to the power $\tfrac45$, then add 100. Since $32 = 2^5$, $32^{4/5} = 2^4 = 16$, so $\varphi = 116$.
-  ? numeric: Solve $32 + (\varphi - 100)^{5/4} = 64$ for $\varphi$.
+  bite: A power is undone by the reciprocal power, because the exponents multiply to 1. To isolate $\varphi$ in $32 + (\varphi - 100)^{5/4} = 64$, the layers are peeled from the outside in, which means subtracting 32, raising both sides to the power $\tfrac45$, and then adding 100. Since $32 = 2^5$, $32^{4/5} = 2^4 = 16$, so $\varphi = 116$.
+  ? numeric #qve7p: Solve $32 + (\varphi - 100)^{5/4} = 64$ for $\varphi$.
     = 116
-  ? choice: To undo a power of $\tfrac54$, raise both sides to the power:
+  ? choice #qvqnx: To undo a power of $\tfrac54$, raise both sides to the power:
     (x) $\tfrac45$
     ( ) $-\tfrac54$
     ( ) $\tfrac54$
     ( ) 4
-  ? numeric: Solve $x^{3/2} = 27$ for $x$.
+  ? numeric #qxqn2: Solve $x^{3/2} = 27$ for $x$.
     = 9
     why: $27^{2/3} = 3^2$.
 
@@ -412,30 +420,30 @@
 
 - Independent and dependent choices   @m3.count.slot.fill
   can: Count the ways to fill slots with and without repetition.
-  bite: Fill slots one at a time and multiply the number of choices at each. If items can be repeated, every slot has the same choices and the choices are independent: 5 items in 4 slots gives $5 \cdot 5 \cdot 5 \cdot 5 = 5^4$. If an item is used up when chosen, each slot has one choice fewer than the last and the choices depend on each other: 7 items in 5 slots gives $7 \cdot 6 \cdot 5 \cdot 4 \cdot 3$, a factorial cut short.
-  ? numeric: {fill five.item+ four.slot+} Items can be repeated. How many ways?
+  bite: When slots are filled one at a time, the numbers of choices at each slot are multiplied. If items can be repeated, every slot has the same choices and the choices are independent: 5 items in 4 slots gives $5 \cdot 5 \cdot 5 \cdot 5 = 5^4$. If an item is used up when chosen, each slot has one choice fewer than the last and the choices depend on each other: 7 items in 5 slots gives $7 \cdot 6 \cdot 5 \cdot 4 \cdot 3$, a factorial cut short.
+  ? numeric #q8cu6: {fill five.item+ four.slot+} Items can be repeated. How many ways?
     = 625
-  ? numeric: [n = 7 | 6 | 8] items fill [k = 5 | 3 | 4] slots, and an item is used up once chosen. How many ways?
+  ? numeric #qd8g3: [n = 7 | 6 | 8] items fill [k = 5 | 3 | 4] slots, and an item is used up once chosen. How many ways?
     = fact(n) / fact(n - k)
     why: Start at [n] and count down, one factor per slot: $n!/(n-k)!$.
-  ? row: Are the choices independent or dependent?
+  ? row #qahvw: Are the choices independent or dependent?
     | items can be repeated                    = independent
     | items are used up once chosen            = dependent
-  ? numeric: [n = 6 | 4 | 5 | 8] items fill 3 slots, and items can be repeated. How many ways?
+  ? numeric #q8jwy: [n = 6 | 4 | 5 | 8] items fill 3 slots, and items can be repeated. How many ways?
     = n^3
 
 - Mappings of a bipartition   @m3.count.slot.map
   can: Count the mappings between two sets from the degrees of their members.
-  bite: Put the things being arranged in one row, each with degree 1: it takes part once. Put what they are assigned to in a second row, each with a degree saying how many it takes. With 5 things above and five distinct labels below, each of degree 1, there are $5!$ mappings. If a label below has degree 3, the three things it takes can be swapped among themselves without changing anything, so divide by $3!$. In general, the count is the factorial of the total divided by the factorial of every degree: $\tfrac{N!}{A!\,B!}$ when the degrees are $A$ and $B$ with $A + B = N$.
-  ? row: How many mappings? Above: distinct things of degree 1. Below: labels with the degrees given.
+  bite: The things being arranged go in one row, each with degree 1 because it takes part once, and what they are assigned to goes in a second row, each with a degree that says how many things it takes. With 5 things above and five distinct labels below, each of degree 1, there are $5!$ mappings. If a label below has degree 3, the three things it takes can be swapped among themselves without changing anything, so the count is divided by $3!$. In general, the count is the factorial of the total divided by the factorial of every degree: $\tfrac{N!}{A!\,B!}$ when the degrees are $A$ and $B$ with $A + B = N$.
+  ? row #q958j: Distinct things, each of degree 1, are written above and are assigned to labels below, where a label's degree says how many things it takes. How many mappings are there?
     | 5 above; below, five labels of degree 1               = 120
     | 5 above; below, Y of degree 3 and N of degree 2       = 10
     | 5 above; below, three labels of degree 1 and N of degree 2    = 60
     | 7 above; below, degrees 3, 2 and 2                    = 210
-  ? numeric: There are [n = 5 | 6 | 7] distinguishable light switches on a panel. In how many ways can exactly [k = 3 | 2] be on and the rest off?
+  ? numeric #qcrrn: There are [n = 5 | 6 | 7] distinguishable light switches on a panel. In how many ways can exactly [k = 3 | 2] be on and the rest off?
     = fact(n) / (fact(k) * fact(n - k))
     why: $\tfrac{n!}{k!\,(n-k)!}$ with $n$ = [n] and $k$ = [k].
-  ? choice: Why divide by $3!$ when a label has degree 3?
+  ? choice #q6cdz: Why divide by $3!$ when a label has degree 3?
     (x) the three things it takes can be reordered among themselves without changing the mapping
     ( ) three of the things are left out
     ( ) each thing can be used three times
@@ -451,27 +459,27 @@
 - One choice from each factor   @m3.binom.count.choose
   can: Explain where the terms of an expansion come from.
   links: @m3.dogma.rules.not
-  bite: $(a + b)^3$ is $(a + b)(a + b)(a + b)$. Each term of the expansion is made by picking $a$ or $b$ from each of the three factors and multiplying the picks. The term $a^2 b$ shows up once for every way to pick $b$ from exactly one factor: three ways. So its coefficient is 3. A coefficient is a count of ways to choose.
-  ? numeric: In $(a + b)^3$, how many ways are there to pick $b$ from exactly one of the three factors?
+  bite: $(a + b)^3$ is $(a + b)(a + b)(a + b)$. Each term of the expansion is made by picking $a$ or $b$ from each of the three factors and multiplying the picks. The term $a^2 b$ shows up once for every way to pick $b$ from exactly one factor, of which there are three, so its coefficient is 3. A coefficient is a count of ways to choose.
+  ? numeric #qx9me: In $(a + b)^3$, how many ways are there to pick $b$ from exactly one of the three factors?
     = 3
-  ? numeric: How many terms are there in $(a + b)^4$ before like terms are collected?
+  ? numeric #q5psy: How many terms are there in $(a + b)^4$ before like terms are collected?
     = 16
     why: Two choices from each of four factors: $2^4$.
-  ? numeric: What is the coefficient of $a^2 b^2$ in $(a + b)^4$?
+  ? numeric #qk6x7: What is the coefficient of $a^2 b^2$ in $(a + b)^4$?
     = 6
     why: Choose which two of the four factors give $b$: 6 ways.
 
 - n choose k   @m3.binom.count.formula
   can: Compute a binomial coefficient.
   links: @m3.count.slot.map
-  bite: The number of ways to choose $k$ things out of $n$ is written $\binom{n}{k}$ and equals $\tfrac{n!}{k!\,(n-k)!}$. In practice, write $k$ falling factors starting at $n$ on top and $k!$ below: $\binom{5}{2} = \tfrac{5 \cdot 4}{2 \cdot 1} = 10$. Choosing which $k$ to take is the same as choosing which $n - k$ to leave, so $\binom{n}{k} = \binom{n}{n-k}$.
-  ? row: Evaluate.
+  bite: The number of ways to choose $k$ things out of $n$ is written $\binom{n}{k}$ and equals $\tfrac{n!}{k!\,(n-k)!}$. In practice, $k$ falling factors starting at $n$ are written on top and $k!$ below: $\binom{5}{2} = \tfrac{5 \cdot 4}{2 \cdot 1} = 10$. Choosing which $k$ to take is the same as choosing which $n - k$ to leave, so $\binom{n}{k} = \binom{n}{n-k}$.
+  ? row #q3afk: Evaluate.
     | $\binom{5}{2}$      = 10
     | $\binom{6}{3}$      = 20
     | $\binom{7}{1}$      = 7
     | $\binom{7}{6}$      = 7
     | $\binom{4}{0}$      = 1
-  ? numeric: What is $\binom{n}{k}$ when $n$ = [n = 10 | 9 | 12] and $k$ = [k = 8 | 7]?
+  ? numeric #qasex: What is $\binom{n}{k}$ when $n$ = [n = 10 | 9 | 12] and $k$ = [k = 8 | 7]?
     = fact(n) / (fact(k) * fact(n - k))
     why: The same as $\binom{n}{n-k}$, which has fewer factors to multiply: here $n - k$ = [= n - k].
 
@@ -481,50 +489,50 @@
 - The rule of the triangle   @m3.binom.pascal.rule
   can: Build a row of Pascal's triangle from the row above.
   bite: Each entry is the sum of the two entries above it, with 1 at both ends. Row 4 is 1, 4, 6, 4, 1. Row $n$ lists $\binom{n}{0}, \binom{n}{1}, \ldots, \binom{n}{n}$, so it is also the list of coefficients of $(a + b)^n$.
-  ? typed: Row 4 of Pascal's triangle is 1, 4, 6, 4, 1. Write row 5, with commas.
+  ? typed #q9df2: Row 4 of Pascal's triangle is 1, 4, 6, 4, 1. Write row 5, with commas.
     = 1, 5, 10, 10, 5, 1
     = 1,5,10,10,5,1
-  ? numeric: What do the entries of row [n = 5 | 4 | 6 | 7 | 8] add up to?
+  ? numeric #qqbb9: What do the entries of row [n = 5 | 4 | 6 | 7 | 8] of Pascal's triangle add up to?
     = 2^n
     why: Every row sums to $2^n$: all the ways to pick from $n$ factors.
-  ? numeric: In row 6, what is the entry after 1 and 6?
+  ? numeric #q5hbv: In row 6 of Pascal's triangle, what is the entry after 1 and 6?
     = 15
 
 - Why the rule holds   @m3.binom.pascal.lcd
   can: Prove the triangle's rule from the explicit form of a coefficient.
-  bite: Write a coefficient as $\frac{N!}{A!\,B!}$ with $A + B = N$. The triangle's rule says two neighbors add to the one below: $\frac{N!}{A!\,B!} + \frac{N!}{(A+1)!\,(B-1)!} = \frac{(N+1)!}{(A+1)!\,B!}$. To add the fractions, use the least common denominator $(A+1)!\,B!$. A factorial is built from the one before, $(A+1)! = (A+1) \cdot A!$, so the first fraction needs a factor $(A+1)$ on top and bottom and the second needs a factor $B$. The tops add to $N!\,(A + 1 + B) = N!\,(N+1) = (N+1)!$. For example $\frac{13!}{9!\,4!} + \frac{13!}{10!\,3!} = \frac{14!}{10!\,4!}$: 715 + 286 = 1001.
-  ? choice: To add $\frac{N!}{A!\,B!}$ and $\frac{N!}{(A+1)!\,(B-1)!}$, what is the least common denominator?
+  bite: A coefficient can be written as $\frac{N!}{A!\,B!}$ with $A + B = N$. The triangle's rule says two neighbors add to the one below: $\frac{N!}{A!\,B!} + \frac{N!}{(A+1)!\,(B-1)!} = \frac{(N+1)!}{(A+1)!\,B!}$. The fractions are added over the least common denominator $(A+1)!\,B!$. A factorial is built from the one before, $(A+1)! = (A+1) \cdot A!$, so the first fraction needs a factor $(A+1)$ on top and bottom and the second needs a factor $B$. The tops add to $N!\,(A + 1 + B) = N!\,(N+1) = (N+1)!$. For example $\frac{13!}{9!\,4!} + \frac{13!}{10!\,3!} = \frac{14!}{10!\,4!}$: 715 + 286 = 1001.
+  ? choice #qp5vw: To add $\frac{N!}{A!\,B!}$ and $\frac{N!}{(A+1)!\,(B-1)!}$, what is the least common denominator?
     (x) $(A+1)!\,B!$
     ( ) $A!\,B!$
     ( ) $A!\,(B-1)!$
     ( ) $(A+1)!\,(B-1)!\,A!\,B!$
-  ? choice: What factor does the first fraction, $\frac{N!}{A!\,B!}$, need on top and bottom?
+  ? choice #q55ub: What factor does the first fraction, $\frac{N!}{A!\,B!}$, need on top and bottom?
     (x) $(A+1)$
     ( ) $B$
     ( ) $(N+1)$
     ( ) $A$
-  ? row: Simplify to a single binomial coefficient and give its value.
+  ? row #qgkbn: Simplify to a single binomial coefficient and give its value.
     | $\frac{4!}{2!\,2!} + \frac{4!}{3!\,1!}$          = 10
     | $\frac{5!}{3!\,2!} + \frac{5!}{4!\,1!}$          = 15
     | $\frac{8!}{6!\,2!} + \frac{8!}{7!\,1!}$          = 36
     | $\frac{22!}{3!\,19!} + \frac{22!}{2!\,20!}$      = 1771
-  ? numeric: $\frac{22!}{3!\,19!} + \frac{22!}{2!\,20!} = \frac{N!}{3!\,20!}$ for which $N$?
+  ? numeric #q8wp7: $\frac{22!}{3!\,19!} + \frac{22!}{2!\,20!} = \frac{N!}{3!\,20!}$ for which $N$?
     = 23
-  ? numeric: Work from the inside out: $\frac{2!}{0!\,2!} + \frac{2!}{1!\,1!} + \frac{3!}{2!\,1!} + \frac{4!}{3!\,1!} + \frac{5!}{4!\,1!} + \frac{6!}{5!\,1!}$. What single value is it?
+  ? numeric #qbgtm: Work from the inside out: $\frac{2!}{0!\,2!} + \frac{2!}{1!\,1!} + \frac{3!}{2!\,1!} + \frac{4!}{3!\,1!} + \frac{5!}{4!\,1!} + \frac{6!}{5!\,1!}$. What single value is it?
     = 21
     why: Each addition steps down the triangle: the whole sum is $\frac{7!}{5!\,2!}$. It is also 1 + 2 + 3 + 4 + 5 + 6.
 
 - Multiplying a row by (A + B)   @m3.binom.pascal.mult
   can: Explain why multiplying an expansion by $(A + B)$ gives the next row.
-  bite: Take the expansion of $(A+B)^3$ and multiply it by $(A + B)$. Distribute: $A$ times the whole row, plus $B$ times the whole row. Multiplying by $A$ raises every power of $A$ by one. Multiplying by $B$ raises every power of $B$ by one. A term such as $A^2B^2$ then arrives twice, once from $A \cdot 3A^1B^2$ and once from $B \cdot 3A^2B^1$, and its coefficient is the sum of those two neighbors: 6. That is the rule of the triangle, seen as like terms being collected.
-  ? numeric: In $(A+B) \cdot (A^3 + 3A^2B + 3AB^2 + B^3)$, what is the coefficient of $A^2B^2$?
+  bite: Suppose that the expansion of $(A+B)^3$ is multiplied by $(A + B)$. Distributing gives $A$ times the whole row plus $B$ times the whole row. Multiplying by $A$ raises every power of $A$ by one. Multiplying by $B$ raises every power of $B$ by one. A term such as $A^2B^2$ then arrives twice, once from $A \cdot 3A^1B^2$ and once from $B \cdot 3A^2B^1$, and its coefficient is the sum of those two neighbors: 6. That is the rule of the triangle, seen as like terms being collected.
+  ? numeric #qeg93: In $(A+B) \cdot (A^3 + 3A^2B + 3AB^2 + B^3)$, what is the coefficient of $A^2B^2$?
     = 6
-  ? choice: In that product, which two terms of the row combine into the $A^3B$ term?
+  ? choice #qwxeg: In the product $(A+B) \cdot (A^3 + 3A^2B + 3AB^2 + B^3)$, which two terms combine into the $A^3B$ term?
     (x) $A \cdot 3A^2B$ and $B \cdot A^3$
     ( ) $A \cdot A^3$ and $B \cdot B^3$
     ( ) $A \cdot 3AB^2$ and $B \cdot 3A^2B$
     ( ) $A \cdot A^3$ only
-  ? choice: The first expression, $(A+B)$ times the row for the cube, expanded from:
+  ? choice #q4ubw: The product $(A+B) \cdot (A^3 + 3A^2B + 3AB^2 + B^3)$ is the expansion of:
     (x) $(A+B)^4$
     ( ) $(A+B)^3$
     ( ) $(A+B)^2$
@@ -533,30 +541,30 @@
 - The binomial theorem   @m3.binom.pascal.thm
   can: Expand a power of a binomial.
   bite: $(a + b)^n$ is the sum of the terms $\binom{n}{k}\,a^{n-k}\,b^k$ for $k$ from 0 to $n$. The powers of $a$ fall from $n$ to 0, the powers of $b$ rise from 0 to $n$, and the coefficients are row $n$ of the triangle. For example $(a + b)^3 = a^3 + 3a^2 b + 3ab^2 + b^3$.
-  ? typed: Expand $(a + b)^2$.
+  ? typed #q6a62: Expand $(a + b)^2$.
     = a^2 + 2ab + b^2
-  ? numeric: What is the coefficient of $a^3 b^2$ in $(a + b)^5$?
+  ? numeric #qs2uk: What is the coefficient of $a^3 b^2$ in $(a + b)^5$?
     = 10
-  ? numeric: What is the coefficient of $x^2$ in $(x + c)^4$ when $c$ = [c = 3 | 2 | 5]?
+  ? numeric #qejys: What is the coefficient of $x^2$ in $(x + c)^4$ when $c$ = [c = 3 | 2 | 5]?
     = 6 * c^2
     why: $\binom{4}{2}\,x^2\,c^2$, which is 6 × [= c^2].
-  ? numeric: What is the coefficient of $x$ in $(x + c)^3$ when $c$ = [c = 2 | 3 | 4]?
+  ? numeric #q56he: What is the coefficient of $x$ in $(x + c)^3$ when $c$ = [c = 2 | 3 | 4]?
     = 3 * c^2
     why: $\binom{3}{2}\,x\,c^2$, which is 3 × [= c^2].
 
 - Polynomial coefficients   @m3.binom.pascal.multi
   can: Count and weigh the terms of a power of a sum of several terms.
-  bite: In $(A + B + C + D)^5$ each of the five factors contributes one of four letters. A term such as $A^2BCD$ has a polynomial coefficient, the factorial of the total over the factorial of every category: $\frac{5!}{2!\,1!\,1!\,1!}$, a mapping of five factors onto letters with those degrees. A polynomial coefficient is also a product of binomial coefficients, one for each split of a nested two-way tree. Open the one in the figure. The distinct terms are all the ways to share 5 among four exponents, which are the lattice points of a tetrahedron: $\frac{8!}{5!\,3!} = 56$ of them.
+  bite: In $(A + B + C + D)^5$ each of the five factors contributes one of four letters. A term such as $A^2BCD$ has a polynomial coefficient, the factorial of the total over the factorial of every category: $\frac{5!}{2!\,1!\,1!\,1!}$, a mapping of five factors onto letters with those degrees. A polynomial coefficient is also a product of binomial coefficients, one for each split of a nested two-way tree. The one in the figure can be opened to show this. The distinct terms are all the ways to share 5 among four exponents, which are the lattice points of a tetrahedron: $\frac{8!}{5!\,3!} = 56$ of them.
   figure: coef 2 1 1 1
   links: @m3.count.slot.map @m3.simplex.lattice.shape
-  ? numeric: {have:-p "$(A + B + C + D)^5$" ?#distinct.term+ ~"after like terms are collected"}
+  ? numeric #q9qs3: {have:-p "$(A + B + C + D)^5$" ?#distinct.term+ ~"after like terms are collected"}
     = 56
-  ? numeric: What is the coefficient of $A^2BCD$ in $(A + B + C + D)^5$?
+  ? numeric #qpjd3: What is the coefficient of $A^2BCD$ in $(A + B + C + D)^5$?
     = 60
-  ? numeric: {have:-p "$(A + B + C)^4$" ?#distinct.term+}
+  ? numeric #q75er: {have:-p "$(A + B + C)^4$" ?#distinct.term+}
     = 15
     why: Share 4 among three exponents: a triangle of lattice points, $\frac{6!}{4!\,2!}$.
-  ? numeric: What is the coefficient of $A^2B^2$ in $(A + B + C)^4$?
+  ? numeric #q5qwm: What is the coefficient of $A^2B^2$ in $(A + B + C)^4$?
     = 6
 
 ## Simplex numbers   @m3.simplex
@@ -568,17 +576,17 @@
 - Running totals   @m3.simplex.diag.sum
   can: Find a running total on one diagonal as a single entry on the next.
   bite: The first diagonal of the triangle is all ones. The second is the natural numbers 1, 2, 3, 4. The third is the triangular numbers 1, 3, 6, 10: each is a running total of the natural numbers. The fourth is the tetrahedral numbers 1, 4, 10, 20: running totals of the triangular numbers. The fifth is the pentachoral numbers 1, 5, 15, 35: running totals of the tetrahedral numbers. Every diagonal is the running total of the one before, so any partial sum along a diagonal can be read off as one entry on the next diagonal over.
-  ? rank: Order these diagonals as they appear, from the edge of the triangle inward.
+  ? rank #qh42d: Order these diagonals as they appear, from the edge of Pascal's triangle inward.
     | ones
     | natural numbers
     | triangular numbers
     | tetrahedral numbers
     | pentachoral numbers
-  ? row: What is each running total?
+  ? row #qserf: What is each running total?
     | $1 + 2 + 3 + 4$              = 10
     | $1 + 3 + 6 + 10$             = 20
     | $1 + 4 + 10 + 20$            = 35
-  ? match: Match each running total to its name.
+  ? match #qcvgn: Match each running total to its name.
     | natural numbers, summed         = triangular number
     | triangular numbers, summed      = tetrahedral number
     | tetrahedral numbers, summed     = pentachoral number
@@ -586,12 +594,12 @@
 - As binomial coefficients   @m3.simplex.diag.coef
   can: Write a simplex number as a binomial coefficient.
   bite: A diagonal is the set of entries with one fixed factorial underneath. The $n$th triangular number is $\binom{n+1}{2}$, the $n$th tetrahedral number is $\binom{n+2}{3}$, and the $n$th pentachoral number is $\binom{n+3}{4}$. So $1 + 2 + \cdots + 100$ is $\binom{101}{2} = 5050$ with no adding needed.
-  ? numeric: What is $1 + 2 + 3 + \cdots + [n = 20 | 10 | 30 | 40 | 100]$?
+  ? numeric #qgswy: What is $1 + 2 + 3 + \cdots + [n = 20 | 10 | 30 | 40 | 100]$?
     = n * (n + 1) / 2
     why: The triangular number $\binom{n+1}{2}$.
-  ? numeric: What is the 5th tetrahedral number, $\binom{7}{3}$?
+  ? numeric #qhjgc: What is the 5th tetrahedral number, $\binom{7}{3}$?
     = 35
-  ? numeric: The sum of the first 6 triangular numbers is which tetrahedral number? Give its value.
+  ? numeric #q7vxw: The sum of the first 6 triangular numbers is which tetrahedral number? Give its value.
     = 56
     why: $\binom{8}{3}$.
 
@@ -600,92 +608,91 @@
 
 - Points in a triangle or a tetrahedron   @m3.simplex.lattice.shape
   can: See a simplex number as a count of lattice points.
-  bite: Stack dots in a right triangle with 1, 2, 3, … in successive rows and you have a triangular number. Stack those triangles into a pyramid and you have a tetrahedral number. One more dimension gives the pentachoral numbers. A binomial coefficient counts the lattice points in a right simplex, and the lower number of the coefficient is the number of dimensions.
-  ? row: In how many dimensions does each shape live?
+  bite: Dots stacked in a right triangle, with 1, 2, 3, … in successive rows, make a triangular number, and those triangles stacked into a pyramid make a tetrahedral number. One more dimension gives the pentachoral numbers. A binomial coefficient counts the lattice points in a right simplex, and the lower number of the coefficient is the number of dimensions.
+  ? row #qskdc: In how many dimensions does each shape live?
     slider: 1 | 2 | 3 | 4
     | triangular number      = 2
     | tetrahedral number     = 3
     | pentachoral number     = 4
-  ? numeric: A right triangle of dots has 1 dot in its first row, 2 in the next, and so on to [n = 7 | 6 | 9 | 12] in its last. How many dots?
+  ? numeric #q3wth: A right triangle of dots has 1 dot in its first row, 2 in the next, and so on to [n = 7 | 6 | 9 | 12] in its last. How many dots?
     = n * (n + 1) / 2
 
 - A table split three ways   @m3.simplex.lattice.table
   can: Count the cells of a square table above, on and below its diagonal.
-  bite: Take an $n$ by $n$ table with row index $i$ and column index $j$. The cells with $i = j$ are the diagonal: $n$ of them. The cells with $i < j$ make a right triangle of $\binom{n}{2}$ cells, and the cells with $i > j$ make another. Check: $n + 2\binom{n}{2} = n^2$. With three indices, the cells with $i < j < k$ number $\binom{n}{3}$, a tetrahedron.
-  ? row: In a 10 by 10 table, how many cells have:
+  bite: In an $n$ by $n$ table with row index $i$ and column index $j$, the cells with $i = j$ are the diagonal, of which there are $n$. The cells with $i < j$ make a right triangle of $\binom{n}{2}$ cells, and the cells with $i > j$ make another. As a check, $n + 2\binom{n}{2} = n^2$. With three indices, the cells with $i < j < k$ number $\binom{n}{3}$, a tetrahedron.
+  ? row #qmnsk: In a 10 by 10 table, how many cells have:
     | $i = j$      = 10
     | $i < j$      = 45
     | $i > j$      = 45
-  ? numeric: In an $n$ by $n$ table with $n = [n = 6 | 5..12]$, how many cells have $i < j$?
+  ? numeric #qw9kt: In an $n$ by $n$ table with $n = [n = 6 | 5..12]$, how many cells have $i < j$?
     = n * (n - 1) / 2
-  ? numeric: Three indices each run from 1 to [n = 6 | 5 | 7 | 8]. How many triples have $i < j < k$?
+  ? numeric #q5fhf: Three indices each run from 1 to [n = 6 | 5 | 7 | 8]. How many triples have $i < j < k$?
     = n * (n - 1) * (n - 2) / 6
     why: $\binom{n}{3}$.
 
 - Dice   @m3.simplex.lattice.dice
   can: Count the ways to roll a given total without listing them.
-  bite: How many ways can 3 dice total 8? Take one pip off each die, so each shows 0 to 5 and the total is 5. Now you are spreading 5 pips over 3 dice: lattice points on a triangle, $\binom{5+2}{2} = 21$. The general count for spreading $s$ pips over $d$ dice is $\binom{s+d-1}{d-1}$. It is exact as long as no die would need more than 5 extra pips. When some could, subtract the arrangements where a die overflows.
-  ? numeric: {total.can 3.die+ "8" in ?#way+} Order matters.
+  bite: How many ways can 3 dice total 8? If one pip is taken off each die, each shows 0 to 5 and the total is 5, so that the question becomes one of spreading 5 pips over 3 dice, whose answers are the lattice points on a triangle, $\binom{5+2}{2} = 21$ of them. The general count for spreading $s$ pips over $d$ dice is $\binom{s+d-1}{d-1}$. It is exact as long as no die would need more than 5 extra pips. When some could, the arrangements in which a die overflows have to be subtracted.
+  ? numeric #qfjr3: {total.can 3.die+ "8" in ?#way+} Order matters.
     = 21
-  ? numeric: {total.can 4.die+ "9" in ?#way+}
+  ? numeric #qbb8a: {total.can 4.die+ "9" in ?#way+}
     = 56
     why: Spread 5 extra pips over 4 dice: $\binom{8}{3}$.
-  ? numeric: {total.can 2.die+ "7" in ?#way+}
+  ? numeric #qy8nx: {total.can 2.die+ "7" in ?#way+}
     = 6
-  ? numeric: {total.can 6.die+ "24" in ?#way+}
+  ? numeric #q7cjc: {total.can 6.die+ "24" in ?#way+}
     = 3431
     why: Spread 18 extra pips over 6 dice, $\binom{23}{5} = 33649$, then correct for dice above 5 extra: subtract $6\binom{17}{5}$, add back $15\binom{11}{5}$, subtract $20\binom{5}{5}$. That is 33649 − 37128 + 6930 − 20.
 
 - Tabulating   @m3.simplex.lattice.tab
   can: Lay out every arrangement of a string in a table and see why the table is a simplex.
-  bite: To enumerate is to count. To tabulate is to lay every case out so that none can be missed. Tabulate the arrangements of AAAABBB by where the three B's sit: give the table three indices, one for each B's position. The second B must come after the first and the third after the second, so along every index the table tapers by one cell per step: each tick of one B uses up a free place for the others. What is left is a tetrahedron of cells, and the number of cells is the coefficient $\frac{7!}{4!\,3!} = 35$. The figure ticks through the table in order.
+  bite: To enumerate is to count. To tabulate is to lay every case out so that none can be missed. The arrangements of AAAABBB can be tabulated by where the three B's sit, in a table that has three indices, one for the position of each B. The second B must come after the first and the third after the second, so along every index the table tapers by one cell per step: each tick of one B uses up a free place for the others. What is left is a tetrahedron of cells, and the number of cells is the coefficient $\frac{7!}{4!\,3!} = 35$. The figure ticks through the table in order.
   figure: tabulate AAAABBB
-  ? numeric: How many arrangements does AAAABBB have?
+  ? numeric #qt97g: How many arrangements does AAAABBB have?
     = 35
-  ? row: In the table for AAAABBB, how many cells are in the layer where the first B is in:
+  ? row #qxmkb: The arrangements of AAAABBB are tabulated by where the three B's sit, in layers set by the place of the first B. How many cells are in the layer where the first B is in:
     | place 1      = 15
     | place 2      = 10
     | place 3      = 6
     | place 4      = 3
     | place 5      = 1
-  ? choice: {have:-p "each layer of the table" "fewer cells than the one before" ?why}
+  ? choice #qpvcu: {have:-p "each layer of the table" "fewer cells than the one before" ?why}
+    paper: In a table of the arrangements of AAAABBB, layered by the place of the first B, why does each layer have fewer cells than the one before?
     (x) moving the first B along by one leaves one place fewer for the others
     ( ) the letters run out
     ( ) later arrangements repeat earlier ones
     ( ) the table is cut off to save space
-  ? numeric: {have:-p "AAAAABB" ?#arrangement+} Its table is a single triangle.
+  ? numeric #qn4ah: {have:-p "AAAAABB" ?#arrangement+} Its table is a single triangle.
     = 21
 
 - Tabulating three letters   @m3.simplex.lattice.tab3
-  scope: extra
   can: Tabulate the arrangements of a string with three different letters.
-  bite: For AAABBCC, tabulate in two stages. First place the two B's: any two of the seven places, a triangle of 21 cells. Inside each of those cells, place the two C's among the five places still free: a small triangle of 10. The A's take what is left. The table is a triangle of triangles with $21 \cdot 10 = 210$ cells, which is the polynomial coefficient $\frac{7!}{3!\,2!\,2!}$. The two stages are two binomial coefficients: split 7 into 2 and 5, then split the 5 into 2 and 3. The 5 is an inner node of that tree. It sits under the first fraction and on top of the second, and cancels. Open the coefficient below the table to see it, and scroll on it to split in another order.
+  bite: AAABBCC is tabulated in two stages. The two B's are placed first, in any two of the seven places, which makes a triangle of 21 cells, and inside each of those cells the two C's are placed among the five places that are still free, which makes a small triangle of 10. The A's take what is left. The table is a triangle of triangles with $21 \cdot 10 = 210$ cells, which is the polynomial coefficient $\frac{7!}{3!\,2!\,2!}$. The two stages are two binomial coefficients, the first splitting 7 into 2 and 5 and the second splitting the 5 into 2 and 3. The 5 is an inner node of that tree. It sits under the first fraction and on top of the second, and cancels. This can be seen by opening the coefficient below the table, and scrolling on it splits in another order.
   links: @m3.count.slot.map @m3.binom.pascal.multi
   figure: tabulate AAABBCC ;; coef 2 3 2
-  ? numeric: How many arrangements does AAABBCC have?
+  ? numeric #q8ujd: How many arrangements does AAABBCC have?
     = 210
-  ? row: In the table for AAABBCC, how many:
+  ? row #qcc6d: In the table for AAABBCC, how many:
     | ways to place the two B's among seven places             = 21
     | ways to place the two C's among the five places left     = 10
-  ? choice: Why is the count for AAABBCC a product of two triangular numbers?
+  ? choice #q4xam: Why is the count for AAABBCC a product of two triangular numbers?
     (x) the B's are placed first and then the C's, and each placement is tabulated by a triangle
     ( ) there are two letters that appear twice, so the count is doubled
     ( ) the string has two halves
     ( ) triangular numbers always multiply to factorials
-  ? numeric: $\frac{7!}{3!\,2!\,2!} = \frac{7!}{3!\,4!} \cdot \frac{4!}{2!\,2!}$. What are the two factors multiplied? Give the first one.
+  ? numeric #qhgx2: $\frac{7!}{3!\,2!\,2!} = \frac{7!}{3!\,4!} \cdot \frac{4!}{2!\,2!}$. What are the two factors multiplied? Give the first one.
     = 35
-  ? choice: In $\frac{7!}{3!\,4!} \cdot \frac{4!}{2!\,2!}$, which number is neither the root of the tree nor a leaf?
+  ? choice #q5r46: In $\frac{7!}{3!\,4!} \cdot \frac{4!}{2!\,2!}$, which number is neither the root of the tree nor a leaf?
     (x) 4
     ( ) 7
     ( ) 3
     ( ) 2
     why: 7 is the root and 3, 2, 2 are the leaves. The 4 is the inner node, and it cancels.
-  ? choice: After the inner nodes cancel, what is left in the denominator?
+  ? choice #qy7kj: After the inner nodes cancel, what is left in the denominator?
     (x) the factorials of all the leaves
     ( ) the factorial of the root
     ( ) the factorials of the inner nodes
     ( ) nothing
-  ? numeric: How many arrangements does AABBC have?
+  ? numeric #qtbqe: How many arrangements does AABBC have?
     = 30
     why: $\frac{5!}{2!\,2!\,1!}$.
-
