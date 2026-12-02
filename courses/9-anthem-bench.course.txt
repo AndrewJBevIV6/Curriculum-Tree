@@ -1,0 +1,130 @@
+# Anthem bench   @bench
+  can: Try each variant of the quantity anthem side by side. This root is shown in the developer view only.
+
+## The quantity anthem   @bench.q
+  can: Answer the same kinds of question through each variant of the anthem.
+
+### Scalar variants   @bench.q.s
+  can: Compare the template with and without its ornaments.
+
+- Bare template   @bench.q.s.bare
+  can: Answer with the mantissa, the power of ten and the unit tiles alone.
+  bite: This variant carries neither the kinds of quantity nor the interpretation lister, so that the template of mantissa, power of ten and unit tiles can be seen by itself, with the contracted form under it.
+  ? numeric #qzfqg: A cart of mass [m = 2 kg | 1..9 kg] moves at [v = 3 m/s | 1..9 m/s]. What is its momentum?
+    anthem: quantity kinds=off lister=off
+    = m * v
+  ? numeric #q6rh3: A cart of mass [m = 2 kg | 1..9 kg] moves at [v = 3 m/s | 1..9 m/s]. What is its kinetic energy?
+    anthem: quantity kinds=off lister=off
+    = m * v^2 / 2
+  ? numeric #qz5wc: A point on a wheel of radius [r = 0.5 m | 0.2 m | 0.25 m | 0.4 m] moves at [v = 3 m/s | 1..9 m/s]. What is the wheel's angular velocity?
+    anthem: quantity kinds=off lister=off
+    = v / r
+
+- With the kinds of quantity   @bench.q.s.kinds
+  can: Answer while the tiles glow by kind of quantity.
+  bite: This variant adds the ruby that names the kind of quantity, with its glow on the tiles whose power is not 0, and leaves the lister out.
+  ? numeric #qxshs: A cart of mass [m = 2 kg | 1..9 kg] moves at [v = 3 m/s | 1..9 m/s]. What is its momentum?
+    anthem: quantity lister=off
+    = m * v
+  ? numeric #q5cu3: A cart of mass [m = 2 kg | 1..9 kg] moves at [v = 3 m/s | 1..9 m/s]. What is its kinetic energy?
+    anthem: quantity lister=off
+    = m * v^2 / 2
+  ? numeric #qcvtf: A point on a wheel of radius [r = 0.5 m | 0.2 m | 0.25 m | 0.4 m] moves at [v = 3 m/s | 1..9 m/s]. What is the wheel's angular velocity?
+    anthem: quantity lister=off
+    = v / r
+
+- With the interpretation lister   @bench.q.s.lister
+  can: Answer while the pad lists what the unit could be.
+  bite: This variant adds the pad on which the library lists the quantities that the unit now held by the tiles could measure, and leaves the kinds of quantity out.
+  ? numeric #qwn39: A cart of mass [m = 2 kg | 1..9 kg] moves at [v = 3 m/s | 1..9 m/s]. What is its momentum?
+    anthem: quantity kinds=off
+    = m * v
+  ? numeric #qgqmm: A cart of mass [m = 2 kg | 1..9 kg] moves at [v = 3 m/s | 1..9 m/s]. What is its kinetic energy?
+    anthem: quantity kinds=off
+    = m * v^2 / 2
+  ? numeric #qngvz: A point on a wheel of radius [r = 0.5 m | 0.2 m | 0.25 m | 0.4 m] moves at [v = 3 m/s | 1..9 m/s]. What is the wheel's angular velocity?
+    anthem: quantity kinds=off
+    = v / r
+
+- With every ornament   @bench.q.s.full
+  can: Answer through the anthem as the Physics course now shows it.
+  bite: This variant is the anthem as it stands on the pulley and ramp questions of the Physics course, with the kinds of quantity and the lister together.
+  ? numeric #qzu72: A cart of mass [m = 2 kg | 1..9 kg] moves at [v = 3 m/s | 1..9 m/s]. What is its momentum?
+    anthem: quantity
+    = m * v
+  ? numeric #qfwzt: A cart of mass [m = 2 kg | 1..9 kg] moves at [v = 3 m/s | 1..9 m/s]. What is its kinetic energy?
+    anthem: quantity
+    = m * v^2 / 2
+  ? numeric #q7feb: A point on a wheel of radius [r = 0.5 m | 0.2 m | 0.25 m | 0.4 m] moves at [v = 3 m/s | 1..9 m/s]. What is the wheel's angular velocity?
+    anthem: quantity
+    = v / r
+
+- With derived units   @bench.q.s.derived
+  can: Trade base units for named units through tiles that are factors of 1.
+  bite: This variant adds a second row of tiles under the unit factors, each of which is a dimensionless 1 written as a named unit over its composite equivalent: N over kg m s⁻², J over N m, W over J s⁻¹, Pa over N m⁻² and Hz over s⁻¹. A power set on one of them by scroll trades the composite for the name in the sparse form, while the value and the dimension stay what the unit factors make them, so that a joule is reached through the newton.
+  ? numeric #qxxdm: A cart of mass [m = 2 kg | 1..9 kg] accelerates at [a = 3 m/s² | 1..9 m/s²]. What is the net force on it?
+    anthem: quantity derived
+    = m * a
+  ? numeric #qs7vd: A force of [F = 20 N | 10..90 N] pushes a crate through [d = 3 m | 1..9 m] along its own line. How much work does it do?
+    anthem: quantity derived
+    = F * d
+  ? numeric #q5zq4: A force of [F = 20 N | 10..90 N] pulls a sled at a steady [v = 3 m/s | 1..9 m/s] along its own line. What power does it deliver?
+    anthem: quantity derived
+    = F * v
+  ? numeric #qnwe2: A force of [F = 60 N | 20 N | 40 N | 80 N] presses evenly on a plate of area [A = 2 m² | 4 m² | 5 m²]. What is the pressure on the plate?
+    anthem: quantity derived
+    = F / A
+  ? numeric #q4upp: A charge of [q = 6 C | 12 C | 18 C | 24 C] passes through a wire in [t = 2 s | 3 s]. What is the current in the wire?
+    anthem: quantity derived
+    = q / t
+  ? numeric #qy5w5: A crate holds [n = 36 | 48 | 60 | 84] eggs. How many eggs is that?
+    anthem: quantity derived
+    = n
+
+- With a digit strip for the mantissa   @bench.q.s.digits
+  can: Type the number into imprinted cells and set its number of significant digits by scroll.
+  bite: This variant replaces the box of the mantissa with a strip of imprinted cells that fill with digits as they are typed while the strip has the focus, beside a narrow tile of its own for the sign. A scroll over the strip sets the number of significant digits, so that digits typed past it are covered by faint question marks and missing ones up to it are written as zeros.
+  ? numeric #q48bq: A cart of mass [m = 2 kg | 1..9 kg] moves at [v = 3 m/s | 1..9 m/s]. What is its momentum?
+    anthem: quantity digits
+    = m * v
+  ? numeric #q3d8y: A cart of mass [m = 2 kg | 1..9 kg] moves at [v = 3 m/s | 1..9 m/s]. What is its kinetic energy?
+    anthem: quantity digits
+    = m * v^2 / 2
+  ? numeric #q83sw: A point on a wheel of radius [r = 0.5 m | 0.2 m | 0.25 m | 0.4 m] moves at [v = 3 m/s | 1..9 m/s]. What is the wheel's angular velocity?
+    anthem: quantity digits
+    = v / r
+  ? numeric #qmaen: A cart of mass [m = 2.5 kg | 1.5 kg | 3.5 kg | 4.5 kg] moves at [v = 4.2 m/s | 2.6 m/s | 6.4 m/s]. What is its momentum? Both givens are known to two significant digits.
+    anthem: quantity digits precision=2
+    = m * v
+
+### Vector variants   @bench.q.v
+  can: Answer a vector quantity with one row for each axis.
+
+- A row for each axis   @bench.q.v.rows
+  can: Answer a vector by setting the number of axes and filling one row for each.
+  bite: This variant has a tile that sets the number of axes of the space, from 1 to 3, and a whole row of the template for each axis. A direction tile stands in each row in the place of the context tile and holds one of the two words of its axis, while a minus sign on the number stays independent of that word. The powers of the unit factors move together in every row, since a vector has one dimension, whereas the number, the power of ten and the prefixes belong to each row.
+  ? numeric #qyt6k: A walk goes 3 m right and 2 m up, then 5 m left and 4 m up. What is the total displacement?
+    anthem: quantity vector
+    = 2 m left, 6 m up
+  ? numeric #qeugp: A puck of mass 0.2 kg slides at 4 m/s to the right. What is its momentum?
+    anthem: quantity vector
+    = 0.8 kg m/s right
+  ? numeric #qx8s3: A force of 30 N to the right and a force of 40 N downward act on a crate. What is the net force?
+    anthem: quantity vector
+    = 30 N right, 40 N down
+  ? numeric #qgnp6: A drone flies 300 m east, then 400 m north, then climbs 50 m. What is its displacement?
+    anthem: quantity vector frame=compass
+    = 300 m east, 400 m north, 50 m up
+
+- A row for each axis, sparse form in one line   @bench.q.v.line
+  can: Answer a vector whose sparse form is written in one line between angle brackets.
+  bite: This variant is the same as the one before it except in its sparse form, which is written in one line between angle brackets with a comma after each component.
+  ? numeric #qw8ph: A walk goes 3 m right and 2 m up, then 5 m left and 4 m up. What is the total displacement?
+    anthem: quantity vector sparse=line
+    = 2 m left, 6 m up
+  ? numeric #qm6sd: A force of 30 N to the right and a force of 40 N downward act on a crate. What is the net force?
+    anthem: quantity vector sparse=line
+    = 30 N right, 40 N down
+  ? numeric #q3kt7: A drone flies 300 m east, then 400 m north, then climbs 50 m. What is its displacement?
+    anthem: quantity vector frame=compass sparse=line
+    = 300 m east, 400 m north, 50 m up

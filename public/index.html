@@ -309,6 +309,7 @@ button.st-leaf { cursor: pointer; } .st-leaf.st-A { background: hsl(212 85% 60% 
 .clsnote { font-size: var(--fs-s); font-weight: 700; font-variant-numeric: tabular-nums; min-width: 0; } .clsnote:empty { display: none; }
 #teach { max-width: 900px; margin: 14px auto 0; padding: 14px 16px; background: var(--paper); border-radius: 13px; box-shadow: var(--shadow); display: grid; gap: 12px; }
 #teach[hidden] { display: none; }
+#teach .seg { --h: 215; } #teach .segb[aria-checked="true"] { background: hsl(215 55% 42%); color: #fff; }
 #teach h2 { margin: 0; font-size: var(--fs-l); } .trow1, .tview, .tmissed { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .tmissed:empty { display: none; }
 #teach select, #teach input[type="text"], #teach input[type="password"], #teach textarea, .tstud input { font: inherit; color: inherit; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--paper); min-height: 42px; }
 #teach textarea { width: 100%; resize: vertical; } .tkey, .tadd { display: grid; gap: 8px; justify-items: start; max-width: 560px; } .tadd p, .tkey p { margin: 0; }
@@ -325,6 +326,46 @@ button.st-leaf { cursor: pointer; } .st-leaf.st-A { background: hsl(212 85% 60% 
 .given.dq { border-color: hsl(var(--q) 62% 46% / .85); background: hsl(var(--q) 75% 50% / .09); box-shadow: 0 0 0 3px hsl(var(--q) 85% 55% / .17); }
 .inline { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .field input.short { width: 7.5em; }
+.field.anthem .angrid { display: inline-grid; grid-template-columns: minmax(7em, auto) minmax(6.2em, auto) minmax(16.5em, auto); column-gap: 8px; row-gap: 5px; align-items: stretch; justify-items: stretch; }
+.ancheck { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: 5px; padding: 6px 6px 7px; border-radius: 12px; background: hsl(162 50% 42% / .16); box-shadow: inset 0 0 0 1.4px hsl(162 50% 38% / .55); cursor: pointer; transition: background .12s; }
+.ancheck:hover { background: hsl(162 50% 42% / .26); } .ancheck:focus-visible { outline: 2.5px solid hsl(162 60% 36%); outline-offset: 2px; } .analab { grid-column: 1 / -1; text-align: center; font: 750 .98rem var(--font); color: hsl(162 60% 22%); padding: 1px 0 2px; }
+.ansub { border: 0; border-radius: 8px; padding: 5px 8px; font: 700 .8rem var(--font); line-height: 1.2; background: var(--gold); color: #2a1f00; width: 0; min-width: 100%; box-sizing: border-box; white-space: normal; cursor: pointer; } .ansub:first-of-type { grid-column: 1 / 3; } .ansub:last-of-type { grid-column: 3; }
+.ansub:hover { filter: brightness(1.07); } .ansub.ok { box-shadow: inset 0 0 0 2.5px hsl(162 60% 34%); } .ansub.no { box-shadow: inset 0 0 0 2.5px hsl(28 85% 42%); }
+.andim { grid-column: 3; justify-self: center; align-self: end; font: 500 .9rem var(--math); letter-spacing: .02em; color: var(--muted); line-height: 1.2; margin-top: 3px; } .andim sup, .anf sup, .anlow sup { font-size: .68em; line-height: 0; }
+.field.anthem .anm { grid-column: 1; width: 6em; min-width: 100%; height: 100%; min-height: 46px; box-sizing: border-box; text-align: right; font-variant-numeric: tabular-nums; margin: 0; }
+.anoomc { grid-column: 2; display: inline-flex; align-items: stretch; justify-content: center; gap: 6px; } .antimes { align-self: center; font: 500 1.15rem var(--math); } .anoomc.idle .antimes, .anoomc.idle .anoom { opacity: .5; }
+.anw { cursor: ns-resize; user-select: none; border-radius: 9px; box-shadow: inset 0 0 0 1.2px var(--line); background: hsl(var(--h, 230) 40% 50% / .07); text-align: center; transition: box-shadow .12s, opacity .12s; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; box-sizing: border-box; }
+.anw:hover, .anw:focus-visible { box-shadow: inset 0 0 0 1.8px hsl(var(--h, 230) 60% 50%); outline: none; opacity: 1 !important; } .field.anthem.set .anw { cursor: default; box-shadow: inset 0 0 0 1px var(--line); background: none; }
+.anoom { padding: 0 9px 0 10px; font: 500 1.15rem var(--math); align-items: center; } .anin { display: inline-block; white-space: nowrap; } .anexpw { display: inline-block; overflow: hidden; vertical-align: top; position: relative; top: -.5em; margin-left: 1px; min-width: 1em; height: 1.3em; line-height: 1.3; text-align: left; } .andimn sup { font-size: .7em; }
+.anexp { display: inline-block; font: 600 .82rem var(--math); font-variant-numeric: tabular-nums; } .anexp.up { animation: anup .16s ease-out; } .anexp.down { animation: andown .16s ease-out; }
+@keyframes anup { from { transform: translateY(90%); opacity: 0; } to { transform: none; opacity: 1; } } @keyframes andown { from { transform: translateY(-90%); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .anexp.up, .anexp.down { animation: none; } }
+.anu { grid-column: 3; display: inline-flex; gap: 4px; align-items: stretch; } .anf { min-width: 2.4em; padding: 0 7px; font: 500 1.12rem var(--math); line-height: 1.25; } .anf.idle { opacity: .42; }
+.anf.anpf { position: relative; display: inline-grid; grid-template-columns: minmax(2.35em, 1fr) minmax(2.35em, 1fr); padding: 0; overflow: hidden; } .anpf::before { content: ''; position: absolute; left: 50%; top: 4px; bottom: 4px; border-left: 1.5px dotted hsl(220 10% 40% / .30); transform: translateX(-.75px); pointer-events: none; }
+.anres { font-size: .8em; margin-right: .14em; } .anres sup { font-size: .72em; }
+.anz { display: flex; align-items: center; min-height: 46px; cursor: ns-resize; outline: none; transition: background .12s; } .anzp { justify-content: flex-end; } .anzb { justify-content: flex-start; } .anz:hover, .anz:focus-visible { background: hsl(var(--h, 230) 60% 50% / .11); } .field.anthem.set .anz { cursor: default; background: none; }
+.andir { min-width: 5.4em; font: 600 .86rem var(--font); margin-left: 3px; box-shadow: inset 0 0 0 1.2px var(--line), inset 0 -3px 0 hsl(0 0% 50% / .18); } .anside { grid-column: 1; grid-row: 2; align-self: end; display: flex; flex-direction: column; gap: 5px; margin-top: 6px; } .anspace { flex-direction: column; gap: 1px; padding: 5px 8px; font: 650 .9rem var(--font); } .anlock { cursor: pointer; gap: 6px; padding: 4px 8px; min-height: 34px; } .anlock svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; } .anlock.off { box-shadow: inset 0 0 0 1.2px hsl(28 80% 50% / .6); } .anlock.off svg { color: hsl(28 80% 42%); } .anspl { font: 500 .7rem var(--font); color: var(--muted); } .field.anthem:not(.vec) .anlist { grid-row: auto; } .field.anthem.vec .anlist { grid-row: 2; } .field.anthem.vec .anspace { grid-row: 2; }
+.anlow.vec { flex-direction: column; gap: .25em; padding-bottom: 3px; } .anlrow { display: inline-flex; align-items: center; gap: .4em; } .anlw { font: 600 .9rem var(--font); } .anland { font: 500 .85rem var(--font); color: var(--muted); margin-left: .3em; }
+.anview { display: block; height: calc(1.4em * 6); overflow: hidden; } .anpad { transition: transform .16s ease-out; } .anmore { position: absolute; right: 8px; bottom: 2px; font: 500 .66rem var(--font); color: #8d94a3; }
+.ander { grid-column: 3; display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; max-width: 34em; justify-self: end; } .ander1 { padding: 3px 9px; font-size: .9rem; } .ander1 .anfrac { font-size: .88em; } .ander1 sup { margin-left: 2px; }
+.anmd { grid-column: 1; display: inline-flex; gap: 4px; align-items: stretch; } .ansg { min-width: 1.8em; font: 500 1.2rem var(--math); } .ansg .faint { opacity: .28; }
+.andg { flex: 1; justify-content: flex-start; gap: 3px; padding: 0 8px; cursor: text; min-width: calc(1.1em * 6 + 25px + 1.2em); gap: 5px; background: hsl(40 22% 98%); font: 600 1.05rem var(--math); } .andc { display: inline-flex; width: 1.1em; height: 1.75em; align-items: center; justify-content: center; border-radius: 3.5px; background: linear-gradient(160deg, hsl(40 12% 91%), hsl(40 16% 95%) 55%, hsl(40 20% 97%)); box-shadow: inset 1.5px 1.5px 2.5px rgb(60 50 30 / .26), inset -1px -1px 1.5px rgb(255 255 255 / .95), 0 0 0 1px hsl(40 25% 99%), 0 0 0 2px rgb(60 50 30 / .10), 1px 1px 1.5px 1.5px rgb(60 50 30 / .07); font-variant-numeric: tabular-nums; color: var(--ink); } .andc.past { color: hsl(40 8% 45% / .5); } .andc.pad { color: hsl(220 8% 45% / .75); } .andg:focus .andc.cur, .andg:focus .andc:last-child:not(.cur):not(.past) { box-shadow: inset 1.5px 1.5px 2.5px rgb(60 50 30 / .26), inset -1px -1px 1.5px rgb(255 255 255 / .95), 0 0 0 1px hsl(40 25% 99%), 0 0 0 2.5px hsl(230 60% 55% / .7); } .anprec { grid-column: 1; justify-self: center; font: 650 .74rem var(--font); line-height: 1.2; color: var(--muted); } .andp { align-self: flex-end; flex: none; box-sizing: border-box; width: .2em; height: .2em; margin: 0 0 7px; border-radius: 50%; background: hsl(40 22% 98%); box-shadow: inset .5px .5px .8px rgb(60 50 30 / .28), 0 0 0 .8px rgb(60 50 30 / .13); } .andp.on { background: var(--ink); box-shadow: none; }
+.andtog { cursor: pointer; gap: 7px; padding: 3px 11px 3px 8px; font: 600 .78rem var(--font); color: var(--muted); border-radius: 10px; box-shadow: inset 0 0 0 1.2px var(--line), inset 0 -3px 0 hsl(0 0% 50% / .16); } .andtog:hover, .andtog:focus-visible { color: var(--ink); box-shadow: inset 0 0 0 1.4px hsl(230 55% 55% / .7), inset 0 -3px 0 hsl(230 55% 55% / .25); } .andgrip { width: 19px; height: 13px; flex: none; fill: none; stroke: hsl(230 55% 50%); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; transition: transform .16s ease-out; } .andtog.open .andgrip { transform: rotate(90deg); } .ander.shut .ander1.idle { display: none; } .anflaw { display: block; margin-top: 5px; font: 600 .82rem var(--font); color: hsl(35 85% 34%); }
+.anlang { font: 400 1.7em var(--math); line-height: 1; } .anlcom { margin: 0 .35em 0 -.25em; }
+.ratefig { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: flex-start; margin: 10px 0 4px; } .ratesvg { position: relative; flex: none; width: 460px; max-width: 100%; border-radius: 12px; background: var(--card, #fff); box-shadow: inset 0 0 0 1.2px var(--line); } .ratesvg svg { display: block; width: 100%; height: auto; } .ratesvg text { font: italic 600 18px Georgia, 'Times New Roman', serif; paint-order: stroke; stroke: var(--card, #fff); stroke-width: 5px; stroke-linejoin: round; } .ratestage { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); } .ratesvg text.rval { font: 600 14px var(--font); font-style: normal; } .ratesvg text.quiet { font: 500 14px var(--font); fill: var(--muted); stroke: none; }
+.rarrow { cursor: pointer; } .rarrow .hit { stroke: transparent; stroke-width: 18; fill: none; } .rarrow:hover path:not(.hit), .rarrow.on path:not(.hit) { filter: drop-shadow(0 0 3px hsl(230 70% 60% / .7)); } .ratet { position: absolute; right: 8px; bottom: 6px; padding: 2px 9px; border-radius: 9px; font: 600 .82rem var(--font); cursor: pointer; box-shadow: inset 0 0 0 1.2px var(--line); background: var(--card, #fff); } .ratet.on, .ratet:hover { box-shadow: inset 0 0 0 1.5px hsl(230 55% 55%); }
+.ratepanel { flex: 1 1 100%; } .ratecap { font: italic 600 .95rem Georgia, serif; margin: 2px 0; color: var(--muted); } .field.anthem.editor { margin-bottom: 4px; }
+.ratetable { border-collapse: collapse; font: 500 .9rem var(--font); cursor: pointer; } .ratetable th { font-weight: 600; color: var(--muted); font-size: .78rem; text-align: left; padding: 2px 10px; } .ratetable td { padding: 5px 10px; border-top: 1px solid var(--line); } .ratetable td:first-child { width: 3em; color: hsl(230 55% 50%); font-weight: 650; font-size: .78rem; } .ratetable tr.on td { background: hsl(230 70% 60% / .10); } .ratetable tr:not(:first-child):hover td { background: hsl(230 70% 60% / .06); }
+.doorfig { margin: 10px 0 4px; } .doorwrap { position: relative; max-width: 640px; border-radius: 14px; overflow: hidden; background: radial-gradient(120% 90% at 50% 15%, #fbfaf7, #e3dfd7); box-shadow: inset 0 0 0 1.2px var(--line); } .doorwrap canvas { display: block; width: 100%; height: 400px; touch-action: none; cursor: grab; } .doorwrap canvas:active { cursor: grabbing; }
+.doorlabs { position: absolute; inset: 0; pointer-events: none; } .doorlab { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 650 .84rem var(--font); padding: 0 4px; border-radius: 6px; background: rgb(255 255 255 / .72); } .doorlab i { font: italic 650 1rem Georgia, 'Times New Roman', serif; } .doorlab sub { font-size: .7em; }
+.doorchips { display: flex; gap: 6px; margin-top: 6px; } .doorchip { position: static; }
+.angivens { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 8px 0 2px; } .field.anthem.frozen .anw { background: transparent; box-shadow: inset 0 0 0 1.2px var(--line); } .field.anthem.frozen .anm { background: transparent; border-style: dashed; color: var(--ink); opacity: 1; -webkit-text-fill-color: currentColor; } .field.anthem.frozen .anz:hover { background: none; }
+.anctx { min-width: 3.1em; font-size: 1rem; box-shadow: inset 0 0 0 1.2px var(--line), inset 0 -3px 0 hsl(0 0% 50% / .18); margin-right: 3px; }
+.anlist { grid-column: 2 / -1; position: relative; box-sizing: border-box; height: calc(1.4em * 6 + 17px); overflow: hidden; margin-top: 6px; padding: 11px 10px 6px 26px; font: 500 .8rem var(--font); line-height: 1.4; color: #3a3d45; text-align: left; border-radius: 3px; box-shadow: 0 0 0 1px hsl(220 15% 45% / .14), 0 1px 3px rgb(0 0 0 / .06); background: linear-gradient(hsl(218 16% 80%), hsl(218 16% 80%)) 0 0 / 100% 4px no-repeat, linear-gradient(90deg, transparent 19px, hsl(352 70% 62% / .30) 19px, hsl(352 70% 62% / .30) 20px, transparent 20px), repeating-linear-gradient(transparent 0, transparent calc(1.4em - 1px), hsl(212 65% 55% / .17) calc(1.4em - 1px), hsl(212 65% 55% / .17) 1.4em) 0 11px, #fdfdfc; } .anlist.blank { opacity: .55; } .anpad { display: grid; grid-template-columns: max-content 1.7em max-content; align-items: start; } .anlist i { font: italic 500 1.22em var(--math); line-height: 1; } .anli { display: block; height: 1.4em; white-space: nowrap; opacity: 0; animation: anli .26s ease-out forwards; } .anli.solo { grid-column: 1 / -1; } .anli.ansup { grid-column: 1; font-weight: 650; } .anli.anrel { grid-column: 2; color: #8d94a3; } .anrel svg { display: block; width: 1.7em; height: 100%; overflow: visible; } .anrel path { fill: none; stroke: currentColor; stroke-width: 1.05; stroke-linecap: round; stroke-linejoin: round; } .ansubs { grid-column: 3; display: block; } @keyframes anli { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } } @media (prefers-reduced-motion: reduce) { .anli { animation: none; opacity: 1; } } .field.anthem.set .anlist { display: none; }
+.ankind { grid-column: 3; justify-self: center; font: 650 .74rem var(--font); letter-spacing: .01em; line-height: 1.2; min-height: 1.2em; color: var(--muted); text-align: center; } .anf.lit { box-shadow: inset 0 0 0 1.5px hsl(var(--kc) / .75), 0 0 11px hsl(var(--kc) / .42); background: hsl(var(--kc) / .09); } .field.anthem.set .anf.lit { box-shadow: inset 0 0 0 1.2px hsl(var(--kc) / .6); }
+.anlow { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: .4em; justify-content: center; font: 500 1.12rem var(--math); min-height: 2.4em; padding-top: 2px; border-top: 1px dashed var(--line); margin-top: 3px; } .anlm.empty { color: var(--muted); }
+.anfrac { display: inline-grid; justify-items: center; line-height: 1.15; vertical-align: middle; } .anfrac > span:first-child { border-bottom: 1.3px solid currentColor; padding: 0 3px 1px; } .anfrac > span:last-child { padding: 1px 3px 0; }
+.field.anthem.ok .anm { border-color: var(--good); } .field.anthem.no .anm { border-color: var(--notyet); }
 .units { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 .units .rec { font-size: .72rem; opacity: .85; margin-left: 4px; }
 .ruby { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; margin: 0 2px 2px; line-height: 1.3; }
@@ -417,7 +458,17 @@ footer input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1p
 .ctile.roll:hover:not(:has(.ctile.roll:hover)) { background: hsl(45 95% 60% / .35); }
 .ctile.clause { display: inline-block; padding: 5px 14px 6px; border-radius: 14px; background: transparent; box-shadow: inset 0 0 0 1.2px var(--line); } .clineline.fr .ctile.clause { background: transparent; box-shadow: inset 0 0 0 1.2px var(--line); } .ctile.clause.roll, .clineline.fr .ctile.clause.roll { box-shadow: inset 0 0 0 1.2px var(--line), 0 3px 0 -1px var(--muted); }
 .figwrap.phrfig { display: grid; gap: 6px; justify-items: start; margin: 10px 0; } .clineline.phr.roll { cursor: ns-resize; } .clineline.phr { padding: 2px 12px 2px 0; }
-.tablefig.pair .tlab.sym { pointer-events: none; } .thit.pick { cursor: pointer; stroke: transparent; stroke-width: 2.5; } .thit.pick:hover { stroke: var(--line); } .thit.pick.anchor { stroke: var(--ink); } .thit.pick.other { stroke: hsl(262 60% 60%); stroke-dasharray: 4 3; }
+.tablefig.pair .tlab.sym, .tablefig.tiled .tlab.sym { pointer-events: none; } .thit.pick { cursor: pointer; stroke: transparent; stroke-width: 2.5; } .thit.pick:hover { stroke: var(--line); } .thit.pick.anchor { stroke: var(--ink); } .thit.pick.other { stroke: hsl(262 60% 60%); stroke-dasharray: 4 3; }
+.tpophold { position: relative; width: 100%; display: grid; justify-items: center; } .tpophold > .figsvg { width: 100%; }
+.tpop { position: absolute; transform: translate(-50%, -50%); z-index: 3; pointer-events: none; background: #fff; color: #000; border: 1.6px solid #000; border-radius: 14px; padding: 5px 13px 6px; box-shadow: 0 2px 10px rgb(0 0 0 / .16); width: max-content; max-width: min(92%, 330px); }
+.tpop[hidden] { display: none; } .tpop .dqeq { margin: .28em 0; font-size: 1.12rem; color: #000; justify-content: center; flex-wrap: nowrap; gap: 6px; }
+.tpop .dm, .tpop .dm.ang, .tpop .dm:has(.dm) { background: none; box-shadow: none; padding: 0; margin: 0; border-radius: 0; color: #000; } .tpop .dfr > .dd { border-top-color: #000; } .tpop .dl { opacity: 1; }
+.tablefig.tiled .tpair { min-height: 2.6em; margin-top: 2px; }
+.parts { margin: .5em 0 .2em; } .partbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: .7em; }
+.partchip { font: 500 .86rem var(--font); color: inherit; background: none; border: 1px solid hsl(0 0% 0% / .16); border-radius: 999px; padding: 4px 11px 4px 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; text-align: left; }
+.partchip .partn { font: 600 .72rem var(--font); min-width: 1.5em; height: 1.5em; border-radius: 50%; display: inline-grid; place-items: center; background: hsl(0 0% 0% / .07); }
+.partchip:hover { border-color: hsl(0 0% 0% / .4); } .partchip[aria-selected="true"] { background: hsl(0 0% 12%); border-color: hsl(0 0% 12%); color: #fff; } .partchip[aria-selected="true"] .partn { background: hsl(0 0% 100% / .22); }
+.partcan { font-weight: 600; margin: 0 0 .35em; } .partbody > .bite { margin-top: 0; }
 .tstrand { fill: none; stroke: hsl(262 60% 70%); stroke-width: 22; stroke-linecap: round; opacity: .32; filter: blur(7px); pointer-events: none; }
 .tablefig.pair { display: grid; grid-template-columns: minmax(0, 430px) minmax(250px, 1fr); gap: 6px 22px; align-items: center; max-width: none; } .tablefig.pair .tleft { display: grid; justify-items: center; gap: 4px; min-width: 0; } .tablefig.pair .tpair { text-align: left; min-height: 0; } .tablefig.pair .dqeq { justify-content: flex-start; flex-wrap: wrap; } .tpmode { font: 600 .8rem var(--font); letter-spacing: .02em; color: var(--muted); margin-bottom: .2em; }
 @media (max-width: 760px) { .tablefig.pair { grid-template-columns: 1fr; } .tablefig.pair .tpair { text-align: center; } .tablefig.pair .dqeq { justify-content: center; } }
@@ -3634,7 +3685,7 @@ const Core = (() => {
   const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
   const unsup = s => s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => SUP[c]);
   const tosup = n => String(n).replace(/[0-9-]/g, c => Object.keys(SUP).find(k => SUP[k] === c));
-  const D = (M = 0, L = 0, T = 0, Q = 0) => [M, L, T, Q];
+  const D = (M = 0, L = 0, T = 0, Q = 0, Th = 0) => [M, L, T, Q, Th];   // mass, length, time, charge, temperature
   const TAU = 2 * Math.PI;
   const U = {
     g: [1e-3, D(1)], kg: [1, D(1)], mg: [1e-6, D(1)],
@@ -3642,14 +3693,15 @@ const Core = (() => {
     s: [1, D(0, 0, 1)], min: [60, D(0, 0, 1)], h: [3600, D(0, 0, 1)],
     N: [1, D(1, 1, -2)], kN: [1e3, D(1, 1, -2)], MN: [1e6, D(1, 1, -2)], mN: [1e-3, D(1, 1, -2)], C: [1, D(0, 0, 0, 1)], mC: [1e-3, D(0, 0, 0, 1)], 'μC': [1e-6, D(0, 0, 0, 1)], uC: [1e-6, D(0, 0, 0, 1)], nC: [1e-9, D(0, 0, 0, 1)],
     ms: [1e-3, D(0, 0, 1)], 'μs': [1e-6, D(0, 0, 1)], us: [1e-6, D(0, 0, 1)], ns: [1e-9, D(0, 0, 1)], 'μm': [1e-6, D(0, 1)], um: [1e-6, D(0, 1)], nm: [1e-9, D(0, 1)],
+    K: [1, D(0, 0, 0, 0, 1)],
     rad: [1, D()], deg: [TAU / 360, D()], '°': [TAU / 360, D()], rev: [TAU, D()], RPM: [TAU / 60, D(0, 0, -1)],
   };
   const ALIAS = {
     gram: 'g', grams: 'g', kilogram: 'kg', kilograms: 'kg', meter: 'm', meters: 'm', metre: 'm', metres: 'm',
     centimeter: 'cm', centimeters: 'cm', millimeter: 'mm', millimeters: 'mm', kilometer: 'km', kilometers: 'km',
     mile: 'mi', miles: 'mi', sec: 's', secs: 's', second: 's', seconds: 's', minute: 'min', minutes: 'min',
-    hr: 'h', hour: 'h', hours: 'h', newton: 'N', newtons: 'N', coulomb: 'C', coulombs: 'C',
-    radian: 'rad', radians: 'rad', degree: 'deg', degrees: 'deg', revs: 'rev', revolution: 'rev', revolutions: 'rev', rpm: 'RPM',
+    hr: 'h', hour: 'h', hours: 'h', kelvin: 'K', kelvins: 'K', newton: 'N', newtons: 'N', coulomb: 'C', coulombs: 'C',
+    radian: 'rad', radians: 'rad', degree: 'deg', degrees: 'deg', revs: 'rev', revolution: 'rev', revolutions: 'rev', cycle: 'rev', cycles: 'rev', rpm: 'RPM',
   };
   const parseUnit = str => {
     let f = 1; const d = D();
@@ -3669,7 +3721,7 @@ const Core = (() => {
     }
     return { f, d };
   };
-  const DIRS = [['up', 'down'], ['right', 'left'], ['clockwise', 'counterclockwise'], ['north', 'south'], ['east', 'west'], ['forward', 'backward']];
+  const DIRS = [['up', 'down'], ['right', 'left'], ['clockwise', 'counterclockwise'], ['north', 'south'], ['east', 'west'], ['forward', 'backward'], ['outward', 'inward']];
   const DIRWORD = { upward: 'up', upwards: 'up', downward: 'down', downwards: 'down', cw: 'clockwise', ccw: 'counterclockwise', anticlockwise: 'counterclockwise', backwards: 'backward', forwards: 'forward' };
   const dirOf = w => { const x = DIRWORD[w.toLowerCase()] || w.toLowerCase(); const ax = DIRS.findIndex(p => p.includes(x)); return ax < 0 ? null : { ax, sign: DIRS[ax][0] === x ? 1 : -1 }; };
   const splitDir = str => { const m = String(str).match(/^(.*?)\s*\b([A-Za-z]+)\s*$/); const d = m && dirOf(m[2]); return d ? { rest: m[1], ax: d.ax, sign: d.sign } : { rest: String(str), ax: null, sign: 1 }; };
@@ -3709,7 +3761,7 @@ const Core = (() => {
   const sameD = (a, b) => a.every((x, i) => Math.abs(x - b[i]) < 1e-9);
   const zeroD = d => d.every(x => Math.abs(x) < 1e-9);
   const fmtUnit = d => {
-    const names = ['kg', 'm', 's', 'C'];
+    const names = ['kg', 'm', 's', 'C', 'K'];
     const pos = [], neg = [];
     d.forEach((e, i) => { if (e > 0) pos.push(names[i] + (e === 1 ? '' : tosup(e))); if (e < 0) neg.push([names[i], -e]); });
     if (!pos.length) return neg.map(([n, e]) => n + tosup(-e)).join(' ');
@@ -3718,7 +3770,7 @@ const Core = (() => {
   const fmtNum = x => String(parseFloat(x.toPrecision(6))).replace('-', '−');
   const fmtQ = q => (fmtNum(q.ax == null ? q.v : Math.abs(q.v)) + ' ' + fmtUnit(q.d)).trim() + dirText(q);
   const DIMN = { '0,1,0,0': 'a length', '0,0,1,0': 'a time', '1,0,0,0': 'a mass', '0,0,-1,0': 'a rate in reciprocal seconds', '0,0,-2,0': 'a quantity in reciprocal seconds squared', '0,1,-1,0': 'a velocity', '0,1,-2,0': 'an acceleration', '1,1,-1,0': 'a momentum', '1,1,-2,0': 'a force', '1,2,-2,0': 'a torque', '1,2,-1,0': 'an angular momentum', '1,2,0,0': 'a moment of inertia', '0,2,0,0': 'a square length', '0,0,0,1': 'a charge', '0,0,0,0': 'a dimensionless number' };
-  const dimName = d => { const k = d.join(','); return DIMN[k] ? DIMN[k] + (zeroD(d) ? '' : ' (' + fmtUnit(d) + ')') : 'a quantity in ' + fmtUnit(d); };
+  const dimName = d => { const k = (d[4] ? d : d.slice(0, 4)).join(','); return DIMN[k] ? DIMN[k] + (zeroD(d) ? '' : ' (' + fmtUnit(d) + ')') : 'a quantity in ' + fmtUnit(d); };
   const close = (a, b, tol = 0.01) => (b === 0 ? Math.abs(a) < 1e-9 : Math.abs(a - b) <= tol * Math.abs(b));
   const SUPS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
   // Typed superscripts are the same as a caret and digits, and a typographic minus is a hyphen.
@@ -3770,9 +3822,9 @@ const Core = (() => {
   };
   const parseCourse = text => {
     const nodes = {}, order = [], warn = [], lex = {}, terms = []; let keys = null;
-    let root = null, cur = null, item = null, key = null, lastRow = null;
+    let root = null, cur = null, item = null, key = null, lastRow = null, part = null;
     const stack = [];
-    const KEYS = /^(why|seed|vary|anchor|factor|dimensionless|figure|scale|or|unit|slider|paper|pfig|proctor|paperkey|recite):\s*(.*)$/;
+    const KEYS = /^(why|seed|vary|anchor|factor|dimensionless|figure|scale|or|unit|slider|paper|pfig|proctor|paperkey|recite|anthem|given|rate|door):\s*(.*)$/;
     text.split(/\r?\n/).forEach((raw, ln) => {
       if (/^\s*!!/.test(raw)) return;
       if (!raw.trim()) { key = null; return; }
@@ -3795,7 +3847,7 @@ const Core = (() => {
         if (nodes[n.id]) warn.push('Line ' + (ln + 1) + ': duplicate id ' + n.id);
         nodes[n.id] = n; order.push(n);
         if (parent) parent.children.push(n); else root = root || n;
-        stack.push(n); cur = n; item = null; key = null;
+        stack.push(n); cur = n; item = null; key = null; part = null;
         return;
       }
       // A question may carry a permanent tag, "? numeric #q3fk: ...". Its id is then the leaf's id and the tag, so its record survives
@@ -3806,6 +3858,7 @@ const Core = (() => {
         if (indent === 0) while (owner.level > 2) owner = owner.parent;
         item = { kind: q[1], prompt: q[2], answer: '', alts: [], ors: [], near: [], opts: [], rows: [], steps: [], seedLines: [], why: '', indent, node: owner };
         item.id = owner.id + '#' + (q[3] || owner.items.length + 1); if (q[3]) item.tag = q[3];
+        if (part && owner === cur) item.part = part;
         owner.items.push(item); key = null; lastRow = null;
         return;
       }
@@ -3836,7 +3889,7 @@ const Core = (() => {
         }
         else if ((m = s.match(KEYS))) {
           key = m[1];
-          if (key === 'seed') item.seedLines.push(m[2]); else if (key === 'or') item.ors.push(m[2]); else item[key] = m[2];
+          if (key === 'seed') item.seedLines.push(m[2]); else if (key === 'or') item.ors.push(m[2]); else if (key === 'given') (item.givens = item.givens || []).push(m[2]); else item[key] = m[2];
         }
         else if (key === 'seed') item.seedLines.push(s);
         else if (key === 'or') item.ors[item.ors.length - 1] += ' ' + s;
@@ -3845,9 +3898,20 @@ const Core = (() => {
         return;
       }
       item = null;
-      const p = s.match(/^(can|bite|links|needs|figure|standard|scope|context):\s*(.*)$/);
+      // A leaf may be written in parts: "part: Title   @old.id" opens one, and the can, bite, figure and links lines after it are the
+      // part's, as are the questions (item.part). A part is a section of the leaf's exposition; it is not a node, and the questions
+      // stay the leaf's. Its id is the id of the leaf it was before the reform, kept so that old records can be carried over.
+      const pm = s.match(/^part:\s+(.*?)(?:\s+(@[\w.]+))?$/);
+      if (pm && cur) { part = { title: pm[1], id: pm[2] || '', can: '', bite: '', figure: '', links: [] }; (cur.parts = cur.parts || []).push(part); key = null; return; }
+      const p = s.match(/^(can|bite|links|needs|figure|standard|scope|context|parts):\s*(.*)$/);
       if (p && cur) {
-        if (p[1] === 'links' || p[1] === 'needs') cur[p[1]] = p[2].split(/[\s,]+/).filter(Boolean); else if (p[1] === 'standard') cur.standards = p[2].split(/\s+/).filter(Boolean); else cur[p[1]] = p[2];
+        const list = p[2].split(/[\s,]+/).filter(Boolean);
+        if (p[1] === 'standard') list.forEach(c => { if (!cur.standards.includes(c)) cur.standards.push(c); });
+        else if (part && (p[1] === 'links' || p[1] === 'needs')) { part[p[1]] = list; list.forEach(l => { if (l !== cur.id && !cur[p[1]].includes(l)) cur[p[1]].push(l); }); }
+        else if (p[1] === 'links' || p[1] === 'needs') cur[p[1]] = list.filter(l => l !== cur.id);
+        else if (part && /^(can|bite|figure)$/.test(p[1])) part[p[1]] = p[2];
+        else if (p[1] === 'parts') cur.partsMode = p[2];
+        else cur[p[1]] = p[2];
         key = null;
       } else warn.push('Line ' + (ln + 1) + ': not understood: ' + s.slice(0, 60));
     });
@@ -4088,6 +4152,11 @@ const Core = (() => {
     item.ors.length > 0 || treeSpans(item.prompt + ' ' + item.rows.map(r => r.variant || '').join(' ') + ' ' + item.steps.map(st => st.prompt).join(' ')).length > 0 || sayHits(item, item.lex) || /<</.test(item.prompt + item.rows.map(r => r.variant).join('') + item.opts.map(o => o.text).join('')) || item.seedLines.some(l => /\||\.\./.test(l)) || variesRe.test(item.prompt) || item.rows.some(r => variesRe.test(r.variant || '')) || item.steps.some(s => variesRe.test(s.prompt));
 
   // One concrete instance of an item. fresh = false gives the authored first values.
+  // Vector quantities as parts: { d: dimension, c: { axis: value } }, the axis -1 standing for a quantity with no direction. evalQ
+  // cannot subtract vectors that lie along different axes, so the rate diagram does its own arithmetic here.
+  const vparts = q => { if (q && q.parts) return q.parts; const o = { d: null, c: {} }; (q.vec || [q]).forEach(k => { o.d = o.d || k.d; const ax = k.ax == null ? -1 : k.ax; o.c[ax] = (o.c[ax] || 0) + k.v; }); return o; };
+  const vfmt = (cm, d) => { const ks = Object.keys(cm).filter(k => Math.abs(cm[k]) > 1e-12); if (!ks.length) return fmtQ({ v: 0, d }); return ks.map(k => fmtQ(+k < 0 ? { v: cm[k], d } : { v: cm[k], d, ax: +k })).join(', '); };
+  const rateAnswer = (a, b, t) => { const P = vparts(a), Q = vparts(b), cm = {}; new Set([...Object.keys(P.c), ...Object.keys(Q.c)]).forEach(k => { cm[k] = (Q.c[k] || 0) - (P.c[k] || 0); }); let d = Q.d || P.d; if (t) { Object.keys(cm).forEach(k => { cm[k] /= t.v; }); d = d.map((x, i) => x - t.d[i]); } return vfmt(cm, d); };
   const instantiate = (item, fresh, rnd = Math.random) => {
     if (item.kind === 'ladder') return ladderInstance(item, fresh, rnd);
     const env = {}, pending = [];
@@ -4109,7 +4178,15 @@ const Core = (() => {
     inst.answer = treeAns ? treeAns[0] : item.kind === 'reveal' || item.kind === 'place' || item.kind === 'bytes' ? R(item.answer) : computeAns(item.answer, env);
     inst.alts = item.alts.map(a => computeAns(a, env)).concat(treeAns ? treeAns.slice(1) : []);
     inst.near = item.near.map(n => ({ ans: computeAns(n.ans, env), msg: n.msg }));
-    inst.why = R(item.why);
+    inst.why = R(item.why); inst.givens = (item.givens || []).map(g => computeAns(g, env));   // givens shown as frozen anthems above the answer
+    // rate: a -> b [over t] [edit]   or   rate: table [over] [head words], whose rows are the given lines "time ; value". The answer is
+    // the change, or the change over the time; for a table it is nominally that of the first and last rows.
+    // door: Fa Fr at r [edit]: the azimuthal part and the radial part of a push on a fin, and its distance from the axis, by seed name.
+    if (item.door) { const m = item.door.match(/^(\w+)\s+(\w+)\s+at\s+(\w+)/); if (m && env[m[1]] && env[m[2]] && env[m[3]]) inst.door = { fa: env[m[1]].v, fr: env[m[2]].v, r: env[m[3]].v, edit: /\bedit\b/.test(item.door) }; }
+    if (item.rate) { const m = item.rate.match(/^(\w+)\s*->\s*(\w+)(?:\s+over\s+(\w+))?/), edit = /\bedit\b/.test(item.rate), hide = /\bhide\b/.test(item.rate);
+      if (/^table\b/.test(item.rate)) { const rows = (item.givens || []).map(g => { const p = g.split(';').map(x => x.trim()); return { ts: p[0], vs: p[1], t: parseQ(p[0]), v: parseQ(p[1]) }; }).filter(r => r.t && r.v), a = rows[0], b = rows[rows.length - 1];
+        inst.rate = { table: rows, over: true, hide, head: (item.rate.match(/head\s+(.*)$/) || [])[1] || '' }; inst.givens = []; if (a && b) inst.answer = rateAnswer(a.v, b.v, { v: b.t.v - a.t.v, d: b.t.d }); }
+      else if (m && env[m[1]] && env[m[2]]) { inst.rate = { a: env[m[1]], b: env[m[2]], t: m[3] ? env[m[3]] : null, over: !!m[3], edit, hide, names: [m[1], m[2]] }; inst.answer = rateAnswer(env[m[1]], env[m[2]], m[3] ? env[m[3]] : null); } }
     inst.units = item.unit ? item.unit.split('|').map(x => x.trim()).filter(Boolean) : null;
     inst.figure = item.figure ? R(item.figure).replace(/[\[\]]/g, '') : ''; inst.pfig = item.pfig ? R(item.pfig).replace(/[\[\]]/g, '') : '';
     // pick: one row of a list is asked at a time, so the same question runs over the whole list. %% in the prompt takes the row's left side;
@@ -4168,21 +4245,28 @@ const Core = (() => {
     const stats = {};      // item id -> { n, streak, last }
     const credited = {};   // leaf id -> Set of item ids counted toward it
     const agg = {};        // node id -> { leaves, solid, pract }
+    // Records from before the reform of Dec 2. A leaf of the old tree is now a part of a leaf, and the part keeps the old leaf's id; a
+    // question keeps its tag. So an attempt logged on an item id that no longer exists goes to the item that carries its tag now, and a
+    // node id that no longer exists goes to the leaf that holds it as a part. The log itself is left as it was written.
+    const known = new Set(), byTag = {}, partOf = {}, partItems = {};
+    (course.order || []).forEach(n => { n.items.forEach(i => { known.add(i.id); if (i.tag) byTag[i.tag] = byTag[i.tag] === undefined ? i.id : null; if (i.part && i.part.id) (partItems[i.part.id] || (partItems[i.part.id] = [])).push(i.id); }); (n.parts || []).forEach(p => { if (p.id && !course.nodes[p.id]) partOf[p.id] = n.id; }); });
+    const itemNow = id => (known.has(id) ? id : byTag[String(id).split('#')[1]] || id), nodeNow = id => (course.nodes[id] ? id : partOf[id] || id);
+    [seen, flags].forEach(o => Object.keys(o).forEach(k => { if (partOf[k]) { o[partOf[k]] = 1; delete o[k]; } }));
     const under = node => { const ids = new Set(); const walk = n => { n.items.forEach(i => ids.add(i.id)); (credited[n.id] || []).forEach(i => ids.add(i)); n.children.forEach(walk); }; walk(node); return ids; };
     // A success on a retried question counts half. A guided one loses its green share g (all green counts nothing); in the credit ledger
     // green counts GREEN_CREDIT. w is the weight stored by the pass of Nov 29 before g existed.
-    const weightOf = e => (e.g != null ? 1 - (mode === 'credit' ? 1 - GREEN_CREDIT : 1) * Math.min(1, Math.max(0, +e.g)) : e.w ? Math.min(1, +e.w) : 1) * (e.r ? 0.5 : 1);
+    const weightOf = e => (e.g != null ? 1 - (mode === 'credit' ? 1 - GREEN_CREDIT : 1) * Math.min(1, Math.max(0, +e.g)) : e.w ? Math.min(1, +e.w) : 1) * (e.r ? 0.5 : 1) * (e.f ? 1 - Math.min(0.5, +e.f) : 1);
     const apply = e => {
       if (e.k) {                       // 'rust': take a steps off each streak under a node. 'reset': forget the attempts there.
-        const node = course.nodes[e.n]; if (!node) return;
-        const ids = under(node);
-        if (e.k === 'reset') { ids.forEach(i => delete stats[i]); const w = n => { delete credited[n.id]; n.children.forEach(w); }; w(node); }
+        const node = course.nodes[e.n]; if (!node && !partOf[e.n]) return;
+        const ids = node ? under(node) : new Set(partItems[e.n] || []);   // a reset or rust once given to an old leaf reaches that part's questions only
+        if (e.k === 'reset') { ids.forEach(i => delete stats[i]); const w = n => { delete credited[n.id]; n.children.forEach(w); }; if (node) w(node); }
         else ids.forEach(i => { if (stats[i]) stats[i].streak = Math.max(0, Math.min(stats[i].streak, SOLID_N) - e.a); });
         return;
       }
-      const s = stats[e.i] || (stats[e.i] = { n: 0, streak: 0, last: null });
+      const ei = itemNow(e.i), en = nodeNow(e.n), s = stats[ei] || (stats[ei] = { n: 0, streak: 0, last: null });
       s.n++; s.last = !!e.ok; s.streak = e.ok ? s.streak + weightOf(e) : 0;
-      (credited[e.n] || (credited[e.n] = new Set())).add(e.i);
+      (credited[en] || (credited[en] = new Set())).add(ei);
     };
     const itemsOf = leaf => { const set = new Set(leaf.items.map(i => i.id)); (credited[leaf.id] || []).forEach(i => set.add(i)); return [...set]; };
     const leafState = leaf => {
@@ -4203,7 +4287,7 @@ const Core = (() => {
     rebuild();
     return {
       log, flags, seen, stats, agg, SOLID_N, GREEN_CREDIT,
-      attempt: (itemId, nodeId, ok, ans, retry, green) => { const e = { t: Date.now(), i: itemId, n: nodeId, ok: ok ? 1 : 0, a: String(ans).slice(0, 80) }; if (retry) e.r = 1; if (green > 0) e.g = Math.round(Math.min(1, green) * 100) / 100; log.push(e); apply(e); return bubble(nodeId); },
+      attempt: (itemId, nodeId, ok, ans, retry, green, flaw) => { const e = { t: Date.now(), i: itemId, n: nodeId, ok: ok ? 1 : 0, a: String(ans).slice(0, 80) }; if (retry) e.r = 1; if (green > 0) e.g = Math.round(Math.min(1, green) * 100) / 100; if (flaw > 0) e.f = Math.round(Math.min(0.5, flaw) * 100) / 100; log.push(e); apply(e); return bubble(nodeId); },
       see: id => { if (seen[id]) return []; seen[id] = 1; return bubble(id); },
       // amount: 1 or 2 steps of extra practice, or 'reset'. Returns every node id, since marks change up and down the tree.
       rust: (id, amount) => { const e = amount === 'reset' ? { t: Date.now(), k: 'reset', n: id } : { t: Date.now(), k: 'rust', n: id, a: amount }; log.push(e); apply(e); if (amount === 'reset') { const w = n => { delete seen[n.id]; n.children.forEach(w); }; w(course.nodes[id]); } Object.keys(agg).forEach(k => delete agg[k]); const walk = n => { n.children.forEach(walk); compute(n); }; walk(course.root); return course.order.map(n => n.id); },
@@ -4225,7 +4309,7 @@ const Core = (() => {
     return out;
   };
 
-  return { parseQ, parseUnit, compare, judge, parseCourse, makeProgress, pool, fmtUnit, fmtQ, fmtIn, close, sameD, zeroD, expand, DIRS, dimName, mergeCourses, formants, analyze, vowelFit, vowelMap, tractScale, renderTrees, treeSpans, syn: SYN, fr: FR, corr: CORR, instantiate, rerollable, friendly, evalQ, tosup };
+  return { parseQ, parseUnit, compare, judge, parseCourse, makeProgress, pool, fmtUnit, fmtQ, vparts, vfmt, rateAnswer, fmtIn, close, sameD, zeroD, expand, DIRS, dimName, mergeCourses, formants, analyze, vowelFit, vowelMap, tractScale, renderTrees, treeSpans, syn: SYN, fr: FR, corr: CORR, instantiate, rerollable, friendly, evalQ, tosup };
 })();
 
 if (typeof module !== 'undefined') module.exports = Core;
@@ -4239,8 +4323,8 @@ if (typeof document !== 'undefined') (() => {
   const WORD = { ok: 'Mastered', no: 'Not yet mastered' };
   // Development aid: nodes whose features are new or changed in the current pass. Each gets a small arrow off the left end of its
   // title card, and so does every node on the way down to it. Reset this list at the start of each pass.
-  let DEVVIEW = true; const DEVONLY = [];
-  const FRESH = ['@table.rel.pair'];
+  let DEVVIEW = true; const DEVONLY = ['@bench'];
+  const FRESH = ['@mass.alpha.pulley', '@vec.comp.slope'];
   const prefs = { auto: false, save: () => {} };   // set from saved state when a course starts
 
   // ---------- rich text: [boxed givens], {term :: note}, $maths$ ----------
@@ -4261,7 +4345,7 @@ if (typeof document !== 'undefined') (() => {
   const dimHue = x => {
     const q = Core.parseQ(x); if (!q) return null; const c = q.vec ? q.vec[0] : q;
     if (c.d.every(e => !e)) return c.hasUnit ? 276 : null;
-    const key = c.d.join(','); return key in DIMHUE ? DIMHUE[key] : Math.abs(c.d[0] * 83 + c.d[1] * 47 + c.d[2] * 29 + c.d[3] * 131) * 37 % 360;
+    const key = (c.d[4] ? c.d : c.d.slice(0, 4)).join(','); return key in DIMHUE ? DIMHUE[key] : Math.abs(c.d[0] * 83 + c.d[1] * 47 + c.d[2] * 29 + c.d[3] * 131) * 37 % 360;
   };
   // A unit symbol opens into its full words on hover or tap.
   const UW = { g: 'gram', kg: 'kilogram', mg: 'milligram', m: 'meter', cm: 'centimeter', mm: 'millimeter', km: 'kilometer', mi: 'mile', s: 'second', min: 'minute', h: 'hour', N: 'newton', C: 'coulomb', rad: 'radian', deg: 'degree', '°': 'degree', rev: 'revolution', RPM: 'revolution per minute', second: 'second', revolutions: 'revolution', degrees: 'degree' };
@@ -4635,7 +4719,7 @@ if (typeof document !== 'undefined') (() => {
     // Pair mode (a proof of concept of the dual selection): click a variable to hold it, point at any other, and the equation that joins them
     // is built step by step along the table: time steps innermost, then the frame step, then the inertia step. Each step's result is a tile
     // in the color of its dimension, so the outer tile always has the color of the variable on the left.
-    const eqn = $('div', 'tpair');
+    const eqn = $('div', 'tpair'), TILE = PAIR && /\btile\b/.test(spec), pop = $('div', 'tpop'); pop.hidden = true;
     const DQ = (k, j, i, inner) => '<span class="dm dm' + k + j + (i ? ' ang' : '') + '">' + inner + '</span>', FR = (n, d) => '<span class="dfr"><span>' + n + '</span><span class="dd">' + d + '</span></span>', V = x => '<i>' + x + '</i>', PW = n => (n > 1 ? '<sup>' + n + '</sup>' : '');
     // The held variable stands on the left. Above the other in order, it is a ratio of differences (a = Δ²x/Δt²); below, its own
     // difference stands on the left and the time factor on the right (Δv = (F/m) Δt). Frame and inertia steps wrap around that.
@@ -4655,7 +4739,11 @@ if (typeof document !== 'undefined') (() => {
     const cellPt = id => { const [k, j, i] = id.split(',').map(Number); return pt(0.2 + 0.6 * i, 0.2 + 0.6 * j, k); };
     const strandDraw = () => { const ph = svgBox.querySelector('.tstrand'); if (!ph) return false; const end = other ? cellPt(other) : tip; if (!anchor || !end) { ph.setAttribute('d', ''); return false; }
       const p = cellPt(anchor); lag = lag || end.slice(); const cx = (p[0] + end[0]) / 2 + (lag[0] - end[0]) * 1.1, cy = (p[1] + end[1]) / 2 + (lag[1] - end[1]) * 1.1;
-      ph.setAttribute('d', 'M' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + 'Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + end[0].toFixed(1) + ' ' + end[1].toFixed(1)); return true; };
+      ph.setAttribute('d', 'M' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + 'Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + end[0].toFixed(1) + ' ' + end[1].toFixed(1));
+      // the tile of relations rides the middle of the strand (the curve's point at one half), and so lags and catches up with it
+      if (TILE && !pop.hidden) { const svg = svgBox.querySelector('svg'), vb = svg && svg.viewBox.baseVal; if (vb && vb.width) { const r = svg.getBoundingClientRect(), b = (pop.offsetParent || svgBox).getBoundingClientRect(), k = Math.min(r.width / vb.width, r.height / vb.height), ox = r.left - b.left + (r.width - vb.width * k) / 2, oy = r.top - b.top + (r.height - vb.height * k) / 2, mx = 0.25 * p[0] + 0.5 * cx + 0.25 * end[0], my = 0.25 * p[1] + 0.5 * cy + 0.25 * end[1], hw = pop.offsetWidth / 2;
+          let x = ox + (mx - vb.x) * k; if (b.width > 2 * hw + 8) x = Math.max(hw + 4, Math.min(b.width - hw - 4, x)); pop.style.left = x.toFixed(1) + 'px'; pop.style.top = (oy + (my - vb.y) * k).toFixed(1) + 'px'; } }
+      return true; };
     const strandStep = () => { const end = other ? cellPt(other) : tip; if (!anchor || !end || lab !== 0 || !el.isConnected) { strandRun = false; return; } lag = lag || end.slice(); lag[0] += (end[0] - lag[0]) * 0.09; lag[1] += (end[1] - lag[1]) * 0.09; strandDraw(); if (Math.hypot(lag[0] - end[0], lag[1] - end[1]) > 0.3) requestAnimationFrame(strandStep); else strandRun = false; };
     const strandKick = () => { if (!strandRun && !still) { strandRun = true; requestAnimationFrame(strandStep); } else if (still) { lag = null; strandDraw(); } };
     // The way from the other variable to the held one, a step at a time, in the order the joined equation is built: time steps innermost
@@ -4665,7 +4753,12 @@ if (typeof document !== 'undefined') (() => {
     // Several steps apart, the connection is first shown as a list of relations, one step each (the fissioned form). Scrolling on it joins
     // them from the far end, one at a time, until a single layered equation is left; scrolling back takes them apart again.
     let fuse = 0, fuseKey = '';
-    const drawPair = () => { if (!PAIR) return; if (lab !== 0) { eqn.innerHTML = '<span class="quiet">Scroll back to the variables layer to pair two of them.</span>'; return; }
+    const drawPair = () => { if (!PAIR) return;
+      if (TILE) { const a = anchor && anchor.split(',').map(Number), b = other && other.split(',').map(Number), nm = c => T[c[0]][c[1]][c[2]][1].replace(/^path /, '');
+        if (lab !== 0 || !a || !b) { pop.hidden = true; eqn.innerHTML = '<span class="quiet">' + (lab !== 0 ? 'Scroll back to the variables layer to pair two of them.' : !a ? 'Click a variable to hold it. Then point at any other variable to see the relations that join the two.' : 'Holding <b>' + nm(a) + '</b>. Point at another variable; click one to hold it instead.') + '</span>'; return; }
+        const R = route(a, b), steps = R.length - 1; let h = ''; for (let m = 1; m <= steps; m++) h += pairTex(R[m], R[m - 1]);
+        pop.innerHTML = h; pop.hidden = false; eqn.innerHTML = '<span class="quiet"><b>' + nm(a) + '</b> and <b>' + nm(b) + '</b> are ' + (steps === 1 ? 'one step apart' : steps + ' steps apart, a relation for each step') + '.' + (a[2] !== b[2] ? ' The frame step is for motion around a circle of radius r.' : '') + '</span>'; strandDraw(); return; }
+      if (lab !== 0) { eqn.innerHTML = '<span class="quiet">Scroll back to the variables layer to pair two of them.</span>'; return; }
       if (!anchor) { eqn.innerHTML = '<span class="quiet">Click a variable to hold it. Then point at any other variable to see the equation that joins the two.</span>'; return; }
       const a = anchor.split(',').map(Number), nm = c => T[c[0]][c[1]][c[2]][1].replace(/^path /, '');
       if (!other) { eqn.innerHTML = '<span class="quiet">Holding <b>' + nm(a) + '</b>. Point at another variable; click one to hold it instead.</span>'; return; }
@@ -4678,7 +4771,7 @@ if (typeof document !== 'undefined') (() => {
     if (PAIR) { svgBox.addEventListener('pointermove', ev => { if (lab !== 0 || grab || !anchor) return; if (ev.pointerType !== 'touch') tip = toSvg(ev); const t = ev.target.closest && ev.target.closest('[data-pick]'), c = t ? t.dataset.pick : null; if (c && c !== anchor && c !== other) { other = c; render(); } strandKick(); });
       eqn.addEventListener('wheel', ev => { if (!anchor || !other || lab !== 0) return; const steps = route(anchor.split(',').map(Number), other.split(',').map(Number)).length - 1; if (steps < 2) return; eat(ev); const d = notch(eqn, ev, 60); if (!d) return; const f = Math.max(0, Math.min(steps - 1, fuse + d)); if (f !== fuse) { fuse = f; drawPair(); } }, { passive: false });
       svgBox.addEventListener('click', ev => { if (lab !== 0) return; const t = ev.target.closest && ev.target.closest('[data-pick]'); if (!t) return; anchor = t.dataset.pick; if (other === anchor) other = null; lag = null; render(); strandKick(); }); }
-    if (PAIR) { const left = $('div', 'tleft'); left.append(bar, title, svgBox, key); el.classList.add('pair'); el.append(left, eqn); } else el.append(bar, title, svgBox, key); render();
+    if (TILE) { const hold = $('div', 'tpophold'); hold.append(svgBox, pop); el.classList.add('tiled'); el.append(bar, title, hold, eqn, key); } else if (PAIR) { const left = $('div', 'tleft'); left.append(bar, title, svgBox, key); el.classList.add('pair'); el.append(left, eqn); } else el.append(bar, title, svgBox, key); render();
     return { el };
   };
   // A chart of core French vowels that listens: each box glows by how near the held sound is to that vowel.
@@ -5695,6 +5788,351 @@ if (typeof document !== 'undefined') (() => {
     };
   };
   const sign = ok => $('span', 'sign ' + (ok ? 'ok' : 'no'), ok ? '✓' : 'not yet');
+  // The anthem for a physical quantity (an anthem is the input that answers a question). Three parts, each set in its own way: the mantissa
+  // is typed; the order of magnitude is one tile, 10 with its power, and the power turns on a wheel; the unit is a template of base SI
+  // factors, kg, m and s, each with a power on a wheel. The template is the uncontracted form: every factor keeps its place, power 0
+  // included. Above the unit sits its dimension in brackets. Below the whole sits the contracted sibling, the same quantity written as one
+  // would by hand: 10¹ as 10, 10⁰ and every factor at power 0 left out, negative powers as a denominator. Above everything is the check
+  // box: Check all, in green, is the whole box and is the answer; inside it, in gold, sit Check number (over the mantissa and the power of
+  // ten together) and Check dimensions (over the unit). The mantissa is scientific: the first digit typed is the units place and the
+  // point follows it, so more digits add precision and never change the size of the number.
+  // Kinds of quantity, read off the powers and shown as ruby under the unit: only length is geometric (green); time without mass is
+  // kinematic (orange); mass is dynamic (violet-blue); temperature makes it thermodynamic (red) and charge electrodynamic (sky blue).
+  // The tiles whose power is not 0 glow in the same color. It describes the unit the student has built, never the answer, and an
+  // anthem can leave it out: "anthem: quantity kinds=off".
+  const KINDS = { geometric: '135 60% 34%', kinematic: '28 92% 46%', dynamic: '250 72% 56%', thermodynamic: '2 74% 50%', electrodynamic: '200 88% 46%' };
+  // The interpretation lister (experimental): named variables by dimension, powers in the order M, L, T, Θ, Q. Above the dimension, the
+  // anthem lists the variables that a quantity of the dimension now held by the tiles could be, each as "name (symbol)?". It follows the
+  // tiles, never the answer. An entry marked 'a' is an angle-like reading and one marked 'r' a ratio-like reading; the context tile only
+  // brings those to the front. "anthem: quantity lister=off" leaves the list out.
+  // A subordinate marked 'c' is a constant or another particular value: those of one superordinate share a single line, with commas.
+  // A row is [name, symbol, mark, subordinates]: a superordinate name stands at the left and its subordinates are listed across a tab.
+  // This library is the celeusma for quantity names and symbols (Andrew, Dec 1): the course's variable table is to draw from it in time,
+  // not the other way round. Nothing reads it but the lister yet.
+  const VARLIB = {
+    '0,0,0,0,0': [['ratio of like quantities', '', 'r', [['angle', 'θ', 'a'], ['coefficient of friction', 'μ'], ['shape factor', 'γ²'], ['fine-structure constant', 'α', 'c']]], ['number of cycles', 'N', 'a']],
+    '0,-1,0,0,0': [['wavenumber', 'k', '', [['Rydberg constant', 'R', 'c']]], ['curvature', 'κ']], '0,-3,0,0,0': [['number density', 'n']], '0,4,0,0,0': [['second moment of area', 'I']],
+    '0,1,-3,0,0': [['jerk', 'j']], '0,1,-4,0,0': [['snap', 's']], '0,1,-5,0,0': [['crackle', 'c']], '0,1,-6,0,0': [['pop', 'p']], '0,1,0,1,0': [['Wien displacement constant', 'b']], '0,3,-1,0,0': [['volume flow rate', 'Q']], '-1,3,0,0,0': [['specific volume', 'v']],
+    '1,-1,-1,0,0': [['(dynamic) viscosity', 'η']], '1,1,-3,0,0': [['yank', 'Y']], '1,0,-3,0,0': [['intensity', 'I', '', [['solar constant', 'S', 'c']]], ['energy flux', 'S']],
+    '0,1,0,0,0': [['position', 'x'], ['length', 'ℓ', '', [['displacement', 'Δx'], ['radius', 'r'], ['arc length', 's'], ['height', 'h'], ['wavelength', 'λ'], ['radius of Earth', 'R⊕', 'c'], ['Bohr radius', 'a₀', 'c'], ['Planck length', 'ℓ', 'c']]]],
+    '0,2,0,0,0': [['area', 'A'], ['square radius', 'r²']], '0,3,0,0,0': [['volume', 'V']],
+    '0,0,1,0,0': [['time', 't', '', [['duration', 'Δt'], ['period', 'T']]]],
+    '0,0,-1,0,0': [['angular velocity', 'ω', 'a'], ['frequency', 'f', 'a'], ['rate of decay', 'λ'], ['Hubble constant', 'H']],
+    '0,0,-2,0,0': [['angular acceleration', 'α', 'a'], ['square frequency', 'ω²', 'a'], ['frequency drift', 'ḟ']],
+    '0,1,-1,0,0': [['velocity', 'v'], ['speed', 'v', '', [['speed of light', 'c', 'c']]]],
+    '0,1,-2,0,0': [['acceleration', 'a', '', [['surface gravity', 'g', 'c']]]],
+    '0,2,-1,0,0': [['areal velocity', ''], ['diffusivity', 'D'], ['kinematic viscosity', 'ν']],
+    '0,2,-2,0,0': [['specific energy', 'e', '', [['gravitational potential', 'Φ'], ['specific latent heat', 'L']]], ['square speed', 'v²']],
+    '1,0,0,0,0': [['mass', 'm', '', [['electron mass', 'mₑ', 'c'], ['proton mass', 'mₚ', 'c'], ['mass of Earth', 'M⊕', 'c'], ['solar mass', 'M☉', 'c']]]],
+    '1,2,0,0,0': [['moment of inertia', 'I']],
+    '1,1,-1,0,0': [['momentum', 'p'], ['impulse', 'J']],
+    '1,2,-1,0,0': [['angular momentum', 'L', 'a'], ['action', 'S', '', [['Planck constant', 'h', 'c']]]],
+    '1,1,-2,0,0': [['force', 'F', '', [['weight', 'W'], ['tension', 'T'], ['normal force', 'N'], ['friction', 'f']]]],
+    '1,2,-2,0,0': [['torque', 'τ', 'a'], ['energy', 'E', '', [['work', 'W'], ['heat', 'Q'], ['kinetic energy', 'K'], ['potential energy', 'U']]]],
+    '1,2,-3,0,0': [['power', 'P']],
+    '1,-3,0,0,0': [['(volume) density', 'ρ']], '1,-2,0,0,0': [['surface density', 'σ']], '1,-1,0,0,0': [['linear density', 'λ']],
+    '1,-1,-2,0,0': [['pressure', 'P', '', [['standard atmosphere', 'atm', 'c']]], ['stress', 'σ'], ['elastic modulus', 'E'], ['energy density', 'u']],
+    '1,0,-2,0,0': [['(Hookean) spring constant', 'k'], ['surface tension', 'γ']],
+    '1,0,-1,0,0': [['mass flow rate', ''], ['damping constant', 'b']],
+    '-1,3,-2,0,0': [['gravitational constant', 'G']],
+    '0,0,0,1,0': [['temperature', 'T', '', [['temperature change', 'ΔT']]]],
+    '0,0,0,-1,0': [['expansion coefficient', 'α']],
+    '1,2,-2,-1,0': [['heat capacity', 'C'], ['entropy', 'S'], ['Boltzmann constant', 'k']],
+    '0,2,-2,-1,0': [['specific heat', 'c']],
+    '0,0,0,0,1': [['charge', 'q', '', [['elementary charge', 'e', 'c']]]],
+    '0,0,-1,0,1': [['current', 'I']],
+    '0,-2,-1,0,1': [['current density', 'J']],
+    '1,2,-2,0,-1': [['electric potential', 'V', '', [['EMF', 'ℰ']]]],
+    '1,1,-2,0,-1': [['electric field', 'E']],
+    '1,3,-2,0,-2': [['Coulomb constant', 'k']],
+    '1,2,-1,0,-2': [['resistance', 'R', '', [['impedance', 'Z'], ['reactance', 'X'], ['von Klitzing constant', 'R', 'c']]]],
+    '1,3,-1,0,-2': [['resistivity', 'ρ']], '-1,-3,1,0,2': [['(electrical) conductivity', 'σ']], '1,1,-3,-1,0': [['(thermal) conductivity', 'κ']], '1,2,0,0,-2': [['inductance', 'L']],
+    '1,0,-3,-4,0': [['Stefan–Boltzmann constant', 'σ']], '1,3,-2,0,-1': [['electric flux', 'Φ']], '1,2,-1,0,-1': [['magnetic flux', 'Φ', '', [['flux quantum', 'Φ₀', 'c']]]],
+    '-1,-3,2,0,2': [['permittivity', 'ε', '', [['vacuum permittivity', 'ε₀', 'c']]]], '1,1,0,0,-2': [['permeability', 'μ', '', [['vacuum permeability', 'μ₀', 'c']]]], '0,1,0,0,1': [['electric dipole moment', 'p']], '0,2,-1,0,1': [['magnetic moment', 'μ', '', [['Bohr magneton', 'μ', 'c']]]],
+    '0,-2,0,0,1': [['surface charge density', 'σ']], '0,-1,0,0,1': [['linear charge density', 'λ']],
+    '-1,-2,1,0,2': [['conductance', 'G']],
+    '-1,-2,2,0,2': [['capacitance', 'C']],
+    '1,0,-1,0,-1': [['magnetic field', 'B']],
+    '0,-3,0,0,1': [['(volume) charge density', 'ρ']],
+  };
+
+  const anthemField = (expected, nears, alts, opts) => { opts = opts || {}; const showKinds = opts.kinds !== false, showList = opts.lister !== false && !opts.frozen, VEC = !!opts.vector, LINE = opts.sparse === 'line', DGT = opts.digits !== false, PREC = DGT && opts.precision > 0 ? opts.precision : 0, DRV = !!opts.derived && !opts.vector;
+    const wrap = $('span', 'field anthem' + (VEC ? ' vec' : '')), grid = $('span', 'angrid'), note = $('span', 'note'), NAMES0 = 0; let E = expected ? Core.parseQ(expected) : null, COMPS = E ? (E.vec || [E]) : [], ready = false; const emit = () => { if (ready && opts.onChange && !opts.frozen) opts.onChange(value()); };
+    const NAMES = ['kg', 'm', 's', 'K', 'C'], BASE = ['g', 'm', 's', 'K', 'C'], PRE = { '-18': ['a', 'atto'], '-15': ['f', 'femto'], '-12': ['p', 'pico'], '-9': ['n', 'nano'], '-6': ['µ', 'micro'], '-3': ['m', 'milli'], '-2': ['c', 'centi'], '-1': ['d', 'deci'], 0: ['', 'no prefix'], 1: ['da', 'deka'], 2: ['h', 'hecto'], 3: ['k', 'kilo'], 6: ['M', 'mega'], 9: ['G', 'giga'], 12: ['T', 'tera'], 15: ['P', 'peta'], 18: ['E', 'exa'] }, PF0 = [3, 0, 0, 0, 0], split = n => { if (PRE[n]) return [n, 0]; const b = 3 * Math.floor(n / 3); return [b, n - b]; }, DIMS = ['M', 'L', 'T', 'Θ', 'Q'], WORD = ['mass', 'length', 'time', 'temperature', 'charge']; let done = false, onSubmit = null, lock = true, act = 0, flawMsg = '', handicap = null; const toD = R => [R.pw[0], R.pw[1], R.pw[2], R.pw[4], R.pw[3]], kind = $('span', 'ankind');
+    // The context tile stands in the template as if it were one more dimension. It says what the dimensionless part of the quantity counts:
+    // nothing named, radians, revolutions, cycles, degrees, or a ratio. In the contracted form its word is written only when no factor with
+    // a dimension is in the numerator (rad/s², but kg m²/s² with no rad), and only then does it take part in the value. A revolution is the
+    // angle of one full turn and owns 2π; a cycle is a bare count and owns none (Andrew, Dec 1), and which angle or event it counts needs
+    // more context than this tile holds, so for now it is judged as the number it shows.
+    // Each unit tile has two zones about a perforation: the prefix at the left and the base unit at the right, which scrolls its power.
+    // pf[i] is the order of magnitude held by the prefix zone, one notch per order from −18 to 18. An order that has a prefix is written
+    // as it (d, da and h included); any other is hybrid, a power of ten at the left of the nearest thousand-step prefix below it (10⁸ is
+    // 10² G), so the power shown is always 10 or 10². The prefix binds before the power (km² is 10⁶ m²). The mass tile starts at k,
+    // since kg is the base unit. The contracted form keeps the proper prefix on the unit and takes the hybrid power into its power of ten.
+    // Vector variant ("anthem: quantity vector"): one row for each axis of the space, the number of axes being set on its own tile from
+    // 1 to 3. A row is a whole anthem row, with a direction tile in the place of the context tile that holds one of the two words of
+    // its axis; the sign of the mantissa is independent of that word, so −3 m left is 3 m right. The powers of the unit factors are one
+    // dimension for the whole vector and move together in every row; mantissa, power of ten and prefixes belong to each row.
+    // "frame=compass" names the axes east/west, north/south, up/down in place of right/left, up/down, forward/backward. The direction
+    // tile stands at the end of its row. A lock, on at first, keeps the powers of the unit factors the same in every row; with it off
+    // each row has its own (Andrew's case for it: phase spaces, and letting a mismatch between components be made and found). The
+    // dimension label, the kinds and the lister then follow the row touched last. "sparse=line" writes the sparse form of a vector in
+    // one line between angle brackets, with commas, in place of one line for each row.
+    // Derived variant ("anthem: quantity derived"): a second row of tiles, each a dimensionless 1 written as a named unit over its
+    // composite equivalent (N over kg m s⁻², J over N m, W over J s⁻¹, Pa over N m⁻², Hz over s⁻¹), raised to a power by scroll like
+    // the unit factors. They change neither the value nor the dimension; the sparse form shows the product after cancellation, so that
+    // kg m s⁻² with the N tile at 1 reads N. Cancellation is against unprefixed base units only. A tile raised away from 0 fills its
+    // chain: any named unit that it would leave owing is raised with it (J brings N; Ω brings V, J, N and A to −1), while a tile moved
+    // back toward 0 moves alone, so that J taken down leaves N m. The count tiles (dozen over 12, mol over the Avogadro number) are
+    // factors of 1 whose equivalent is a pure number, which the sparse form takes into its mantissa: 24 with dozen at 1 reads 2.4 × 10 dozen.
+    // Frozen anthem (opts.frozen with opts.preset): the same template showing a given and taking no input, with no Check button, no
+    // lister and no side tiles. It is the closed state of the quantity editor; a "given:" line on a question puts one above the answer.
+    // Editor (opts.editor with opts.preset and opts.onChange): the live half of the quantity editor. It has no Check button and reports
+    // every change of its value, so that a diagram can be set through it. setExpected lets a diagram move the expected answer.
+    // Digits (the default since Dec 2; "digits=off" gives the plain box back): the mantissa is a strip of imprinted cells that fill as digits are typed while it has
+    // the focus, with its own narrow sign tile. A scroll over the cells sets the number of significant digits: digits typed past it are
+    // covered by faint question marks and round the last digit shown (a carry past the first cell raises the power of ten shown
+    // beside it), and missing ones up to it are zeros. A ruby under the strip reads "precision: N digits".
+    const CTX = ['', 'rad', 'rev', 'cycle', 'deg', 'ratio'], CTXU = ['', 'rad', 'rev', '', 'deg', ''], CTXF = [1, 1, 2 * Math.PI, 1, Math.PI / 180, 1], DEG = 4, RATIO = 5; let ctx = 0, listKey = ''; const ctxTile = $('span', 'anw anf anctx'), lister = $('span', 'anlist'), ctxOn = () => !VEC && ctx > 0 && ctx < RATIO && !rows[0].pw.some(x => x > 0);
+    const AXES = opts.frame === 'compass' ? [4, 3, 0] : opts.frame === 'door' ? [2, 6, 0] : [1, 0, 5]; let nAx = 1; const space = $('span', 'anw anspace');
+    const mns = n => String(n).replace('-', '−'), sup = n => '<sup>' + mns(n) + '</sup>';
+    const DER = [['N', 'kg m s<sup>−2</sup>', [-1, -1, 2, 0, 0], {}], ['J', 'N m', [0, -1, 0, 0, 0], { N: -1 }], ['W', 'J s<sup>−1</sup>', [0, 0, 1, 0, 0], { J: -1 }], ['Pa', 'N m<sup>−2</sup>', [0, 2, 0, 0, 0], { N: -1 }], ['Hz', 's<sup>−1</sup>', [0, 0, 1, 0, 0], {}], ['A', 'C s<sup>−1</sup>', [0, 0, 1, 0, -1], {}], ['V', 'J C<sup>−1</sup>', [0, 0, 0, 0, 1], { J: -1 }], ['Ω', 'V A<sup>−1</sup>', [0, 0, 0, 0, 0], { V: -1, A: 1 }], ['T', 'N A<sup>−1</sup> m<sup>−1</sup>', [0, 1, 0, 0, 0], { N: -1, A: 1 }], ['F', 'C V<sup>−1</sup>', [0, 0, 0, 0, -1], { V: 1 }], ['dozen', '12', [0, 0, 0, 0, 0], {}, 12], ['mol', '6.022 × 10<sup>23</sup>', [0, 0, 0, 0, 0], {}, 6.02214076e23]], dp = DER.map(() => 0), net = q => dp[q] + DER.reduce((s, X, x) => s + dp[x] * (X[3][DER[q][0]] || 0), 0), cf = () => DER.reduce((f, X, j) => X[4] && dp[j] ? f * Math.pow(X[4], -dp[j]) : f, 1), derRow = $('span', 'ander shut'), derTog = $('span', 'anw andtog'), derCells = [];
+    const side = $('span', 'anside'), lockTile = $('span', 'anw anlock');
+    const all = $('span', 'ancheck'), subs = ['Check number', 'Check dimensions'].map(t => btn('ansub', t)); all.tabIndex = 0; all.setAttribute('role', 'button'); all.append($('span', 'analab', 'Check all'), subs[0], subs[1]);
+    const dim = $('span', 'andim'), low = $('span', 'anlow'); low.title = 'The same quantity in its contracted form';
+    const clear = k => { subs[k].classList.remove('ok', 'no'); subs[k].textContent = subs[k].dataset.t; note.textContent = ''; wrap.classList.remove('hint'); };
+    subs.forEach(b => { b.dataset.t = b.textContent; });
+    const tick = (get, set, lo, hi, k, after) => d => { if (done) return; const v = Math.max(lo, Math.min(hi, get() + d)); if (v !== get()) { set(v); paint(); clear(k); if (after) after(d); } };
+    const wire = (c, t) => { c.addEventListener('wheel', ev => { if (done) return; eat(ev); const d = notch(c, ev, 50); if (d) t(-d); }, { passive: false });
+      c.addEventListener('keydown', ev => { if (ev.key === 'ArrowUp') { ev.preventDefault(); t(1); } else if (ev.key === 'ArrowDown') { ev.preventDefault(); t(-1); } });
+      c.addEventListener('click', ev => { const r = c.getBoundingClientRect(); t(ev.clientY < r.top + r.height / 2 ? 1 : -1); }); c.title = 'Scroll here, or use the up and down arrow keys; a click on the upper half raises it and on the lower half lowers it'; };
+    const spin = (c, label) => { c.tabIndex = 0; c.setAttribute('role', 'spinbutton'); c.setAttribute('aria-label', label); };
+    // One row of the template: mantissa, power of ten, and the unit tiles with their own prefixes.
+    const setPw = (R, i, v) => { if (!VEC || lock) rows.forEach(r => { r.pw[i] = v; }); else R.pw[i] = v; act = R.k; };
+    const mkRow = (k, from) => { const R = { k, exp: 0, pf: PF0.slice(), pw: from ? from.pw.slice() : [0, 0, 0, 0, 0], dir: 0, zones: [], ds: '', neg: false, prec: 3 }, pw = R.pw;
+      const input = R.input = DGT ? $('span', 'anmd') : $('input'); if (!DGT) { input.type = 'text'; input.className = 'anm'; } input.inputMode = 'decimal'; input.autocomplete = 'off'; input.spellcheck = false; input.placeholder = '0.0'; input.setAttribute('aria-label', 'The number part of your answer, in scientific notation: the first digit is the units place'); input.title = 'Scientific notation: the first digit you type is the units place, and the point follows it';
+      const oomCell = R.oomCell = $('span', 'anoomc'), oom = R.oom = $('span', 'anw anoom'), exw = $('span', 'anexpw'), ex = R.ex = $('span', 'anexp'), unit = R.unit = $('span', 'anu');
+      exw.append(ex); { const inner = $('span', 'anin'); inner.append($('span', 'anten', '10'), exw); oom.append(inner); } oomCell.append($('span', 'antimes', '×'), oom); spin(oom, 'Power of ten');
+      R.cells = NAMES.map((n0, i) => { const c = $('span', 'anw anf anpf'), zp = $('span', 'anz anzp'), zb = $('span', 'anz anzb'); spin(zp, 'Prefix of the ' + WORD[i] + ' unit'); spin(zb, 'Power of the ' + WORD[i] + ' unit'); c.append(zp, zb); c.zp = zp; c.zb = zb; R.zones.push(zp, zb); unit.append(c);
+        wire(zb, tick(() => pw[i], v => setPw(R, i, v), -6, 6, 1, () => clear(0))); wire(zp, tick(() => R.pf[i], v => { R.pf[i] = v; }, -18, 18, 0)); zb.title = 'The power of this unit. ' + zb.title; zp.title = 'The prefix of this unit, one order of magnitude for each notch, from atto to exa. An order that has no prefix of its own is written as a power of ten beside the nearest prefix below it. ' + zp.title; return c; });
+      if (VEC) { const dt = R.dirTile = $('span', 'anw anf andir'); spin(dt, 'Direction word of this axis'); wire(dt, () => { if (done) return; R.dir = 1 - R.dir; paint(); clear(0); }); dt.title = 'The direction that a positive number points along this axis. Scroll, use the arrow keys, or click to turn it to the opposite word. A minus sign on the number is independent of it and reverses whichever word stands here.'; unit.append(dt); }
+      const roll = d => { ex.classList.remove('up', 'down'); void ex.offsetWidth; ex.classList.add(d > 0 ? 'up' : 'down'); };
+      wire(oom, tick(() => R.exp, v => { R.exp = v; }, -30, 30, 0, roll));
+      // Scientific mantissa: whatever is typed, only the digits and a leading minus are kept, and the point is put after the first digit.
+      const mask = () => { const raw = input.value, pos = input.selectionStart == null ? raw.length : input.selectionStart, neg = /^\s*[-−]/.test(raw), ds = raw.replace(/\D/g, '').slice(0, 9), before = raw.slice(0, pos).replace(/\D/g, '').length;
+        const out = (neg ? '−' : '') + (ds ? ds[0] + (ds.length > 1 ? '.' + ds.slice(1) : '') : ''); if (out !== raw) { input.value = out; const c = (neg ? 1 : 0) + Math.min(before, ds.length) + (before > 1 ? 1 : 0); try { input.setSelectionRange(c, c); } catch (e) {} } };
+      if (!DGT) { input.addEventListener('input', () => { if (done) return; mask(); clear(0); low.innerHTML = contracted(); emit(); }); R.mant = () => input.value.trim().replace(/[−–]/g, '-').replace(',', '.'); }
+      else { const sg = R.sg = $('span', 'anw ansg'), strip = R.strip = $('span', 'anw andg'); input.append(sg, strip); spin(sg, 'Sign of the number'); spin(strip, 'Digits of the number, in scientific notation; the scroll sets how many are significant');
+        R.round = () => { let d = (R.ds + '000000').slice(0, R.prec), c = 0; if (R.ds.length > R.prec && R.ds[R.prec] >= '5') { let n = String(parseInt(d, 10) + 1); if (n.length > R.prec) { n = n.slice(0, R.prec); c = 1; } d = n.padStart(R.prec, '0'); } return [d, c]; }; R.digits = () => R.round()[0]; R.mant = () => R.ds ? (R.neg ? '-' : '') + R.digits()[0] + (R.prec > 1 ? '.' + R.digits().slice(1) : '') : '';
+        R.drawM = () => { sg.innerHTML = '<span class="anin' + (R.neg ? '' : ' faint') + '">' + (R.neg ? '−' : '+') + '</span>'; sg.setAttribute('aria-valuetext', R.neg ? 'negative' : 'positive'); const n = Math.max(R.prec, R.ds.length); let h = '';
+          for (let j = 0; j < n; j++) { const past = j >= R.prec, c = past ? '?' : R.ds ? R.digits()[j] : ''; h += '<span class="andc' + (past ? ' past' : '') + (!past && R.ds && j >= R.ds.length ? ' pad' : '') + (j === R.ds.length && !past ? ' cur' : '') + '">' + c + '</span>' + (j === 0 ? '<span class="andp' + (R.ds && R.digits().length > 1 ? ' on' : '') + '"></span>' : ''); }
+          strip.innerHTML = h; if (R.precEl) R.precEl.textContent = 'precision: ' + R.prec + (R.prec === 1 ? ' digit' : ' digits'); strip.setAttribute('aria-valuetext', (R.mant() || 'empty') + ', ' + R.prec + ' significant digits'); };
+        const ch = () => { R.drawM(); clear(0); paint(); }; if (!VEC && k === 0) R.precEl = $('span', 'anprec');
+        strip.addEventListener('keydown', ev => { if (done) return; if (/^\d$/.test(ev.key)) { if (R.ds.length < 6) R.ds += ev.key; ch(); ev.preventDefault(); } else if (ev.key === 'Backspace') { R.ds = R.ds.slice(0, -1); ch(); ev.preventDefault(); } else if (ev.key === '-' || ev.key === '−') { R.neg = !R.neg; ch(); ev.preventDefault(); } else if (ev.key === '+') { R.neg = false; ch(); ev.preventDefault(); } });
+        strip.addEventListener('wheel', ev => { if (done) return; eat(ev); const d = notch(strip, ev, 50); if (d) { const v = Math.max(1, Math.min(6, R.prec - d)); if (v !== R.prec) { R.prec = v; ch(); } } }, { passive: false }); strip.addEventListener('click', () => strip.focus());
+        strip.title = 'Type digits while this strip has the focus; the first is the units place. Scroll to set how many digits are significant: those typed past that number are covered, the last digit shown being rounded by them, and missing ones are zeros.';
+        wire(sg, () => { if (done) return; R.neg = !R.neg; ch(); }); sg.title = 'The sign of the number. Scroll, use the arrow keys, or click to turn it.'; input.focus = () => strip.focus(); R.drawM(); }
+      R.nm = i => PRE[split(R.pf[i])[0]][0] + BASE[i]; R.pshift = () => pw.reduce((s, p, i) => s + (R.pf[i] - PF0[i]) * p, 0); R.rshift = () => pw.reduce((s, p, i) => s + split(R.pf[i])[1] * p, 0); R.plain = () => R.pf.every((x, i) => x === PF0[i] || !pw[i]);
+      R.word = () => DIRS[AXES[k]][R.dir]; R.x = () => R.exp + (DGT ? R.round()[1] : 0);
+      // The mantissa and power of ten of the sparse form: as typed, with hybrid powers taken in, and with any count tile's number taken in.
+      R.sm = () => { const m = R.mant(), x0 = R.x() + R.rshift(), f = DRV ? cf() : 1; if (f === 1 || !m || !okMant(m)) return [m, x0]; const sig = Math.max(1, m.replace(/\D/g, '').length), e = (parseFloat(m) * f).toExponential(sig - 1).split('e'); return [e[0], x0 + parseInt(e[1], 10)]; };
+      // The factors of the unit after the derived tiles have cancelled what they can: [symbol, power] in the order named units, base units.
+      R.items = () => { const out = [], db = [0, 0, 0, 0, 0]; if (DRV) { DER.forEach((D, j) => { const e = net(j); if (e) out.push([D[0], e]); D[2].forEach((b, i) => { db[i] += dp[j] * b; }); }); }
+        pw.forEach((p, i) => { if (R.pf[i] === PF0[i] || !p) { if (p + db[i]) out.push([p ? R.nm(i) : NAMES[i], p + db[i]]); } else { out.push([R.nm(i), p]); if (db[i]) out.push([NAMES[i], db[i]]); } }); return out; };
+      return R; };
+    const DIRS = Core.DIRS, okMant = m => /^[-+]?(\d+\.?\d*|\.\d+)$/.test(m), rows = []; rows.push(mkRow(0)); const input = rows[0].input;
+    if (!VEC) { spin(ctxTile, 'What the dimensionless part counts: nothing named, radians, revolutions, cycles, degrees, or a ratio'); rows[0].unit.prepend(ctxTile); }
+    const place = () => { grid.replaceChildren(); if (!opts.frozen && !opts.editor) grid.append(all); if (VEC) { side.replaceChildren(space, lockTile); grid.append(side); } if (showList) grid.append(lister); grid.append(dim); rows.forEach(R => grid.append(R.input, R.oomCell, R.unit)); if (rows[0].precEl) grid.append(rows[0].precEl); grid.append(kind); if (DRV) grid.append(derRow); grid.append(low); };
+    wrap.append(grid, note);
+    const contractedRow = R => { const [m, xc] = R.sm(), top = [], bot = []; R.items().forEach(([nm, p]) => { if (p > 0) top.push(nm + (p === 1 ? '' : sup(p))); if (p < 0) bot.push(nm + (p === -1 ? '' : sup(-p))); });
+      const clit = ctxOn() && ctx === DEG && !xc && !bot.length; if (ctxOn() && !clit) top.push(CTX[ctx]);
+      const u = bot.length ? '<span class="anfrac"><span>' + (top.join(' ') || '1') + '</span><span>' + bot.join(' ') + '</span></span>' : top.join(' ');
+      return '<span class="anlm' + (m ? '' : ' empty') + '">' + (m ? esc(mns(m)) : '0.0') + (clit ? '°' : '') + '</span>' + (xc ? '<span>× 10' + (xc === 1 ? '' : sup(xc)) + '</span>' : '') + (u ? '<span>' + u + '</span>' : '') + (VEC ? '<span class="anlw">' + R.word() + '</span>' : ''); };
+    const contracted = () => VEC && LINE ? '<span class="anlang">⟨</span>' + rows.map(R => '<span class="anlrow">' + contractedRow(R) + '</span>').join('<span class="anlcom">,</span>') + '<span class="anlang">⟩</span>' : VEC ? rows.map((R, k) => '<span class="anlrow">' + contractedRow(R) + (k < rows.length - 1 ? '<span class="anland">and</span>' : '') + '</span>').join('') : contractedRow(rows[0]);
+    const kindOf = pw => { const base = pw[0] ? 'dynamic' : pw[2] ? 'kinematic' : pw[1] ? 'geometric' : '', extra = [pw[3] ? 'thermodynamic' : '', pw[4] ? 'electrodynamic' : ''].filter(Boolean), names = extra.length ? extra : base ? [base] : []; return { names, cell: i => !pw[i] ? '' : extra.length === 2 ? (i === 3 ? 'thermodynamic' : i === 4 ? 'electrodynamic' : base) : names[0] }; };
+    const paint = () => { if (act >= rows.length) act = 0; const pw = rows[act].pw; rows.forEach(R => { const pw = R.pw; R.ex.textContent = mns(R.x()); R.oom.setAttribute('aria-valuenow', R.x()); R.oomCell.classList.toggle('idle', R.x() === 0);
+        R.cells.forEach((c, i) => { { const sp = split(R.pf[i]), r = sp[1]; c.zp.innerHTML = '<span class="anin">' + (r ? '<span class="anres">10' + (r === 1 ? '' : sup(r)) + '</span>' : '') + PRE[sp[0]][0] + '</span>'; c.zp.setAttribute('aria-valuetext', (r ? 'ten to the ' + r + ' times ' : '') + PRE[sp[0]][1]); } c.zb.innerHTML = '<span class="anin">' + BASE[i] + (pw[i] === 1 ? '' : sup(pw[i])) + '</span>'; c.classList.toggle('idle', pw[i] === 0); c.zb.setAttribute('aria-valuenow', pw[i]); });
+        if (R.dirTile) { R.dirTile.innerHTML = '<span class="anin">' + R.word() + '</span>'; R.dirTile.setAttribute('aria-valuetext', R.word()); } });
+      const on = DIMS.map((d, i) => pw[i] ? d + (pw[i] === 1 ? '' : sup(pw[i])) : '').filter(Boolean); dim.innerHTML = '[' + (on.length ? on.join(' ') : '1') + ']'; dim.title = on.length ? 'The dimension of this unit' : 'No unit yet: a bare number';
+      if (!VEC) { ctxTile.innerHTML = '<span class="anin">' + (CTX[ctx] || '1') + '</span>'; ctxTile.classList.toggle('idle', !ctx); ctxTile.setAttribute('aria-valuetext', CTX[ctx] || 'nothing named'); }
+      else { space.innerHTML = '<span class="anin">' + nAx + (nAx === 1 ? ' axis' : ' axes') + '</span><span class="anspl">of space</span>'; space.setAttribute('aria-valuenow', nAx); }
+      if (VEC) { lockTile.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.6"/><path d="' + (lock ? 'M5.2,7V5a2.8,2.8 0 0 1 5.6,0V7' : 'M5.2,7V5a2.8,2.8 0 0 1 5.6,0V5.6') + '"/></svg><span class="anspl">' + (lock ? 'one unit for all rows' : 'a unit for each row') + '</span>'; lockTile.classList.toggle('off', !lock); lockTile.setAttribute('aria-pressed', lock); }
+      if (DRV) derCells.forEach((c, j) => { c.innerHTML = '<span class="anin"><span class="anfrac"><span>' + DER[j][0] + '</span><span>' + DER[j][1] + '</span></span>' + sup(dp[j]) + '</span>'; c.classList.toggle('idle', !dp[j]); c.setAttribute('aria-valuenow', dp[j]); });
+      low.innerHTML = contracted(); low.classList.toggle('vec', VEC && !LINE);
+      if (showList) { const k = pw.join(','), mode = ctx === RATIO ? 'r' : ctx ? 'a' : '', key = k + '|' + mode; if (key !== listKey) { listKey = key; const hit = r => (mode && r[2] === mode ? 1 : 0), top = r => Math.max(hit(r), ...(r[3] || []).map(hit)), by = f => (p, q) => f(q) - f(p), one = r => Array.isArray(r[0]) ? r.map(one).join(', ') : esc(r[0]) + (r[1] ? ' (<i>' + esc(r[1]) + '</i>)' : '') + '?';
+        let n = 0, html = ''; const line = (r, c) => '<span class="anli' + (c ? ' ' + c : '') + '" style="animation-delay:' + Math.min(n++, 6) * 70 + 'ms">' + one(r) + '</span>';
+        (VARLIB[k] || []).slice().sort(by(top)).forEach(r => { const all3 = (r[3] || []).slice().sort(by(hit)), subs = all3.filter(x => x[2] !== 'c'), cons = all3.filter(x => x[2] === 'c'); if (!all3.length) { html += line(r, 'solo'); return; } if (cons.length) subs.push(cons);
+          const d = Math.min(n, 6) * 70, H = 14 * subs.length; html += '<span class="anli ansup" style="animation-delay:' + d + 'ms">' + one(r) + '</span><span class="anli anrel" style="animation-delay:' + d + 'ms;height:' + 1.4 * subs.length + 'em" title="includes"><svg viewBox="0 0 17 ' + H + '" aria-hidden="true"><path d="M13.5,1.5C9.5,1.5 9.5,3 9.5,4.5C9.5,6 7.5,7 3.5,7C7.5,7 9.5,8 9.5,9.5L9.5,' + (H - 4.5) + 'C9.5,' + (H - 3) + ' 9.5,' + (H - 1.5) + ' 13.5,' + (H - 1.5) + '"/></svg></span><span class="ansubs">' + subs.map(x => line(x)).join('') + '</span>'; });
+        listN = n; listOff = 0; lister.innerHTML = '<span class="anview"><span class="anpad">' + html + '</span></span><span class="anmore"></span>'; lister.classList.toggle('blank', !html); slide(); } }
+      if (showKinds) { const K = kindOf(pw); kind.innerHTML = K.names.length ? K.names.map(n => '<span style="color:hsl(' + KINDS[n] + ')">' + n + '</span>').join(' and ') + ' quantity' : 'dimensionless quantity';
+        rows.forEach(R => { const Kr = kindOf(R.pw); R.cells.forEach((c, i) => { const k = Kr.cell(i); c.classList.toggle('lit', !!k); if (k) c.style.setProperty('--kc', KINDS[k]); }); }); } emit(); };
+    // The pad shows six lines. A longer list is moved a line at a time by a scroll over the pad.
+    let listN = 0, listOff = 0; const slide = () => { const pad = lister.querySelector('.anpad'), more = lister.querySelector('.anmore'); if (!pad) return; pad.style.transform = 'translateY(' + (-1.4 * listOff) + 'em)'; const below = listN - 6 - listOff; more.textContent = below > 0 ? below + ' more below' : listOff > 0 ? 'end of the list' : ''; };
+    lister.addEventListener('wheel', ev => { if (listN <= 6) return; eat(ev); const d = notch(lister, ev, 50); if (!d) return; const v = Math.max(0, Math.min(listN - 6, listOff + d)); if (v !== listOff) { listOff = v; slide(); } }, { passive: false });
+    if (!VEC) { wire(ctxTile, d => { if (done) return; ctx = (ctx + (d > 0 ? 1 : CTX.length - 1)) % CTX.length; paint(); clear(0); }); ctxTile.title = 'What the dimensionless part counts: nothing named, radians, revolutions (full turns, each 2π radians), cycles (a bare count of laps or of any repeating event), degrees, or a ratio. Scroll, use the arrow keys, or click to change it. Its word is written below only when no unit with a dimension stands in the numerator.'; }
+    else { spin(space, 'Number of axes of the space'); wire(space, d => { if (done) return; const n = Math.max(1, Math.min(3, nAx + d)); if (n === nAx) return; nAx = n; while (rows.length < n) rows.push(mkRow(rows.length, rows[act] || rows[0])); rows.length = n; if (act >= n) act = 0; place(); paint(); clear(0); clear(1); }); space.title = 'The number of axes of the space, from 1 to 3: one row of the answer for each axis. ' + space.title; }
+    if (VEC) { lockTile.tabIndex = 0; lockTile.setAttribute('role', 'button'); lockTile.setAttribute('aria-label', 'Keep the powers of the unit factors the same in every row'); const tog = () => { if (done) return; lock = !lock; if (lock) { const src = rows[act].pw.slice(); rows.forEach(r => src.forEach((v, i) => { r.pw[i] = v; })); } paint(); clear(1); }; lockTile.addEventListener('click', tog); lockTile.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); tog(); } }); lockTile.title = 'Locked, the powers of the unit factors move together in every row, as the components of one vector need. Unlocked, each row keeps its own.'; }
+    if (DRV) DER.forEach((D, j) => { const c = $('span', 'anw anf ander1'); spin(c, 'Power of the ' + D[0] + ' conversion, a factor of 1'); const bump = (j, d) => { const o = dp[j], v = Math.max(-4, Math.min(4, o + d)); if (v === o) return; dp[j] = v; if (Math.abs(v) > Math.abs(o)) Object.keys(DER[j][3]).forEach(s => { const q = DER.findIndex(X => X[0] === s), need = -DER[j][3][s] * d; if (net(q) * need < 0) bump(q, need); }); }; wire(c, d => { if (done) return; bump(j, d); paint(); clear(1); }); c.title = 'A factor of 1: the named unit over its equivalent. Raised to a power, it trades one for the other in the sparse form without changing the value or the dimension. ' + c.title; derCells.push(c); derRow.append(c); });
+    // The conversion tiles live in a drawer that is shut at first: its handle is a tile with a grip of three chevrons, which turn downward when it is open,
+    // and while it is shut only the tiles whose power is not 0 stay out, so that nothing at work in the sparse form is hidden.
+    if (DRV) { derTog.tabIndex = 0; derTog.setAttribute('role', 'button'); const draw = () => { const shut = derRow.classList.contains('shut'); derTog.innerHTML = '<svg class="andgrip" viewBox="0 0 20 14" aria-hidden="true"><path d="M2.5,2.5L7,7L2.5,11.5M8,2.5L12.5,7L8,11.5M13.5,2.5L18,7L13.5,11.5"/></svg><span class="andlab">conversion factors</span>'; derTog.classList.toggle('open', !shut); derTog.setAttribute('aria-expanded', !shut); derTog.title = shut ? 'Open the drawer of conversion factors: named units and counts, each a factor of 1' : 'Shut the drawer; the factors in use stay out'; }, tog = () => { derRow.classList.toggle('shut'); draw(); }; derTog.addEventListener('click', tog); derTog.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); tog(); } }); derRow.prepend(derTog); draw(); }
+    if (opts.preset) { const Q = Core.parseQ(opts.preset), cs = Q ? (Q.vec || [Q]) : []; cs.forEach((q, n) => { let k = VEC ? AXES.indexOf(q.ax) : 0; if (k < 0) k = n; while (rows.length <= k) rows.push(mkRow(rows.length, rows[0])); const R = rows[k]; let v = q.v; if (VEC && q.ax != null && v < 0) { R.dir = 1; v = -v; }
+        const x = v ? Math.floor(Math.log10(Math.abs(v)) + 1e-9) : 0, m = String(+(v / Math.pow(10, x)).toPrecision(4)); R.exp = x; if (DGT) { R.neg = m[0] === '-'; R.ds = m.replace(/\D/g, ''); R.prec = Math.max(1, Math.min(6, R.ds.length)); R.drawM(); } else R.input.value = m.replace('-', '−');
+        [q.d[0], q.d[1], q.d[2], q.d[4], q.d[3]].forEach((p, i) => rows.forEach(r => { r.pw[i] = p || 0; })); }); rows.forEach(R => { if (!DGT && !R.input.value) R.input.value = '0'; }); nAx = rows.length; }
+    place(); paint();
+    if (opts.frozen) { done = true; all.remove(); side.remove(); if (DRV) derRow.remove(); rows.forEach(R => { R.input.disabled = true; }); wrap.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex')); wrap.classList.add('set', 'frozen'); }
+    const ustr = R => (ctxOn() && CTXU[ctx] ? [CTXU[ctx]] : []).concat(NAMES.map((n, i) => R.pw[i] ? n + (R.pw[i] === 1 ? '' : '^' + R.pw[i]) : '').filter(Boolean)).join(' ');
+    const valueRow = R => { const m = R.mant(), x = R.x() + R.pshift(); return (m + (x ? 'e' + x : '') + ' ' + ustr(R) + (VEC ? ' ' + R.word() : '')).trim(); };
+    const value = () => rows.every(R => R.mant()) ? rows.map(valueRow).join(', ') : '';
+    const shownRow = R => (R.sm()[0] + (R.sm()[1] ? ' × 10' + Core.tosup(R.sm()[1]) : '') + ' ' + ((ctxOn() ? CTX[ctx] + ' ' : '') + (R.plain() && !dp.some(Boolean) ? Core.fmtUnit(toD(R)) : R.items().map(([nm, p]) => nm + (p === 1 ? '' : Core.tosup(p))).join(' ')) + (VEC ? ' ' + R.word() : '')).trim()).trim();
+    const shown = () => rows.map(shownRow).join(', ');
+    // The part checks. Each looks at its own part and says only whether that part is right; neither is the answer. Number: the mantissa with
+    // its power of ten and the prefixes is the expected value, whatever the powers of the unit tiles say; in the vector variant every row
+    // must be the component of the answer on its own axis, and the rows as many as the answer's components. Dimensions: the powers of the
+    // unit factors are those of the expected quantity.
+    const say = (k, ok, msg) => { subs[k].classList.remove('ok', 'no'); subs[k].classList.add(ok ? 'ok' : 'no'); subs[k].textContent = subs[k].dataset.t + (ok ? ' ✓' : ': not yet'); note.innerHTML = msg || ''; wrap.classList.toggle('hint', !!msg); };
+    const bad = () => { for (const R of rows) { const m = R.mant(); if (!m) return VEC && rows.length > 1 ? 'Type the number part of every row first.' : 'Type the number part first.'; if (!okMant(m)) return 'The number part takes digits only. The power of ten and the unit are set beside it.'; } return ''; };
+    const num = R => parseFloat(R.mant()) * Math.pow(10, R.x() + R.pshift()) * (ctxOn() ? CTXF[ctx] : 1) * (VEC && R.dir ? -1 : 1);
+    const part = k => { if (done || !E) return;
+      if (k === 1) { const ok = rows.every(R => Core.sameD(toD(R), COMPS[0].d)); say(1, ok, ok ? '' : 'The dimension that the unit has now, <span class="andimn">' + dim.innerHTML + '</span>, is not the dimension of what is asked.'); return; }
+      const b = bad(); if (b) { note.textContent = b; wrap.classList.add('hint'); return; }
+      const ok = VEC ? rows.length === COMPS.length && rows.every(R => COMPS.some(c => c.ax === AXES[R.k] && Core.close(num(R), c.v))) : !E.vec && Core.close(num(rows[0]), E.v);
+      say(0, ok, ok ? '' : VEC ? 'The rows, each with its number, power of ten and direction word, are not the components of the answer.' : rows[0].plain() ? 'The number, with its power of ten, is not the number of the answer in base units.' : 'The number, with its power of ten, is not the number of the answer in the unit as it is prefixed here.'); };
+    subs.forEach((b, k) => { b.onclick = ev => { ev.stopPropagation(); part(k); }; b.addEventListener('keydown', ev => ev.stopPropagation()); }); all.onclick = () => { if (onSubmit) onSubmit(); }; all.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); if (onSubmit) onSubmit(); } });
+    if (opts.editor) wrap.classList.add('editor'); ready = true;
+    return { el: wrap, input, value: shown, own: true, onSubmit: cb => { onSubmit = cb; }, setExpected: s => { expected = s; E = s ? Core.parseQ(s) : null; COMPS = E ? (E.vec || [E]) : []; }, setHandicap: h => { handicap = h; },
+      // A unit of the wrong dimension is a miss, and so is a bare number where the answer has a dimension (the reminder that used to
+      // refuse the first such press is gone, Andrew, Dec 1). In the vector variant a wrong number of axes is a miss as well.
+      check: () => { if (done) return null; const b = bad(); let r;
+        if (!expected) r = { ok: false, invalid: true, msg: 'Pick the two values to use first.' }; else if (b) r = { ok: false, invalid: true, msg: b };
+        else { r = Core.judge(expected, value(), nears || [], alts || []); if (r.invalid && VEC) r = { ok: false, msg: 'The rows are not the components that this answer has.' };
+          // A detail of presentation that is off costs a little and does not make the answer wrong (Andrew, Dec 1). The one detail judged
+          // so far is the number of significant digits, where the question declares it with "precision=N".
+          if (r.ok && PREC && rows.some(R => R.prec !== PREC)) { flawMsg = 'Right, at a small cost: the givens warrant ' + PREC + ' significant digit' + (PREC === 1 ? '' : 's') + ', and this shows ' + rows[0].prec + '.'; r = Object.assign({}, r, { flaw: 0.1, msg: flawMsg }); }
+          // A handicap is set from outside when the question was made easier by hand (values edited in a diagram): right, at less weight.
+          if (r.ok && handicap) { flawMsg = handicap[1]; r = Object.assign({}, r, { flaw: Math.max(r.flaw || 0, handicap[0]), msg: flawMsg }); } }
+        note.textContent = r.msg || ''; wrap.classList.toggle('hint', !!(r.invalid || r.msg)); return r; },
+      settle: ok => { done = true; const zs = [VEC ? space : ctxTile]; if (VEC) zs.push(lockTile); zs.push(...derCells); rows.forEach(R => { R.input.disabled = true; zs.push(R.oom, ...R.zones); if (R.dirTile) zs.push(R.dirTile); if (R.sg) zs.push(R.sg, R.strip); }); zs.forEach(c => c.removeAttribute('tabindex')); all.remove(); wrap.classList.remove('hint'); wrap.classList.add(ok ? 'ok' : 'no', 'set'); low.append(sign(ok)); if (ok && flawMsg) note.classList.add('anflaw'); if (!ok) { const e = Core.parseQ(expected); wrap.append($('span', 'ans', esc(e && !e.vec ? Core.fmtQ(e) : expected))); } } };
+  };
+  // The rate diagram. Two values of a vector quantity are drawn tail to tail and the change from the first to the second is revealed as a
+  // third arrow, so that what is left to the student is to write that vector (or it over the time, when the question says "over") with
+  // the anthem. "rate: a -> b [over t] [edit]" takes its two values from seeds; "rate: table" takes rows of "time ; value" from the
+  // question's given lines, and the student picks the two rows to use, the expected answer following the pick. A click on an arrow or
+  // on the time opens the quantity editor on it: an anthem that shows the selected quantity, frozen unless the question says "edit",
+  // in which case what is set there redraws the diagram and moves the expected answer with it.
+  const rateDiagram = (it, onExpect) => { const R = Object.assign({}, it.rate), box = $('div', 'ratefig'), svgBox = $('div', 'ratesvg'), panel = $('div', 'ratepanel'), V = Core.vparts, fmt = Core.vfmt;
+    const subn = s => String(s).replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]), base = String(R.names ? R.names[0] : 'v').replace(/\d+$/, ''), NAME = { a: R.names ? subn(R.names[0]) : base + '₁', b: R.names ? subn(R.names[1]) : base + '₂', d: 'Δ' + base, t: 'Δt' };
+    let A = R.a ? V(R.a) : null, B = R.b ? V(R.b) : null, T = R.t || null, sel = null, picks = [], edited = false, locked = false;
+    const xy = P => [(P.c[1] || 0) + (P.c[4] || 0), (P.c[0] || 0) + (P.c[3] || 0)];
+    // The label of an arrow is its name over its sparse form, as on the face of a measuring device; a vector with two parts is bracketed.
+    const sparseOf = P => { const s = fmt(P.c, P.d); return s.indexOf(',') >= 0 ? '⟨' + s + '⟩' : s; };
+    const pa_ = () => ({ parts: A }), pb_ = () => ({ parts: B }), expect = () => { const ok = A && B; onExpect(ok ? Core.rateAnswer(pa_(), pb_(), null) : null, ok && R.over && T ? Core.rateAnswer(pa_(), pb_(), T) : null, T); };
+    const draw = () => { const W = 460, H = 340; let ox = W / 2, oy = H / 2 + 4; let h = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Two vectors tail to tail and the change between them"><defs>' + [['k', '#2b2f3a'], ['d', '#e07a1f']].map(([k, c]) => '<marker id="rh' + k + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1.5L9,5L1,8.5z" fill="' + c + '"/></marker>').join('') + '</defs>';
+      const cross = () => '<path d="M14,' + oy + 'H' + (W - 14) + 'M' + ox + ',12V' + (H - 12) + '" stroke="currentColor" stroke-opacity=".13" stroke-width="1.2" stroke-linecap="round"/>';
+      // The three points (the common tail and the two heads) are fitted to the frame, so the arrows are as long as the frame allows.
+      if (A && B) { const a = xy(A), b = xy(B), x0 = Math.min(0, a[0], b[0]), x1 = Math.max(0, a[0], b[0]), y0 = Math.min(0, a[1], b[1]), y1 = Math.max(0, a[1], b[1]), s = Math.min((W - 110) / Math.max(x1 - x0, 1e-9), (H - 110) / Math.max(y1 - y0, 1e-9)); ox = W / 2 - (x0 + x1) / 2 * s; oy = H / 2 + (y0 + y1) / 2 * s; h += cross();
+        const cen = [(3 * ox + a[0] * s + b[0] * s) / 3, (3 * oy - a[1] * s - b[1] * s) / 3], P = v => [ox + v[0] * s, oy - v[1] * s], pa = P(a), pb = P(b), o = [ox, oy];
+        const D = { d: B.d || A.d, c: {} }; new Set([...Object.keys(A.c), ...Object.keys(B.c)]).forEach(k => { D.c[k] = (B.c[k] || 0) - (A.c[k] || 0); });
+        const cr = a[0] * b[1] - a[1] * b[0], la = Math.hypot(...a), lb = Math.hypot(...b), flat = Math.abs(cr) < 1e-6 * Math.max(la * lb, 1e-12);
+        const arrow = (p, q, key, col, mk, dash) => { const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy); if (L < 2) return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="' + col + '" data-k="' + key + '"/>'; const mxp = (p[0] + q[0]) / 2, myp = (p[1] + q[1]) / 2; let nx = -dy / L, ny = dx / L; if ((mxp + nx - cen[0]) ** 2 + (myp + ny - cen[1]) ** 2 < (mxp - nx - cen[0]) ** 2 + (myp - ny - cen[1]) ** 2) { nx = -nx; ny = -ny; } const onl = key === 'd' && flat, off = onl ? 0 : 17, lx = (onl ? p[0] + dx * 0.3 : mxp) + nx * (off + (Math.abs(nx) > 0.6 ? 26 : 0)), ly0 = (onl ? p[1] + dy * 0.3 : myp) + ny * off, away = onl ? 1 : ny < 0 ? -1 : 1, ly = away < 0 ? ly0 - 19 : ly0, ly2 = ly + 19, VAL = { a: sparseOf(A), b: sparseOf(B), d: R.hide ? '' : sparseOf(D) };   // name, and under it the value; a label above its arrow is lifted by a line so the value clears the arrow   // the label stands at the middle of its arrow, on the side away from the other two
+          return '<g class="rarrow' + (sel === key ? ' on' : '') + '" data-k="' + key + '"><path class="hit" d="M' + p + 'L' + q + '"/><path d="M' + p + 'L' + q + '" stroke="' + col + '" stroke-width="' + (sel === key ? 4 : 3) + '" stroke-linecap="round"' + (dash ? ' stroke-dasharray="7 6"' : '') + ' marker-end="url(#rh' + mk + ')" fill="none"/><text x="' + lx + '" y="' + (ly + 5) + '" text-anchor="middle" fill="' + col + '">' + NAME[key] + '</text>' + (VAL[key] ? '<text class="rval" x="' + lx + '" y="' + (ly2 + 5) + '" text-anchor="middle" fill="' + col + '">' + esc(VAL[key]) + '</text>' : '') + '</g>'; };
+        // Values along one line would lie on top of one another, so the two are then drawn a little to either side of the line.
+        const dir = la > lb ? a : b, ln = Math.hypot(...dir) || 1, sx = flat ? dir[1] / ln * 34 : 0, sy = flat ? dir[0] / ln * 34 : 0, sh = (p, k) => [p[0] + k * sx, p[1] + k * sy];
+        h += arrow(sh(o, -1), sh(pa, -1), 'a', '#2b2f3a', 'k') + arrow(sh(o, 1), sh(pb, 1), 'b', '#2b2f3a', 'k') + arrow(pa, pb, 'd', '#e07a1f', 'd', true) + '<circle cx="' + ox + '" cy="' + oy + '" r="3.2" fill="#2b2f3a"/>'; }
+      else h += cross() + '<text x="' + ox + '" y="' + (oy - 14) + '" text-anchor="middle" class="quiet">Pick two rows of the table</text>';
+      svgBox.innerHTML = h + '</svg>' + (R.over && T ? '<span class="ratet' + (sel === 't' ? ' on' : '') + '" data-k="t">over <i>Δt</i> = ' + esc(Core.fmtQ(T)) + '</span>' : ''); };
+    // The quantity editor: one anthem under the diagram, on whichever quantity is selected.
+    const open = () => { panel.replaceChildren(); if (!sel) return; const cap = $('div', 'ratecap', NAME[sel] + (sel === 'd' ? ', the change: this is the vector that the diagram reveals' + (R.over ? ', to be scaled by one over the time' : ' and that the answer writes') : ''));
+      panel.append(cap); if (sel === 'd') return; const cur = sel === 't' ? Core.fmtQ(T) : fmt((sel === 'a' ? A : B).c, (sel === 'a' ? A : B).d), key = sel;
+      panel.append(anthemField(null, [], [], { preset: cur, frozen: !R.edit || locked, editor: !!R.edit && !locked, vector: key !== 't', lister: false, sparse: 'line', onChange: v => { const q = Core.parseQ(v); if (!q) return; if (key === 't') { if (q.vec || !(q.v > 0)) return; T = q; } else if (key === 'a') A = V(q); else B = V(q); edited = true; draw(); expect(); } }).el); };
+    svgBox.addEventListener('click', ev => { const g = ev.target.closest('[data-k]'); if (!g) return; const k = g.getAttribute('data-k'); sel = sel === k ? null : k; draw(); open(); });
+    if (R.table) { const tb = $('table', 'ratetable'), mark = () => { [...tb.rows].forEach((r, i) => { r.classList.toggle('on', picks.includes(i - 1)); if (i) r.cells[0].textContent = picks[0] === i - 1 ? 'from' : picks[1] === i - 1 ? 'to' : ''; }); };
+      tb.innerHTML = '<tr><th></th><th>time</th><th>' + esc(R.head || 'value') + '</th></tr>' + R.table.map(r => '<tr><td></td><td>' + esc(r.ts) + '</td><td>' + esc(r.vs) + '</td></tr>').join('');
+      tb.addEventListener('click', ev => { const tr = ev.target.closest('tr'); if (!tr || !tr.rowIndex || locked) return; const i = tr.rowIndex - 1; if (picks.length >= 2 || picks.includes(i)) picks = [i]; else picks.push(i);
+        if (picks.length === 2) { const p = R.table[picks[0]], q = R.table[picks[1]]; A = V(p.v); B = V(q.v); T = { v: q.t.v - p.t.v, d: q.t.d }; } else { A = B = T = null; } sel = null; mark(); draw(); open(); expect(); });
+      tb.title = 'Click a row to take it as the first value, and another as the second'; box.append(tb); A = B = T = null; }
+    box.append(svgBox, panel); draw(); expect(); return { el: box, edited: () => edited, lock: () => { locked = true; sel = null; draw(); open(); } }; };
+  // ---------- a small 3D engine, hand-written on WebGL 2 (no library): lit meshes of one colour each, one shadow map, a ground that
+  // only catches shadow. Brought in from the two test pages (Clay lathe test, Mass list test). scene3(canvas) gives the pieces.
+  const scene3 = cv => { const gl = cv.getContext('webgl2', { antialias: true, premultipliedAlpha: true }); if (!gl) return null;
+    const VS = `#version 300 es
+in vec3 p; in vec3 n; uniform mat4 M, VP; out vec3 wn, wp; void main() { vec4 w = M * vec4(p, 1.); wp = w.xyz; wn = mat3(M) * n; gl_Position = VP * w; }`, FS = `#version 300 es
+precision highp float; precision highp sampler2DShadow; in vec3 wn, wp; out vec4 o; uniform vec3 eye, L, kd; uniform mat4 LVP; uniform sampler2DShadow sm; uniform float mode;
+float lit(vec3 q, vec3 N) { vec4 lp = LVP * vec4(q + N * .03, 1.); vec3 c = lp.xyz * .5 + .5; float s = 0.; for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) s += texture(sm, vec3(c.xy + vec2(x, y) * (1.6 / 2048.), c.z - .0025)); return s / 9.; }
+void main() { if (mode > .5) { float fall = smoothstep(4.4, 1.4, length(wp.xz)); o = vec4(0., 0., 0., (1. - lit(wp, vec3(0., 1., 0.))) * .30 * fall); return; }
+  vec3 N = normalize(wn), Vd = normalize(eye - wp), H = normalize(L + Vd); if (dot(N, Vd) < 0.) N = -N; float sh = lit(wp, N), key = smoothstep(-.1, 1., dot(N, L)) * sh, fill = max(dot(N, normalize(vec3(-.7, .3, .4))), 0.) * .22, sky = N.y * .5 + .5;
+  vec3 col = kd * (.82 * key + fill * vec3(.8, .88, 1.) + mix(vec3(.16, .15, .15), vec3(.30, .31, .34), sky)) + sh * .06 * pow(max(dot(N, H), 0.), 18.); o = vec4(pow(col, vec3(1. / 2.2)), 1.); }`,
+      DVS = `#version 300 es
+in vec3 p; uniform mat4 M, VP; void main() { gl_Position = VP * M * vec4(p, 1.); }`, DFS = `#version 300 es
+precision mediump float; void main() {}`;
+    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; }, prog = (v, f) => { const q = gl.createProgram(); gl.attachShader(q, sh(gl.VERTEX_SHADER, v)); gl.attachShader(q, sh(gl.FRAGMENT_SHADER, f)); gl.bindAttribLocation(q, 0, 'p'); gl.bindAttribLocation(q, 1, 'n'); gl.linkProgram(q); return q; };
+    const P1 = prog(VS, FS), P0 = prog(DVS, DFS), U = (q, k) => gl.getUniformLocation(q, k), SM = 2048, depth = gl.createTexture(), fbo = gl.createFramebuffer();
+    gl.bindTexture(gl.TEXTURE_2D, depth); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, SM, SM, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null); [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, depth, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    const V = { norm: v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); }, cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], add: (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k] };
+    const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; }, ident = () => new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+    const lookAt = (e, t, up) => { const f = V.norm(V.add(t, e, -1)), s = V.norm(V.cross(f, up)), u = V.cross(s, f); return new Float32Array([s[0], u[0], -f[0], 0, s[1], u[1], -f[1], 0, s[2], u[2], -f[2], 0, -V.dot(s, e), -V.dot(u, e), V.dot(f, e), 1]); };
+    const ortho = (h, n, f) => new Float32Array([1 / h, 0, 0, 0, 0, 1 / h, 0, 0, 0, 0, -2 / (f - n), 0, 0, 0, -(f + n) / (f - n), 1]), persp = (fov, asp, n, f) => { const t = 1 / Math.tan(fov / 2); return new Float32Array([t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]); };
+    const mesh = kd => { const m = { vao: gl.createVertexArray(), vbo: gl.createBuffer(), n: 0, kd, M: ident() }; gl.bindVertexArray(m.vao); gl.bindBuffer(gl.ARRAY_BUFFER, m.vbo); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12); return m; };
+    const fill = (m, arr) => { gl.bindBuffer(gl.ARRAY_BUFFER, m.vbo); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.DYNAMIC_DRAW); m.n = arr.length / 6; };
+    // Shapes are pushed into a plain array as triangles of position and normal.
+    const tri = (o, a, b, c, n) => { [a, b, c].forEach(q => o.push(q[0], q[1], q[2], n[0], n[1], n[2])); }, quad = (o, a, b, c, d, n) => { tri(o, a, b, c, n); tri(o, a, c, d, n); };
+    const frame = ax => { const a = V.norm(ax), t = Math.abs(a[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0], u = V.norm(V.cross(a, t)); return [a, u, V.cross(a, u)]; };
+    const tube = (o, p, q, r0, r1, N = 20) => { const [a, u, v] = frame(V.add(q, p, -1)); for (let i = 0; i < N; i++) { const t0 = 2 * Math.PI * i / N, t1 = 2 * Math.PI * (i + 1) / N, d0 = V.add([0, 0, 0], V.add(u.map(x => x * Math.cos(t0)), v, Math.sin(t0))), d1 = V.add(u.map(x => x * Math.cos(t1)), v, Math.sin(t1)), dm = V.norm(V.add(d0, d1));
+        quad(o, V.add(p, d0, r0), V.add(p, d1, r0), V.add(q, d1, r1), V.add(q, d0, r1), dm); if (r0 > 0) tri(o, p, V.add(p, d1, r0), V.add(p, d0, r0), a.map(x => -x)); if (r1 > 0) tri(o, q, V.add(q, d0, r1), V.add(q, d1, r1), a); } };
+    const arrow = (o, p, q, r = 0.022) => { const d = V.add(q, p, -1), L = Math.hypot(...d); if (L < 1e-4) return; const hl = Math.min(0.13, L * 0.6), m = V.add(q, V.norm(d), -hl); tube(o, p, m, r, r); tube(o, m, q, r * 2.5, 0); };
+    const box = (o, c, hx, hy, hz, ang) => { const cs = Math.cos(ang), sn = Math.sin(ang), X = [cs, 0, -sn], Z = [sn, 0, cs], Y = [0, 1, 0], pt = (x, y, z) => V.add(V.add(V.add(c, X, x * hx), Y, y * hy), Z, z * hz);
+      [[X, Y, Z, 1], [X, Y, Z, -1]].forEach(([, , , s]) => { quad(o, pt(s, -1, -1), pt(s, 1, -1), pt(s, 1, 1), pt(s, -1, 1), X.map(x => x * s)); quad(o, pt(-1, s, -1), pt(-1, s, 1), pt(1, s, 1), pt(1, s, -1), Y.map(x => x * s)); quad(o, pt(-1, -1, s), pt(1, -1, s), pt(1, 1, s), pt(-1, 1, s), Z.map(x => x * s)); }); };
+    const floor = mesh([0, 0, 0]); fill(floor, [-6, 0, -6, 0, 1, 0, 6, 0, -6, 0, 1, 0, -6, 0, 6, 0, 1, 0, -6, 0, 6, 0, 1, 0, 6, 0, -6, 0, 1, 0, 6, 0, 6, 0, 1, 0]);
+    const LIGHT = V.norm([0.5, 0.85, 0.45]), LVP = mul(ortho(3.4, 0.5, 14), lookAt(LIGHT.map(x => x * 7), [0, 0.3, 0], [0, 1, 0])), FOV = 0.62; let cam = null;
+    // render(meshes, eye, target): the shadow pass, the lit pass, then the ground. It leaves the camera for project() and ray().
+    const render = (meshes, eye, target) => { const dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.max(2, Math.round(cv.clientWidth * dpr)), h = Math.max(2, Math.round(cv.clientHeight * dpr)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      const view = lookAt(eye, target, [0, 1, 0]), VP = mul(persp(FOV, w / h, 0.5, 30), view); cam = { eye, VP, s: [view[0], view[4], view[8]], u: [view[1], view[5], view[9]], f: [-view[2], -view[6], -view[10]], asp: w / h };
+      gl.enable(gl.DEPTH_TEST); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, SM, SM); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(P0); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(2, 4); gl.uniformMatrix4fv(U(P0, 'VP'), false, LVP);
+      meshes.forEach(m => { if (m.noshadow) return; gl.uniformMatrix4fv(U(P0, 'M'), false, m.M); gl.bindVertexArray(m.vao); gl.drawArrays(gl.TRIANGLES, 0, m.n); }); gl.disable(gl.POLYGON_OFFSET_FILL);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(P1); gl.uniformMatrix4fv(U(P1, 'VP'), false, VP); gl.uniformMatrix4fv(U(P1, 'LVP'), false, LVP); gl.uniform3fv(U(P1, 'eye'), eye); gl.uniform3fv(U(P1, 'L'), LIGHT);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, depth); gl.uniform1i(U(P1, 'sm'), 0); gl.uniform1f(U(P1, 'mode'), 0);
+      meshes.forEach(m => { gl.uniform3fv(U(P1, 'kd'), m.kd); gl.uniformMatrix4fv(U(P1, 'M'), false, m.M); gl.bindVertexArray(m.vao); gl.drawArrays(gl.TRIANGLES, 0, m.n); });
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1f(U(P1, 'mode'), 1); gl.uniformMatrix4fv(U(P1, 'M'), false, ident()); gl.bindVertexArray(floor.vao); gl.drawArrays(gl.TRIANGLES, 0, floor.n); gl.disable(gl.BLEND); };
+    const project = t => { const VP = cam.VP, cw = VP[3] * t[0] + VP[7] * t[1] + VP[11] * t[2] + VP[15]; return [((VP[0] * t[0] + VP[4] * t[1] + VP[8] * t[2] + VP[12]) / cw * 0.5 + 0.5) * cv.clientWidth, (0.5 - (VP[1] * t[0] + VP[5] * t[1] + VP[9] * t[2] + VP[13]) / cw * 0.5) * cv.clientHeight]; };
+    const ray = ev => { const b = cv.getBoundingClientRect(), T = Math.tan(FOV / 2), x = ((ev.clientX - b.left) / b.width * 2 - 1) * T * cam.asp, y = (1 - (ev.clientY - b.top) / b.height * 2) * T; return V.norm(V.add(V.add(cam.f, cam.s, x), cam.u, y)); };
+    return { gl, V, mesh, fill, tube, arrow, box, render, project, ray, cam: () => cam }; };
+  // The revolving door. A rod with four fins stands on its axis; a push is made on one fin at a distance r from the axis, with no part
+  // along the axis. Its radial part (red) only presses the door against its axis; its azimuthal part (blue) turns it, and the torque is
+  // drawn as an arrow along an arc above the fins, over the fin that is pushed. Labels carry the sparse forms, as on a measuring device.
+  // "door: Fa Fr at r [edit]" names three seeds (azimuthal part, radial part, distance). The quantity editor opens on the push or on
+  // the distance from the tiles under the picture; with "edit" it is live, and the head of the push and its point of application can
+  // also be dragged in the picture. The push is drawn with its point on the fin, so its tail is the handle. A drag anywhere else turns the view.
+  const doorDiagram = (it, onExpect) => { const D = Object.assign({}, it.door), box_ = $('div', 'doorfig'), wrapc = $('div', 'doorwrap'), cv = $('canvas'), labs = $('div', 'doorlabs'), chips = $('div', 'doorchips'), panel = $('div', 'ratepanel'); wrapc.append(cv, labs); box_.append(wrapc, chips, panel);
+    const S = scene3(cv); if (!S) { wrapc.replaceChildren($('div', 'quiet', 'This picture needs WebGL 2, which this browser does not offer.')); onExpect(Core.fmtQ({ v: D.fa * D.r, d: [1, 2, -2, 0, 0] })); return { el: box_, edited: () => false, lock: () => {} }; }
+    const V = S.V, FS_ = 0.012, Y0 = 0.62, TOP = 1.2, body = S.mesh([0.44, 0.47, 0.53]), rod = S.mesh([0.30, 0.32, 0.37]), mF = S.mesh([0.13, 0.14, 0.17]), mR = S.mesh([0.82, 0.20, 0.18]), mA = S.mesh([0.16, 0.36, 0.86]), mT = S.mesh([0.45, 0.25, 0.70]), mP = S.mesh([0.95, 0.75, 0.2]);
+    { const o = []; for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2; S.box(o, [0.59 * Math.cos(a), 0.62, -0.59 * Math.sin(a)], 0.54, 0.55, 0.018, a); } S.fill(body, o); const r = []; S.tube(r, [0, 0, 0], [0, 1.3, 0], 0.055, 0.055, 28); S.fill(rod, r); }
+    let fa = D.fa, fr = D.fr, r = D.r, yaw = 0.55, pitch = 0.5, sel = null, edited = false, locked = false, raf = 0; const dim = [1, 1, -2, 0, 0];
+    const P = () => [r, Y0, 0], rhat = [1, 0, 0], phat = [0, 0, -1], head = () => V.add(V.add(P(), rhat, -fr * FS_), phat, -fa * FS_);   // 'head' is the handle: the tail of the push, whose point rests on the fin
+    const N = x => Core.fmtQ({ v: Math.abs(x) < 1e-9 ? 0 : x, d: dim }).replace(/kg m\/s²/, 'N'), LAB = [['F', '#22242b'], ['Fr', '#c5302c'], ['Fa', '#2a5bd0'], ['tau', '#6a3fae'], ['r', '#8a6a10']].map(([k, c]) => { const e = $('span', 'doorlab'); e.style.color = c; labs.append(e); return [k, e]; });
+    const build = () => { const p = P(), h = head(); let o = []; S.arrow(o, h, p, 0.026); S.fill(mF, o); o = []; S.arrow(o, h, V.add(h, rhat, fr * FS_), 0.017); S.fill(mR, o); o = []; S.arrow(o, h, V.add(h, phat, fa * FS_), 0.017); S.fill(mA, o);
+      o = []; S.tube(o, V.add(p, [0, 0, 0]), V.add(p, [0, 0.001, 0]), 0.045, 0.045, 16); S.tube(o, [0, Y0, 0.02], V.add(p, [0, 0, 0.02]), 0.008, 0.008, 8); S.tube(o, [0, 0.03, 0.02], [r, 0.03, 0.02], 0.008, 0.008, 8); S.tube(o, [r, 0.03, 0.02], V.add(p, [0, 0, 0.02]), 0.004, 0.004, 6); S.fill(mP, o);
+      // the torque: an arc above the fins, centred over the pushed fin, as long as the torque is large, pointing the way it turns
+      o = []; const tau = fa * r, sweep = Math.min(5.2, Math.abs(tau) / 40 * Math.PI), sg = tau < 0 ? -1 : 1, R = 0.62, at = a => [R * Math.cos(a), TOP + 0.16, -R * Math.sin(a)], n = Math.max(2, Math.ceil(sweep / 0.12));
+      if (sweep > 0.03) { for (let i = 0; i < n - 1; i++) S.tube(o, at(sg * (-sweep / 2 + sweep * i / n)), at(sg * (-sweep / 2 + sweep * (i + 1) / n)), 0.02, 0.02, 10); const a1 = sg * (sweep / 2 - sweep / n), a2 = sg * sweep / 2, e0 = at(a1), e1 = at(a2); S.tube(o, e0, V.add(e0, V.norm(V.add(e1, e0, -1)), 0.14), 0.052, 0, 14); } S.fill(mT, o); };
+    const eye = () => [3.7 * Math.sin(yaw) * Math.cos(pitch), 0.6 + 3.7 * Math.sin(pitch), 3.7 * Math.cos(yaw) * Math.cos(pitch)];
+    const draw = () => { raf = 0; if (!cv.isConnected || !cv.clientWidth) return; S.render([body, rod, mF, mR, mA, mT, mP], eye(), [0, 0.62, 0]); const p = P(), tau = fa * r, put = (k, w, html) => { const e = LAB.find(x => x[0] === k)[1], q = S.project(w); e.innerHTML = html; e.style.left = q[0] + 'px'; e.style.top = q[1] + 'px'; e.style.display = html ? '' : 'none'; };
+      const h = head(); put('F', V.add(h, [-0.06, 0.1, 0.1]), '<i>F</i>'); put('Fr', V.add(V.add(h, rhat, fr * FS_ * 0.5), [0, -0.24, 0.05]), Math.abs(fr) > 1e-9 ? '<i>F</i><sub>r</sub> ' + esc(N(Math.abs(fr))) + (fr < 0 ? ' inward' : ' outward') : ''); put('Fa', V.add(V.add(h, phat, fa * FS_ * 0.5), [0, 0.27, 0]), Math.abs(fa) > 1e-9 ? '<i>F</i><sub>φ</sub> ' + esc(N(Math.abs(fa))) + (fa < 0 ? ' clockwise' : ' counterclockwise') : '');
+      put('tau', [0.62, TOP + 0.32, 0], Math.abs(tau) > 1e-9 ? '<i>τ</i>' : ''); put('r', [r / 2, 0.05, 0.02], '<i>r</i> ' + esc(Core.fmtQ({ v: r, d: [0, 1, 0, 0, 0] }))); };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(draw); }, expect = () => onExpect(Core.fmtQ({ v: fa * r, d: [1, 2, -2, 0, 0] })), change = () => { build(); kick(); expect(); chip(); };
+    // The quantity editor, as on the rate diagram.
+    const fstr = () => [Math.abs(fa) > 1e-9 ? N(Math.abs(fa)) + (fa < 0 ? ' clockwise' : ' counterclockwise') : '', Math.abs(fr) > 1e-9 ? N(Math.abs(fr)) + (fr < 0 ? ' inward' : ' outward') : ''].filter(Boolean).join(', ') || '0 N counterclockwise';
+    const chip = () => { chips.replaceChildren(); [['F', '<i>F</i>, the push'], ['r', '<i>r</i>, its distance from the axis']].forEach(([k, h]) => { const c = $('span', 'ratet doorchip' + (sel === k ? ' on' : ''), h); c.onclick = () => { sel = sel === k ? null : k; chip(); open(); }; chips.append(c); }); };
+    const open = () => { panel.replaceChildren(); if (!sel) return; const live = !!D.edit && !locked, key = sel;
+      panel.append(anthemField(null, [], [], { preset: key === 'F' ? fstr() : Core.fmtQ({ v: r, d: [0, 1, 0, 0, 0] }), frozen: !live, editor: live, vector: key === 'F', frame: 'door', lister: false, derived: false, onChange: v => { const q = Core.parseQ(v); if (!q) return; if (key === 'r') { if (q.vec || !(q.v > 0) || q.v > 1.1) return; r = q.v; } else { const cs = q.vec || [q]; let a = 0, b = 0; cs.forEach(c => { if (c.ax === 2) a = -c.v; else if (c.ax === 6) b = c.v; }); fa = a; fr = b; } edited = true; build(); kick(); expect(); } }).el); };
+    // Dragging: the head of the push, its point of application along the fin, or else the view.
+    let drag = null; const near = (ev, w) => { const b = cv.getBoundingClientRect(), q = S.project(w); return Math.hypot(ev.clientX - b.left - q[0], ev.clientY - b.top - q[1]); }, onPlane = ev => { const d = S.ray(ev), e = S.cam().eye, t = (Y0 - e[1]) / d[1]; return t > 0 ? V.add(e, d, t) : null; };
+    cv.addEventListener('pointerdown', ev => { const can = D.edit && !locked; drag = can && near(ev, head()) < 20 ? { k: 'F' } : can && near(ev, P()) < 18 ? { k: 'r' } : { k: 'view', x: ev.clientX, y: ev.clientY }; cv.setPointerCapture(ev.pointerId); });
+    cv.addEventListener('pointermove', ev => { if (!drag) return; if (drag.k === 'view') { yaw -= (ev.clientX - drag.x) * 0.008; pitch = Math.max(0.12, Math.min(1.25, pitch + (ev.clientY - drag.y) * 0.006)); drag.x = ev.clientX; drag.y = ev.clientY; kick(); return; }
+      const w = onPlane(ev); if (!w) return; if (drag.k === 'r') r = Math.max(0.2, Math.min(1.1, Math.round(w[0] * 20) / 20)); else { const d = V.add(P(), w, -1); fr = Math.max(-80, Math.min(80, Math.round(V.dot(d, rhat) / FS_))); fa = Math.max(-80, Math.min(80, Math.round(V.dot(d, phat) / FS_))); } edited = true; sel = null; open(); change(); });
+    cv.addEventListener('pointerup', () => { drag = null; }); if (typeof ResizeObserver === 'function') new ResizeObserver(kick).observe(cv);
+    build(); chip(); expect(); kick(); setTimeout(kick, 60);
+    return { el: box_, edited: () => edited, lock: () => { locked = true; sel = null; chip(); open(); } }; };
   const bytesDraw = it => { const pool = '0123456789ABCDEF', bs = []; while (bs.length < 4) { const b = pool[Math.floor(Math.random() * 16)] + pool[Math.floor(Math.random() * 16)]; if (bs.indexOf(b) < 0 && b[0] !== b[1] && b !== '00') bs.push(b); } const word = bs.join(''), addr = 4 * (25 + Math.floor(Math.random() * 200));
     return { word, addr, prompt: String(it.prompt).replace(/%w/g, '`0x' + word + '`').replace(/%a/g, String(addr)), key: want => (want === 'little' ? bs.slice().reverse() : bs).join(' ') }; };
   const chipField = (expected, options) => {
@@ -5819,11 +6257,24 @@ if (typeof document !== 'undefined') (() => {
     numeric: (it, done) => {
       const el = $('div', 'item'); el.append($('p', 'prompt', rich(it.prompt)));
       if (it.kind === 'numeric' && !it.slider) { const ct = calcTool(it); if (ct) el.append(ct); }
-      const f = it.slider ? sliderField(it.answer, it.slider) : textField(it.answer, it.near, null, it.alts, it.units, it.kind === 'typed' ? it.keys : null); const go = btn('btn primary', 'Check');
-      const line = $('div', 'answerline'); line.append(f.el, go); el.append(line);
+      const f = it.slider ? sliderField(it.answer, it.slider) : it.anthem ? anthemField(it.answer, it.near, it.alts, { kinds: !/\bkinds\s*=\s*off\b/.test(String(it.anthem)), lister: !/\blister\s*=\s*off\b/.test(String(it.anthem)), vector: /\bvector\b/.test(String(it.anthem)), frame: /\bframe\s*=\s*compass\b/.test(String(it.anthem)) ? 'compass' : '', sparse: /\bsparse\s*=\s*line\b/.test(String(it.anthem)) ? 'line' : '', digits: !/\bdigits\s*=\s*off\b/.test(String(it.anthem)), derived: /\bderived\b/.test(String(it.anthem)), precision: +((/\bprecision\s*=\s*(\d)/.exec(String(it.anthem)) || [])[1] || 0) }) : textField(it.answer, it.near, null, it.alts, it.units, it.kind === 'typed' ? it.keys : null); const go = btn('btn primary', 'Check');
+      // A rate question runs in two stages when it asks for the rate itself: first the change that the diagram reveals, then the scale
+      // step, with the change and the time as frozen anthems above a second open anthem. One attempt is logged, right only if both are.
+      let RD = null, f2 = null, cur = { chg: null, rate: null, T: null }; const HAND = [0.5, 'Right. It counts for half, the values having been set by hand.'], anthemOpts = () => ({ kinds: !/\bkinds\s*=\s*off\b/.test(String(it.anthem)), lister: !/\blister\s*=\s*off\b/.test(String(it.anthem)), vector: /\bvector\b/.test(String(it.anthem)), frame: /\bframe\s*=\s*compass\b/.test(String(it.anthem)) ? 'compass' : '', sparse: /\bsparse\s*=\s*line\b/.test(String(it.anthem)) ? 'line' : '', digits: !/\bdigits\s*=\s*off\b/.test(String(it.anthem)) });
+      if (it.anthem && it.door && f.setExpected) { RD = doorDiagram(it, tau => { f.setExpected(tau); f.setHandicap(RD && RD.edited() ? HAND : null); }); el.append(RD.el); }
+      if (it.anthem && it.rate && f.setExpected) { RD = rateDiagram(it, (chg, rate, T) => { cur = { chg, rate, T }; f.setExpected(chg); f.setHandicap(RD && RD.edited() ? HAND : null); }); el.append(RD.el); if (it.rate.over) el.append($('div', 'ratecap', 'First the change that the diagram reveals:')); }
+      if (it.anthem && it.givens && it.givens.length) { const gv = $('div', 'angivens'); it.givens.forEach(g => { const q = Core.parseQ(g); if (!q) return; gv.append(anthemField(null, [], [], { frozen: true, preset: g, vector: !!(q.vec || q.ax != null), frame: /\bframe\s*=\s*compass\b/.test(String(it.anthem)) ? 'compass' : '', kinds: !/\bkinds\s*=\s*off\b/.test(String(it.anthem)), sparse: /\bsparse\s*=\s*line\b/.test(String(it.anthem)) ? 'line' : '' }).el); }); el.append(gv); }
+      const line = $('div', 'answerline'); if (f.own) line.append(f.el); else line.append(f.el, go); el.append(line);
       let logged = false;
-      const submit = () => { const r = f.check(); if (!r || r.invalid) return; if (r.ok || !r.near) { f.settle(r.ok); go.remove(); } if (!logged) { logged = true; done({ ok: r.ok, answer: f.value(), open: !r.ok && r.near }); } else if (r.ok || !r.near) done({ resolved: true, ok: r.ok }); };
-      go.onclick = submit; f.input.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+      const stage2 = () => { RD.lock(); const box = $('div', 'ratestage'), gv = $('div', 'angivens'); box.append($('div', 'ratecap', 'Then the scale step: the change over the time.'));
+        [cur.chg, Core.fmtQ(cur.T)].forEach(g => { const q = Core.parseQ(g); if (q) gv.append(anthemField(null, [], [], Object.assign(anthemOpts(), { frozen: true, preset: g, vector: !!(q.vec || q.ax != null) })).el); });
+        f2 = anthemField(cur.rate, [], [], anthemOpts()); if (RD.edited()) f2.setHandicap(HAND); const l2 = $('div', 'answerline'); l2.append(f2.el); box.append(gv, l2); el.append(box);
+        const sub2 = () => { const r = f2.check(); if (!r || r.invalid) return; f2.settle(r.ok); if (!logged) { logged = true; done({ ok: r.ok, answer: f2.value(), flaw: r.flaw || 0 }); } };
+        f2.onSubmit(sub2); f2.input.addEventListener('keydown', e => { if (e.key === 'Enter') sub2(); }); f2.input.focus(); };
+      const submit = () => { const r = f.check(); if (!r || r.invalid) return;
+        if (RD && it.rate && it.rate.over) { f.settle(r.ok); if (r.ok) stage2(); else if (!logged) { logged = true; RD.lock(); done({ ok: false, answer: f.value() }); } return; }
+        if (r.ok || !r.near) { f.settle(r.ok); go.remove(); if (RD) RD.lock(); } if (!logged) { logged = true; done({ ok: r.ok, answer: f.value(), open: !r.ok && r.near, flaw: r.flaw || 0 }); } else if (r.ok || !r.near) done({ resolved: true, ok: r.ok }); };
+      go.onclick = submit; if (f.own) f.onSubmit(submit); f.input.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
       return { el, focus: () => f.input.focus() };
     },
     // staged: one problem, answered in a box, with a guide component between the two ("| guide I ∝ m ℓ^2 ; m=0.5 ; ℓ=0.5").
@@ -6174,8 +6625,17 @@ if (typeof document !== 'undefined') (() => {
       if (e.built) return; e.built = true;
       const stdRow = () => { const codes = []; for (let a = n; a; a = isLeaf(n) ? a.parent : null) (a.standards || []).forEach(c => { if (!codes.includes(c)) codes.push(c); }); if (!codes.length) return null; const l = $('div', 'links', '<span class="quiet">Standards</span>'), cat = typeof STANDARDS !== 'undefined' ? STANDARDS : {}; codes.forEach(c => { const d = $('details', 'std', '<summary class="chip">' + esc(c) + '</summary><div class="quiet">' + (cat[c] ? esc(cat[c][1]) + ' <i>' + esc(cat[c][0]) + '</i>' : 'Not in the catalog.') + '</div>'); l.append(d); }); return l; };
       if (isLeaf(n)) {
-        e.body.innerHTML = biteHtml(n);
+        e.body.innerHTML = n.bite ? biteHtml(n) : '';
         String(n.figure || '').split(/\s*;;\s*/).filter(Boolean).forEach(f => { const fig = makeFigure(f); if (fig) e.body.append(fig.el); });
+        // A leaf written in parts shows them one at a time, under a row of their titles (the reform of Dec 2: one level of the tree
+        // became the pages of a leaf). "parts: quiet" keeps them out of the exposition; they still serve "See the exposition".
+        const parts = (n.parts || []).filter(p => p.bite || p.figure);
+        if (parts.length && n.partsMode !== 'quiet') { const box = $('div', 'parts'), bar = $('div', 'partbar'), pg = $('div', 'partpage'), made = [], chips = []; bar.setAttribute('role', 'tablist');
+          const show = i => { chips.forEach((c, k) => { c.setAttribute('aria-selected', String(k === i)); c.tabIndex = k === i ? 0 : -1; });
+            if (!made[i]) { const p = parts[i], d = $('div', 'partbody'); d.innerHTML = (p.can ? '<p class="partcan">' + rich(p.can) + '</p>' : '') + (p.bite ? biteHtml(p) : ''); String(p.figure || '').split(/\s*;;\s*/).filter(Boolean).forEach(f => { const fig = makeFigure(f); if (fig) d.append(fig.el); }); made[i] = d; }
+            pg.replaceChildren(made[i]); ui.part = ui.part || {}; ui.part[n.id] = i; };
+          parts.forEach((p, i) => { const c = btn('partchip', '<span class="partn">' + (i + 1) + '</span>' + esc(p.title)); c.setAttribute('role', 'tab'); c.onclick = () => show(i); c.onkeydown = ev => { const d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0; if (!d) return; ev.preventDefault(); const k = (i + d + parts.length) % parts.length; show(k); chips[k].focus(); }; chips.push(c); bar.append(c); });
+          box.append(bar, pg); e.body.append(box); show(Math.min(parts.length - 1, (ui.part && ui.part[n.id]) || 0)); }
         const foot = $('div', 'bitefoot');
         { const l = stdRow(); if (l) foot.append(l); }
         if (n.links.length) { const l = $('div', 'links', '<span class="quiet">Related</span>'); n.links.forEach(id => { const t = course.nodes[id]; if (!t) return; const c = btn('chip link', esc(t.title)); c.style.setProperty('--h', t.hue); c.onclick = () => focusOn(id); l.append(c); }); foot.append(l); }
@@ -6330,7 +6790,7 @@ if (typeof document !== 'undefined') (() => {
           if (settled) return; settled = true;
           if (inst.why) after.append($('p', 'why', rich(inst.why)));
           const tools = $('div', 'qtools');
-          if (lastOk === false && item.node.bite) tools.append($('details', 'seebite', '<summary>See the exposition</summary>' + biteHtml(item.node)));
+          { const src = item.part && item.part.bite ? item.part : item.node; if (lastOk === false && src.bite) tools.append($('details', 'seebite', '<summary>See the exposition</summary>' + biteHtml(src))); }
           if (Core.rerollable(item)) { const again = btn('linkbtn', /\||\.\./.test(item.seedLines.join('') + item.prompt) || item.kind === 'ladder' ? 'New numbers' : 'Reword question'); again.onclick = () => { addBlock(item, { t, block }, true).focus(); paintTally(); }; tools.append(again); }
           if (tools.childNodes.length) after.append(tools);
           const nextBlock = block.nextElementSibling;
@@ -6341,7 +6801,7 @@ if (typeof document !== 'undefined') (() => {
           if (res.resolved) { if (res.ok) { after.replaceChildren($('div', 'verdict ok', 'There it is')); block.classList.add('late'); } finishItem(); return; }
           const touched = new Set();
           (res.credits || []).forEach(c => progress.attempt(c.item, c.node, c.ok, c.answer).forEach(x => touched.add(x)));
-          progress.attempt(item.id, item.node.id, res.ok, res.answer, !!(slot && slot.retry) || !!res.assisted, res.green).forEach(x => touched.add(x));
+          progress.attempt(item.id, item.node.id, res.ok, res.answer, !!(slot && slot.retry) || !!res.assisted, res.green, res.flaw).forEach(x => touched.add(x));
           lastOk = res.ok; t.ok = res.ok; save(); paintTally(); refresh([...touched]); block.classList.add(res.ok ? 'ok' : 'no');
           const vd = $('div', 'verdict ' + (res.ok ? 'ok' : 'no'), res.ok ? WORD.ok : WORD.no); after.replaceChildren(vd);
           // A miss can be tried again in place: the same question with the same numbers. The miss stays in the record.
@@ -6488,7 +6948,7 @@ if (typeof document !== 'undefined') (() => {
           const f1 = x => (Math.round(x * 100) / 100).toFixed(2), GC = Core.makeProgress(course, null).GREEN_CREDIT, CAP = 2;
           const head = ['Student', 'Attempts', 'Right', 'Black credit', 'Green credit', 'Credit', 'Leaves mastered, start', 'Leaves mastered, end', 'Mastery in leaves, start', 'Mastery in leaves, end', 'Mastery delta', 'Credit progress delta'];
           const rows = d.students.map(s => { const win = s.log.filter(e => inWin(e) && inScope(e.n)), per = {}; let black = 0, green = 0;
-            win.forEach(e => { if (!e.ok) return; const g = e.g != null ? Math.min(1, Math.max(0, +e.g)) : e.w ? 1 - Math.min(1, +e.w) : 0, k = e.r ? 0.5 : 1, room = Math.max(0, CAP - (per[e.i] || 0)), b = Math.min(room, k * (1 - g)), gr = Math.min(room - b, k * g * GC); per[e.i] = (per[e.i] || 0) + b + gr; black += b; green += gr; });
+            win.forEach(e => { if (!e.ok) return; const g = e.g != null ? Math.min(1, Math.max(0, +e.g)) : e.w ? 1 - Math.min(1, +e.w) : 0, k = (e.r ? 0.5 : 1) * (e.f ? 1 - Math.min(0.5, +e.f) : 1), room = Math.max(0, CAP - (per[e.i] || 0)), b = Math.min(room, k * (1 - g)), gr = Math.min(room - b, k * g * GC); per[e.i] = (per[e.i] || 0) + b + gr; black += b; green += gr; });
             const a0 = state(s.log, t0), a1 = state(s.log, t1), c0 = state(s.log, t0, 'credit'), c1 = state(s.log, t1, 'credit');
             return [s.name, win.length, win.filter(e => e.ok).length, f1(black), f1(green), f1(black + green), a0.solid, a1.solid, f1(a0.fill), f1(a1.fill), f1(a1.fill - a0.fill), f1(c1.fill - c0.fill)]; });
           const tab = $('table', 'tmtab', '<tr>' + head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr>' + rows.map(r => '<tr>' + r.map(x => '<td>' + esc(String(x)) + '</td>').join('') + '</tr>').join(''));

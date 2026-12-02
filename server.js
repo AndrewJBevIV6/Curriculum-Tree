@@ -51,7 +51,7 @@ const logFile = sid => path.join(DATA, 'logs', sid + '.jsonl'), stateFile = sid 
 const entryKey = e => [e.t, e.i || '', e.k || '', e.n || ''].join('|');
 const readLog = sid => { try { return fs.readFileSync(logFile(sid), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)); } catch (e) { return []; } };
 const readState = sid => { try { return JSON.parse(fs.readFileSync(stateFile(sid), 'utf8')); } catch (e) { return { flags: {}, seen: {} }; } };
-const clean = e => { const o = { t: +e.t || Date.now(), n: String(e.n || '').slice(0, 120) }; if (e.k) { o.k = e.k === 'reset' ? 'reset' : 'rust'; if (o.k === 'rust') o.a = e.a === 2 ? 2 : 1; } else { o.i = String(e.i || '').slice(0, 140); o.ok = e.ok ? 1 : 0; o.a = String(e.a == null ? '' : e.a).slice(0, 80); if (e.r) o.r = 1; if (+e.w > 0 && +e.w < 1) o.w = Math.round(+e.w * 100) / 100; if (+e.g > 0) o.g = Math.round(Math.min(1, +e.g) * 100) / 100; } return o; };
+const clean = e => { const o = { t: +e.t || Date.now(), n: String(e.n || '').slice(0, 120) }; if (e.k) { o.k = e.k === 'reset' ? 'reset' : 'rust'; if (o.k === 'rust') o.a = e.a === 2 ? 2 : 1; } else { o.i = String(e.i || '').slice(0, 140); o.ok = e.ok ? 1 : 0; o.a = String(e.a == null ? '' : e.a).slice(0, 80); if (e.r) o.r = 1; if (+e.w > 0 && +e.w < 1) o.w = Math.round(+e.w * 100) / 100; if (+e.g > 0) o.g = Math.round(Math.min(1, +e.g) * 100) / 100; if (+e.f > 0) o.f = Math.round(Math.min(0.5, +e.f) * 100) / 100; } return o; };
 const appendLog = (sid, entries) => {
   const have = new Set(readLog(sid).map(entryKey)); const fresh = [];
   entries.slice(0, 5000).map(clean).forEach(e => { const k = entryKey(e); if (!have.has(k)) { have.add(k); fresh.push(e); } });
