@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
 <title>Curriculum Tree</title>
 <style>
 :root {
+  color-scheme: light only;
   /* Layout idea: one indented outline of cards; each unit owns a hue that fades with depth. */
   --bg: #f1f2f7; --paper: #ffffff; --ink: #1b1e2e; --muted: #5a607a; --line: #d6d9e6;
   --good: hsl(162 60% 30%); --notyet: hsl(36 90% 36%); --gold: hsl(44 95% 56%); --goldbg: hsl(44 95% 56% / .22);
@@ -15,7 +17,9 @@
   --fs-s: .84rem; --fs-m: 1rem; --fs-l: 1.3rem;
   --shadow: 0 1px 2px rgba(20, 24, 50, .08), 0 3px 10px rgba(20, 24, 50, .06);
 }
-@media (prefers-color-scheme: dark) {
+/* Dec 2: a dark browser setting no longer switches the theme. Many newer kernels are drawn for the light theme only, and their text
+   could not be read on the dark one. The dark variables are kept for :root[data-theme="dark"], which nothing sets at present. */
+@media not all {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --bg: #12141c; --paper: #1b1e2a; --ink: #e9ebf4; --muted: #a2a8c0; --line: #2d3145;
