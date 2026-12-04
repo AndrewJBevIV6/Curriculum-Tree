@@ -494,30 +494,34 @@ term: moment of inertia = I | extensive
   ? numeric #qgs7t: Scale the first quantity by the second: divide the displacement by the time it took, which gives the average velocity.
     seed: d = 6 m right | 8 m left | 12 m up | 9 m down
     seed: t = 2 s | 3 s | 4 s
-    given: d
-    given: t
-    anthem: quantity vector sparse=line
+    given: d :: Δx :: the displacement of the object
+    given: t :: Δt :: the time that the displacement took
+    symbol: v :: the average velocity of the object over that time
+    anthem: quantity vector sparse=line typed
     = d / t
   ? numeric #qqjex: Scale the first quantity by the second: multiply the acceleration by the inertia factor, which gives the net force.
     seed: a = 3 m/s^2 right | 2 m/s^2 left | 4 m/s^2 up | 5 m/s^2 down
     seed: m = 2 kg | 3 kg | 6 kg
-    given: a
-    given: m
-    anthem: quantity vector sparse=line
+    given: a :: the acceleration of the object
+    given: m :: the inertia factor of the object, here its mass
+    symbol: F :: the net force on the object
+    anthem: quantity vector sparse=line typed
     = m * a
   ? numeric #qqzx5: Scale the first quantity by the second: divide the tangential velocity by the radius, which gives the angular velocity.
     seed: v = 6 m/s | 8 m/s | 12 m/s
     seed: r = 2 m | 4 m | 0.5 m
-    given: v
-    given: r
-    anthem: quantity
+    given: v :: the tangential velocity of a point on the rim
+    given: r :: the radius of the circle that the point moves on
+    symbol: ω :: the angular velocity of the wheel
+    anthem: quantity typed
     = v / r
   ? numeric #qh356: Scale the first quantity by the second: multiply the normal force by the coefficient of friction, which gives the size of the friction.
     seed: N = 20 N | 40 N | 50 N | 80 N
     seed: u = 0.2 | 0.25 | 0.5
-    given: N
-    given: u
-    anthem: quantity
+    given: N :: the normal force from the surface on the object
+    given: u :: μ :: the coefficient of friction between the two surfaces
+    symbol: f :: the size of the friction on the object
+    anthem: quantity typed
     = u * N
   ? numeric #qkb38: The diagram sets a cart's velocity before and after tail to tail and reveals the change between them. Write the change in velocity.
     seed: v1 = 2 m/s right | 4 m/s right | 6 m/s left | 3 m/s up
@@ -617,9 +621,11 @@ term: moment of inertia = I | extensive
     can: Add quantities that lie along one axis.
     bite: Quantities along the same axis are like terms, so they combine into one. Opposite directions work against each other: [3 m/s² down] + [1 m/s² up] = [2 m/s² down]. It is the same move as 3x − 1x = 2x, with the direction in the place of x.
   ? numeric #q66hb: What is [a = 3 m/s² down | 5 m/s² down | 8 m/s² down | 6 m/s² down] + [b = 1 m/s² up | 2 m/s² up | 4 m/s² up]?
+    anthem: quantity vector sparse=line
     = a + b -> m/s²
     why: Same axis, opposite ways, so the sizes subtract and the larger one keeps its direction: [= a + b -> m/s²].
   ? numeric #q9jv5: What is [p = 4 m right | 7 m right | 10 m right] + [q = 6 m left | 9 m left | 12 m left] + [r = 1 m right | 3 m right]?
+    anthem: quantity vector sparse=line
     = p + q + r -> m
     why: Collect the terms going right, then take off the one going left: [= p + r -> m] against [q].
 
@@ -661,9 +667,11 @@ term: moment of inertia = I | extensive
     bite: Forces on one object along one axis are like terms. A hanging block with [44 N up] of tension and [49 N down] of weight has a net force of [5 N down]. The relative slack in the tension is what lets it move downward.
     links: @ext.eqacc @table
   ? numeric #qvbdn: A hanging block feels a tension of [T = 44 N up | 30 N up | 90 N up] and a weight of [W = 49 N down | 39.2 N down | 98 N down]. What is the net force on it?
+    anthem: quantity vector sparse=line
     = T + W -> N
     why: [T] + [W] = [= T + W -> N].
   ? numeric #qnkm7: A [m = 5 kg | 4 kg | 10 kg] block hangs from a rope. Gravity pulls it with [= m * g -> N] and the tension in the rope is [= m * u - m * g -> N]. What is its acceleration?
+    anthem: quantity vector sparse=line
     = u -> m/s²
     why: Net force [= m * u -> N], shared over [m].
     seed: g = 9.8 m/s² down
@@ -674,6 +682,7 @@ term: moment of inertia = I | extensive
     bite: A factor with no direction of its own, such as a duration or a mass, changes the size of a directed quantity and leaves its direction alone. A velocity of [3 m/s down] held for [4 s] gives a displacement of [12 m down].
     links: @sf.time @sf.time
   ? numeric #qgxds: A velocity of [v = 3 m/s down | 4 m/s up | 6 m/s left] is held for [t = 4 s | 2 s | 5 s]. What displacement does that give?
+    anthem: quantity vector sparse=line
     = v * t -> m
     why: {[v] :: velocity} × {[t] :: duration}. The direction carries through.
 
@@ -770,8 +779,8 @@ term: moment of inertia = I | extensive
   ? numeric #qvj7x: An arc is exactly as long as the radius of its circle. What angle does it cover?
     or: {subtend:p arc({equal length(_) the.radius}) ?angle}
     or: How large is the angle when arc length over radius comes to exactly 1?
+    anthem: quantity
     = 1 rad
-    unit: rad | degrees | revolutions
     why: Arc over radius is 1, and that is what a radian is. Answered in radians there is nothing to work out, which is why it is the unit to reach for here.
 
   part: Radians and revolutions   @frame.ratio.rev
@@ -1015,7 +1024,7 @@ term: moment of inertia = I | extensive
     bite: A planet and its moon pull on each other with forces of equal size. The moon, with little mass, accelerates a great deal. The planet accelerates too, but only slightly. Both circle a common point, the barycenter, which sits close to the heavier body.
     links: @force.third @mass.com
   ? numeric #qzy23: The Earth has about [81] times the mass of the Moon, and each pulls the other with equal force. The Moon's acceleration is how many times the Earth's?
-    slider: factor powers 81
+    anthem: power 81
     = 81
     why: Equal force, so acceleration in inverse proportion to mass.
   ? reveal #qfxra: The Earth pulls the Moon exactly as hard as the Moon pulls the Earth. Why does it look as if only the Moon is being moved?
@@ -1782,8 +1791,13 @@ term: moment of inertia = I | extensive
     can: Find an object's mean square radius from its moment of inertia and mass.
     bite: Moment of inertia is a mass-weighted sum of square radius. Dividing it by the total mass turns it into a mass-weighted average, which is the mean square radius. It is to moment of inertia what center of mass is to the weighted sum of positions.
     links: @mass.com
-  ? numeric #q3tpp: A pulley has a moment of inertia of [I = 7440 g cm² | 5000 g cm² | 9600 g cm²] and a mass of [M = 42 g | 40 g | 50 g | 30 g]. What is its mean square radius?
-    anthem: quantity
+  ? numeric #q3tpp: A pulley has the moment of inertia and the mass given here. What is its mean square radius?
+    seed: I = 7440 g cm² | 5000 g cm² | 9600 g cm²
+    seed: M = 42 g | 40 g | 50 g | 30 g
+    given: I :: the moment of inertia of the pulley
+    given: M :: m :: the mass of the pulley
+    symbol: r² :: the mean square radius of the pulley
+    anthem: quantity typed
     = I / M -> cm²
     why: {[I] :: moment of inertia} ÷ {[M] :: mass}.
 
@@ -1884,6 +1898,7 @@ term: moment of inertia = I | extensive
     bite: Torque is extensive, so torques on one object combine. Those turning it the same way add. Those turning it opposite ways subtract, and the larger one decides the sense, clockwise or counterclockwise. A force pulling down on the right of the axis turns it clockwise. The same force on the left turns it counterclockwise.
     links: @ext.angular
   ? numeric #qvgtb: One rope gives a pulley [t1 = 30 000 g cm²/s² clockwise | 50 000 g cm²/s² clockwise | 24 000 g cm²/s² clockwise] and another gives [t2 = 20 000 g cm²/s² counterclockwise | 10 000 g cm²/s² counterclockwise | 15 000 g cm²/s² counterclockwise]. What is the net torque, with its direction?
+    anthem: quantity vector sparse=line frame=door axes=1
     = t1 + t2 -> g cm²/s²
     why: [t1] + [t2] = [= t1 + t2 -> g cm²/s²]. Opposite senses, so the sizes subtract, and the larger one decides the direction.
   ? choice #qztgu: Two ropes hang off opposite sides of a pulley and both pull downward. Their torques:
