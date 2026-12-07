@@ -163,7 +163,7 @@
 
 - Building a verb phrase   @bench.verb.phrase
   can: Put a verb in a tense, make it negative, and replace its objects with pronouns in the right order.
-  bite: A French verb phrase is put together from a few choices: who does it, which verb, in what tense, to what, to whom. Change one choice at a time and watch what moves. An object that becomes a pronoun jumps to the front of the verb; ne and pas close around the word that carries the tense; and avoir vu behaves like a verb in its own right, with its own present and imperfect.
+  bite: A French verb phrase is put together from a few choices: who does it, which verb, in what tense, to what, to whom. Change one choice at a time and watch what moves. An object that becomes a pronoun jumps to the front of the verb; ne and pas close around the word that carries the tense; and avoir vu behaves like a verb in its own right, with its own present and imperfect. A negative word such as rien, personne or jamais brings ne with it and sends pas away.
   figure: verbphrase
 
 ## Etymology   @bench.etymon
