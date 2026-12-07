@@ -158,6 +158,72 @@
   bite: A block rests on a table. A string runs from it over a pulley at the table's edge to a second block, which hangs. The hanging block's weight is what would move the system; friction under the table block is what resists; and everything that has to be set moving, the pulley's wheel included, shares in the inertia.
   figure: halfatwood
 
+## Row group   @bench.rows
+  can: Answer a group of quantity rows with one shared quantity editor.
+
+- Rows that share one anthem   @bench.rows.shared
+  can: Fill each row of a group through the one quantity editor that stands under them.
+  bite: A group of rows that each ask for a quantity has one quantity editor under it, as the ladder has. Click a row to choose where the editor writes.
+  ? row #qbrw1: How much moment of inertia does a [m = 50 g | 20 g | 4 g | 30 g] ring of mass have:
+    | at a radial size of [r = 5 cm | 3 cm | 7 cm | 10 cm]?     = m * r^2 -> g cm²
+    | at a radial size of [r2 = 2 cm | 4 cm | 6 cm]?     = m * r2^2 -> g cm²
+
+## Helper scripts   @bench.helper
+  can: Follow the helper through a sum, a power, and a chain of operations.
+
+- A sum   @bench.helper.sum
+  can: Add two like quantities part by part.
+  bite: Two like quantities add once both are written to the same power of ten.
+  ? numeric #qbhs1: A ring of [a = 6750 g cm² | 480 g cm²] and a ring of [b = 320 g cm² | 2500 g cm²] turn about one axis. What is their moment of inertia together?
+    anthem: quantity
+    = a + b -> g cm²
+
+- A power   @bench.helper.power
+  can: Take a rational power of a quantity part by part.
+  bite: A power acts on the mantissa, on the power of ten and on every unit power alike.
+  ? numeric #qbhp1: A pulley has a mean square radius of [q = 144 cm² | 225 cm² | 1440 cm²]. What is its radius of gyration?
+    anthem: quantity
+    = sqrt(q) -> cm
+
+- A chain   @bench.helper.chain
+  can: Carry a result through several operations, one at a time.
+  bite: The helper carries out the answer's own expression one operation at a time, and the quantity editor holds each result on the way.
+  ? numeric #qbhc1: What is the moment of inertia of a uniform solid disk of mass [M = 2 kg | 4 kg | 6 kg] and radius [R = 0.3 m | 0.5 m | 0.2 m]?
+    anthem: quantity
+    = M * R^2 / 2
+  ? numeric #qbhc2: A [m1 = 2 kg | 1 kg | 3 kg] mass moves at [v1 = 3 m/s | 5 m/s] and a [m2 = 6 kg | 3 kg] mass at [v2 = 1 m/s | 2 m/s]. What is the velocity of their center of mass?
+    anthem: quantity
+    = (m1 * v1 + m2 * v2) / (m1 + m2)
+
+- Edge cases   @bench.helper.edge
+  can: Follow the helper through a zero term, a reciprocal, and a given that is the answer.
+  bite: A zero term is an ordinary term; one over a quantity is its power −1; and an answer that is a given is read off.
+  ? numeric #qbhe1: A [m1 = 2 kg | 3 kg] mass sits at [x1 = 0 m] and a [m2 = 6 kg | 9 kg] mass at [x2 = 4 m | 8 m]. Where is their center of mass?
+    anthem: quantity
+    = (m1 * x1 + m2 * x2) / (m1 + m2)
+
+- A reciprocal   @bench.helper.recip
+  can: Take one over a quantity.
+  bite: One over a quantity is its power −1.
+  ? numeric #qbhe2: A wheel takes [T = 4 s | 5 s | 8 s] for each turn. How many turns does it make per second?
+    anthem: quantity
+    = 1 / T
+
+- A given as the answer   @bench.helper.given
+  can: Read the answer off a given.
+  bite: Sometimes the answer is one of the givens as it stands.
+  ? numeric #qbhe3: A [M = 12 kg | 8 kg] disk slides along at [v = 3 m/s | 2 m/s]. How fast is a point on its rim moving along with it?
+    anthem: quantity
+    = v
+
+- Power of a dimension   @bench.helper.dimpw
+  can: Say at what power of time a variable sits.
+  bite: The tile shows the dimension raised to the power that you turn it to.
+  ? row #qbhe4: What is the temporal order of:
+    slider: power [T] inverse -1..3
+    | force    = 2
+    | angle    = 0
+
 ## French verb phrase   @bench.verb
   can: Build a French verb phrase and say what each piece of it is doing.
 
