@@ -250,6 +250,54 @@
     ( ) after each sauna session
     ( ) for several sauna sessions
 
+### Where words come from   @fr.words.etymon
+    can: Follow a Latin or Greek word into its inherited and its borrowed descendants, in French and in English.
+
+- An etymology tree   @fr.words.etymon.tree
+  can: Tell a word handed down in speech from one borrowed back from the page, and see why French and English each keep both.
+  bite: A word can reach a language by two roads. One is handed down from mouth to mouth, and wears as it goes. The other is lifted later from writing, or from a neighboring language, and keeps the old shape. Each tree here starts from one Latin word and grows as you scroll, so that both roads can be followed to the pairs that French and English keep today.
+  figure: etymon regalem ;; etymon fragilem ;; etymon mansionem ;; etymon stellam ;; etymon evitare ;; etymon veritatem ;; etymon calidum ;; etymon calefacere ;; etymon auscultare ;; etymon videre ;; etymon pertinere ;; etymon vanum
+
+- When l melts into u   @fr.words.etymon.lu
+  can: Explain why cheval has the plural chevaux, and why French says au where Italian and Spanish say al.
+  bite: In Old French an l that stood before another consonant melted into the vowel u. That one change accounts for a good many oddities of the modern language: a plural that does not look like its singular, a contraction that does not look like its two words, and words whose Latin relatives in English still show the l.
+  figure: etymon caballum ;; etymon adillum ;; etymon alterum
+
+- Where é and the circumflex come from   @fr.words.etymon.es
+  can: Recover the lost s behind a French é or circumflex, and with it the English relative.
+  bite: In Old French an s before another consonant fell silent. It went on being written for centuries, and was at last dropped: at the head of a word the e before it took an accent, and elsewhere the vowel before it took a circumflex. English borrowed these words while the s was still there, so the English word often shows what the French accent hides.
+  figure: etymon scholam ;; etymon statum ;; etymon studium ;; etymon spatham ;; etymon forestem ;; etymon insulam ;; etymon festam ;; etymon bestiam
+
+- The Normans' c and w   @fr.words.etymon.norman
+  can: Explain why English has both catch and chase, cattle and chattel, war beside French guerre.
+  bite: The French that the Normans brought to England in 1066 was not the French of Paris. Normandy kept a hard c before a, and kept w, where Paris came to say ch and gu. English borrowed from the Normans first and from Paris later, and often kept both.
+  figure: etymon captiare ;; etymon capitalem ;; etymon castellum ;; etymon werra ;; etymon warand
+
+- One Latin word, two French ones   @fr.words.etymon.doublets
+  can: Pair a worn French word with its learned twin, and say which came down in speech.
+  bite: French often has the same Latin word twice. One came down from mouth to mouth and is worn short. The other was lifted from the page centuries later, close to its Latin shape, usually for a narrower or more learned sense.
+  figure: etymon causam ;; etymon frigidum ;; etymon directum ;; etymon navigare ;; etymon potionem ;; etymon hospitalem ;; etymon liberare ;; etymon legalem ;; etymon securum
+
+- Everyday words   @fr.words.etymon.daily
+  can: Follow some of the commonest French words back to Latin, and name the English words that share their roots.
+  bite: The commonest words are the most worn. These trees take a few of them back to their Latin shape, with the words French built on them along the way, and the English words that left the same line at different points.
+  figure: etymon diurnum ;; etymon annum ;; etymon appellare ;; etymon revenire ;; etymon habere ;; etymon esse ;; etymon manutenere ;; etymon wardon ;; etymon caput ;; etymon cantare ;; etymon gaudium
+
+- Borrowed endings   @fr.words.etymon.affix
+  can: Spot an English ending that came from French, and tell a borrowed word from a native word wearing a borrowed ending.
+  bite: English did not only borrow French words. It borrowed so many with the same endings that the endings came loose, and English began to set them on words of its own. Each tree here follows one ending in, and ends with a native English word that wears it.
+  figure: etymon implicare ;; etymon aticum ;; etymon mentum ;; etymon abilem ;; etymon issam ;; etymon cigare
+
+- False friends, and words off a label   @fr.words.etymon.friends
+  can: Say why a French word and its English look-alike came to mean different things.
+  bite: A borrowed word keeps its shape more easily than its sense. Each tree here follows one Latin word into a French word and an English one that still look alike and no longer mean alike, with the sense of each form written under it.
+  figure: etymon advertere ;; etymon impedire ;; etymon attendere ;; etymon intendere ;; etymon actualem ;; etymon librariam ;; etymon demandare ;; etymon praetendere ;; etymon monetam ;; etymon sensibilem ;; etymon locationem ;; etymon stuppam
+
+- Words from Greek   @fr.words.etymon.greek
+  can: Recognize a French word that was built from Greek on the page, and find its English twin.
+  bite: Greek words did not reach French by being spoken from one generation to the next. Scholars lifted them from books, often by way of Latin, and often long after antiquity. So the French and English forms tend to stay close to the Greek and to each other.
+  figure: etymon aisthetikos ;; etymon oneiros ;; etymon telephone ;; etymon kinema ;; etymon kilo ;; etymon ecclesiam ;; etymon parabolam ;; etymon presbyterum ;; etymon episcopum
+
 ## Sentences   @fr.sent
    can: Build short French sentences and say why each word stands where it does.
 
