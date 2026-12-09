@@ -101,7 +101,7 @@ term: moment of inertia = I | extensive
   can: Place the ten dynamic variables in one table and move between neighbors with a single factor.
   !! Source: Unit 1. The table has fifteen neighboring pairs. Each one is a
   !! ladder in @sf, and each topic here links to its ladders.
-  figure: table pair tile
+  figure: table pair tile ;; tablerel
   parts: quiet
 
   part: The ten variables   @table.vars
@@ -331,7 +331,7 @@ term: moment of inertia = I | extensive
   ? staged #qh2hk: An Atwood machine: a 3 kg block and a 1 kg block hang from one string over a light pulley. What is the acceleration of the blocks, in m/s²?
     = 4.9
     | guide F = W₁ − W₂ ; F := m a ; m := m₁ + m₂ ; W₁ := m₁ g ; W₂ := m₂ g ; m₁=3 kg ; m₂=1 kg ; g=9.8 m/s² ; ask=a ; share=atwood ; box:₁=Heavy block ; box:₂=Light block ; box:=Both, as one system ; say:F=net force on the two blocks as one system ; say:m=mass of the two blocks together ; say:a=acceleration that both blocks share ; madrigal
-  ? staged #qhdjp: The same machine. What is the tension in the string, in N? (Its guide needs the acceleration from the guide before it.)
+  ? staged #qhdjp: An Atwood machine: a 3 kg block and a 1 kg block hang from one string over a light pulley. What is the tension in the string, in N? (Its guide needs the acceleration of the blocks, from the guide before it.)
     paper: An Atwood machine: a 3 kg block and a 1 kg block hang from one string over a light pulley. What is the tension in the string, in N?
     = 14.7
     | guide F₂ = T − W₂ ; F₂ := m₂ a ; W₂ := m₂ g ; m₂=1 kg ; g=9.8 m/s² ; ask=T ; share=atwood ; uses=a ; box:₂=Light block ; box:=Both, as one system ; say:F₂=net force on the light block ; say:a=acceleration that both blocks share, found by the guide above ; madrigal
@@ -473,15 +473,15 @@ term: moment of inertia = I | extensive
 - Simple rate exercise   @draft.rate
   can: Find a rate from two values of a vector quantity and the time between them.
   bite: Two values of a vector quantity are set tail to tail, and the vector from the head of the first to the head of the second is the change. The rate is that change scaled by one over the time it took. The diagram that lines the vectors up and reveals the difference, and the scale exercise with its two frozen anthems, are planned and not built yet; the questions below are placeholders that use the vector anthem as it stands.
-  ? numeric #qgzjt: A cart's velocity goes from 2 m/s to the right to 8 m/s to the right in 3 s. What is its acceleration?
+  ? numeric #qgzjt: A cart's velocity goes from [v0 = 2 m/s right | 5 m/s right] to [v1 = 8 m/s right | 11 m/s right | 14 m/s right] in [t = 3 s | 1.5 s]. What is its acceleration?
     anthem: quantity vector sparse=line
-    = 2 m/s^2 right
+    = (v1 - v0) / t -> m/s²
   ? numeric #qw72j: A puck's velocity goes from 4 m/s to the right to 2 m/s upward in 2 s. What is its acceleration?
     anthem: quantity vector sparse=line
     = 2 m/s^2 left, 1 m/s^2 up
-  ? numeric #q37kb: A ball's momentum goes from 6 kg m/s to the right to 6 kg m/s to the left in 0.5 s. What net force acts on it, taken as steady?
+  ? numeric #q37kb: A ball's momentum goes from [p0 = 6 kg m/s right | 4 kg m/s right | 3 kg m/s right] to [p1 = 6 kg m/s left | 4 kg m/s left | 2 kg m/s left] in [t = 0.5 s | 0.25 s | 1 s]. What net force acts on it, taken as steady?
     anthem: quantity vector sparse=line
-    = 24 N left
+    = (p1 - p0) / t -> N
   ? numeric #qgs7t: Scale the first quantity by the second: divide the displacement by the time it took, which gives the average velocity.
     seed: d = 6 m right | 8 m left | 12 m up | 9 m down
     seed: t = 2 s | 3 s | 4 s
@@ -1038,6 +1038,14 @@ term: moment of inertia = I | extensive
   bite: A block rests on a table. A string runs from it over a pulley at the table's edge to a second block, which hangs. The hanging block's weight is what would move the system; friction under the table block is what resists; and everything that has to be set moving, the pulley's wheel included, shares in the inertia.
   figure: halfatwood
 
+- One mass at a time   @ext.freebody
+  can: List what acts on one mass of a system, and set up the sum of its forces on each axis.
+  bite: A free-body diagram is about one mass. Everything else in the picture is either something that acts on it or something that does not. Only the Earth acts without touching. Each thing that acts brings a force, and a surface can bring two: one out of the surface and one along it. Their sum on each axis is the mass times its acceleration on that axis. On an incline the axes are tilted with the surface, and the weight then has a part on each.
+  figure: freebody incline
+  ? freebody #qfb01: table
+  ? freebody #qfb02: stack
+  ? freebody #qfb03: incline
+
 ## Fundamental forces   @force
    can: Name the four forces, calculate with the two universal ones, and read the third law off their form.
    !! Source: Unit 4. Forces here are in newtons where a constant is quoted
@@ -1181,23 +1189,27 @@ term: moment of inertia = I | extensive
   part: A full calculation   @force.calc.full
     can: Calculate a gravitational or electrostatic force from the law.
     bite: A full calculation puts the amounts and the separation into the law and carries the units along, including the units of the constant. G is 6.67 × 10⁻¹¹ N m²/kg². k is 8.99 × 10⁹ N m²/C². The kg² or C² and the m² cancel and newtons are left.
-  ? numeric #q6wgv: Two [1000 kg] masses sit [1 m] apart. What gravitational force does each feel? Use G = 6.67 × 10⁻¹¹ N m²/kg².
+  ? numeric #q6wgv: Two [m = 1000 kg | 100 kg | 10000 kg] masses sit [r = 1 m | 10 m | 0.1 m] apart. What gravitational force does each feel? Use G = 6.67 × 10⁻¹¹ N m²/kg².
+    seed: G = 6.67e-11 N m²/kg²
     anthem: quantity derived
-    = 6.67e-5 N
-    why: G × {[1000 kg]} × {[1000 kg]} ÷ {[1 m]}². A million times G.
-  ? numeric #qmwbb: Charges of [2 × 10⁻⁶ C] and [3 × 10⁻⁶ C] sit [0.3 m] apart. What force does each feel? Use k = 8.99 × 10⁹ N m²/C².
+    = G * m * m / r^2 -> N
+    why: G × {[m]} × {[m]} ÷ {[r]}². With powers of ten for the masses and the separation, only G's power of ten moves.
+  ? numeric #qmwbb: Charges of [q1 = 2 × 10⁻⁶ C | 4 × 10⁻⁶ C | 1 × 10⁻⁶ C] and [q2 = 3 × 10⁻⁶ C | 2 × 10⁻⁶ C | 5 × 10⁻⁶ C] sit [r = 0.3 m | 0.1 m | 0.2 m] apart. What force does each feel? Use k = 8.99 × 10⁹ N m²/C².
+    seed: k = 8.99e9 N m²/C²
     anthem: quantity derived
-    = 0.599 N
-    why: k × {6 × 10⁻¹² C²} ÷ {0.09 m²}.
+    = k * q1 * q2 / r^2 -> N
+    why: k × {[= q1 * q2 -> C²]} ÷ {[= r^2 -> m²]}.
 
   part: Surface gravity from the law   @force.calc.g
     can: Find the acceleration of free fall from a planet's mass and radius.
     bite: If the gravitation law is divided through by the mass of the falling object, that mass is gone. What is left is an acceleration that depends only on the planet: G times the planet's mass over its radius squared. The falling object's own mass was never needed.
     links: @ext.eqacc @table
-  ? numeric #qtrr9: The Earth has a mass of [5.97 × 10²⁴ kg] and a radius of [6.37 × 10⁶ m]. What acceleration does its gravity give an object at the surface? Use G = 6.67 × 10⁻¹¹ N m²/kg².
+  ? numeric #qtrr9: Take [body], with a mass of [M] and a radius of [R]. What acceleration does its gravity give an object at the surface? Use G = 6.67 × 10⁻¹¹ N m²/kg².
+    seed: (body; M; R) = (the Earth; 5.97 × 10²⁴ kg; 6.37 × 10⁶ m) *3 | (the Moon; 7.35 × 10²² kg; 1.74 × 10⁶ m) | (Mars; 6.42 × 10²³ kg; 3.39 × 10⁶ m)
+    seed: G = 6.67e-11 N m²/kg²
     anthem: quantity
-    = 9.81 m/s²
-    why: G × {[5.97 × 10²⁴ kg]} ÷ {[6.37 × 10⁶ m]}². N/kg is the same as m/s².
+    = G * M / R^2 -> m/s²
+    why: G × {[M]} ÷ {[R]}². N/kg is the same as m/s².
   ? choice #qtxnw: To find the acceleration of an object falling at the Earth's surface from the law of gravitation, which of these is not needed?
     (x) the mass of the falling object
     ( ) the mass of the Earth
@@ -1249,10 +1261,11 @@ term: moment of inertia = I | extensive
   part: The elementary charge   @force.const.e
     can: Say what the elementary charge is and how the coulomb relates to it.
     bite: Charge comes in indivisible steps. The smallest is the elementary charge, the size of the charge on one proton or one electron: 1.60 × 10⁻¹⁹ C. The coulomb is simply a very large number of these, about 6.24 × 10¹⁸.
-  ? numeric #q6f58: How much charge do [5 × 10¹⁸] protons carry? The elementary charge is 1.60 × 10⁻¹⁹ C.
+  ? numeric #q6f58: How much charge do [n = 5 × 10¹⁸ | 2 × 10¹⁸ | 1 × 10¹⁹ | 2.5 × 10¹⁸] protons carry? The elementary charge is 1.60 × 10⁻¹⁹ C.
+    seed: e = 1.60e-19 C
     anthem: quantity
-    = 0.8 C
-    why: {[5 × 10¹⁸]} × {1.60 × 10⁻¹⁹ C}.
+    = n * e -> C
+    why: {[n]} × {1.60 × 10⁻¹⁹ C}.
   ? choice #qvrn5: Which of these charges is impossible for an isolated object?
     (x) half an elementary charge
     ( ) one elementary charge
@@ -1653,16 +1666,16 @@ term: moment of inertia = I | extensive
     can: Tell the factor between the components of one vector from the factor between two different quantities.
     bite: The pair ⟨3 m/s, −10 m/s⟩ and ⟨0.6 m, −2 m⟩ holds two different factors. Between the two components of the velocity it is 3 over −10, which is −0.3: a pure number that says which way the velocity points. Between the velocity and the displacement it is 5 s⁻¹, which has a unit. The displacement's components are also in the ratio −0.3, because scaling a vector by a duration does not turn it.
     figure: components 3 m/s right, 10 m/s down
-  ? numeric #q6hf6: What is the scale factor between the components of the velocity [⟨3 m/s, −10 m/s⟩]?
+  ? numeric #q6hf6: What is the scale factor between the components of the velocity ⟨[vx = 3 m/s | 6 m/s | 1.5 m/s], [vy = −10 m/s | −20 m/s | −5 m/s]⟩?
     anthem: quantity
-    = −0.3
-    ~ −3.33 :: Correct, with the components taken in the other order.
-    why: 3 m/s over −10 m/s. The units cancel.
-  ? numeric #qbazd: What is the scale factor between the components of the displacement [⟨0.6 m, −2 m⟩]?
+    = vx / vy
+    ~ vy / vx :: Correct, with the components taken in the other order.
+    why: {[vx]} over {[vy]}. The units cancel.
+  ? numeric #qbazd: What is the scale factor between the components of the displacement ⟨[x = 0.6 m | 1.2 m | 0.3 m], [y = −2 m | −4 m | −1 m]⟩?
     anthem: quantity
-    = −0.3
-    ~ −3.33 :: Correct, with the components taken in the other order.
-    why: 0.6 m over −2 m. It matches the velocity's, as it must.
+    = x / y
+    ~ y / x :: Correct, with the components taken in the other order.
+    why: {[x]} over {[y]}. The units cancel here too, and a displacement made at a steady velocity has that velocity's factor.
   ? choice #qb65d: A velocity and the displacement it gives have the same ratio between their components. Why?
     (x) One duration multiplies both components, so the direction is unchanged.
     ( ) The two components always have the same size.
@@ -1700,10 +1713,10 @@ term: moment of inertia = I | extensive
     anthem: quantity
     = (m1 * x1 + m2 * x2) / (m1 + m2)
     why: {[= m1 * x1 + m2 * x2] :: weighted sum} ÷ {[= m1 + m2] :: total mass}. It sits nearer the heavier mass.
-  ? numeric #qfsyz: Masses of [1 kg], [2 kg] and [5 kg] sit at [0 m], [3 m] and [10 m]. Where is their center of mass?
+  ? numeric #qfsyz: Masses of [m1 = 1 kg], [m2 = 2 kg] and [m3 = 5 kg] sit at [x1 = 0 m], [x2 = 3 m | 7 m | 11 m] and [x3 = 10 m | 18 m | 26 m]. Where is their center of mass?
     anthem: quantity
-    = 7 m
-    why: Weighted sum 0 + 6 + 50 = 56 kg m, over 8 kg.
+    = (m1 * x1 + m2 * x2 + m3 * x3) / (m1 + m2 + m3)
+    why: Weighted sum {[= m1 * x1 + m2 * x2 + m3 * x3 -> kg m]}, over {[= m1 + m2 + m3 -> kg]}.
     vary: numbers
 
 - Center of mass and momentum   @mass.ensemble
@@ -1854,7 +1867,7 @@ term: moment of inertia = I | extensive
   ? staged #qbb38: A wheel has mass 6 kg and outer radius 0.4 m. Its radius of gyration is 0.8 of its outer radius. What is its moment of inertia, in kg m²?
     = 0.6144
     | guide I = m k^2 ; k := γ R ; m=6 kg ; R=0.4 m ; γ=0.8 ; ask=I ; share=wheel ; madrigal
-  ? staged #q73e3: The same wheel is turned by a torque of 1.536 N m. What is its angular acceleration, in rad/s²? (Its guide needs the moment of inertia from the guide before it.)
+  ? staged #q73e3: A wheel of mass 6 kg and outer radius 0.4 m has a radius of gyration 0.8 of its outer radius. It is turned by a torque of 1.536 N m. What is its angular acceleration, in rad/s²? (Its guide needs the moment of inertia from the guide before it.)
     paper: A wheel has mass 6 kg and outer radius 0.4 m, and its radius of gyration is 0.8 of its outer radius. It is turned by a torque of 1.536 N m. What is its angular acceleration, in rad/s²?
     = 2.5
     | guide τ = I α ; τ=1.536 kg m² rad/s² ; ask=α ; share=wheel ; uses=I ; madrigal
@@ -1875,6 +1888,30 @@ term: moment of inertia = I | extensive
     ( ) they tie
     ( ) it depends on the torque
     why: The disk has half the moment of inertia, so the same torque gives it twice the angular acceleration.
+
+- A given mass distribution   @mass.given
+  can: Turn a radius of gyration, given as a fraction of a radius of the body, into a moment of inertia, and use it.
+  bite: For a body of one shape, the radius of gyration k is a fixed fraction of any radius of that shape, whatever its size. Given that fraction and the radius it is taken from, I = m k² follows without knowing the shape's name. The radius need not be the outer one: for a body that rolls or unwinds on an axle, the axle's radius is the one that matters, and k can be more than it.
+  ? numeric #qgy01: The body shown has a mass of [m = 2.5 kg | 4 kg | 0.8 kg | 12 kg] and an [ref] of [R = 12 cm | 20 cm | 5 cm | 8 cm]. Its radius of gyration is [f] times its [ref]. What is its moment of inertia about its axis?
+    gyration: any
+    anthem: quantity
+    = m * (f * R)^2 -> kg m²
+  ? numeric #qgy02: The body shown has a mass of [m = 2 kg | 5 kg | 0.5 kg] and an [ref] of [R = 10 cm | 25 cm | 4 cm]. Its radius of gyration is [f] times its [ref]. A torque of [T = 0.6 N m | 1.5 N m | 0.08 N m] acts on it about its axis. What is its angular acceleration?
+    gyration: any
+    anthem: quantity
+    = T / (m * (f * R)^2) -> rad/s²
+  ? numeric #qgy03: The body shown has a mass of [m = 3 kg | 1.2 kg | 8 kg] and an [ref] of [R = 15 cm | 6 cm | 30 cm]. Its radius of gyration is [f] times its [ref]. It turns about its axis at [w = 20 rad/s | 45 rad/s | 6 rad/s]. What is its angular momentum?
+    gyration: any
+    anthem: quantity
+    = m * (f * R)^2 * w -> kg m²/s
+  ? numeric #qgy04: The body shown, of mass [m = 2 kg | 0.6 kg | 5 kg], rolls on its outer edge without slipping at [v = 3 m/s | 1.5 m/s | 4 m/s]. Its radius of gyration is [f] times its [ref]. What is its kinetic energy in all, of moving along and of turning?
+    gyration: outer
+    anthem: quantity
+    = 0.5 * m * v^2 * (1 + f^2) -> J
+  ? numeric #qgy05: The body shown hangs by a string wound on its axle, and is let go. Its radius of gyration is [f] times its [ref]. Where gravity gives [g = 9.8 m/s²], with what acceleration does it go down as the string unwinds?
+    gyration: contact
+    anthem: quantity
+    = g / (1 + f^2) -> m/s²
 
 - Torque over moment of inertia   @mass.alpha
   can: Find a rigid object's angular acceleration from the forces on it and its moment of inertia.

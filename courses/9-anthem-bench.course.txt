@@ -224,6 +224,68 @@
     | force    = 2
     | angle    = 0
 
+## Prime anthem   @bench.primes
+  can: Read a rational number as powers of primes.
+
+- A rational number as powers of primes   @bench.primes.box
+  can: Go between a rational number and its prime factorization, in both directions.
+  bite: Type a whole number or a fraction and its prime factorization shows on the tiles. Turn a tile and the number in the box follows. A prime larger than eleven has no tile of its own and waits in the leftover box.
+  figure: primes 360/77
+
+- A polynomial coefficient   @bench.primes.multi
+  can: Build a count of arrangements from a total count and its class counts.
+  bite: The number of different orders of a string of letters is the factorial of how many there are, over the factorial of how many are alike in each class. Turn a class count and the total follows; turn the total and the last class takes the difference. With two classes you are walking Pascal's triangle.
+  figure: multinomial 4 3
+
+- Factors and their multiplicities   @bench.primes.factors
+  can: Lay out every factor of an expression with its multiplicity.
+  bite: An expression that is all products and quotients is a list of factors, each with a multiplicity. The constant factor has its primes. Every other factor here is a variable times a number, plus a number: scroll the left part of a tile for the first number, the right part for the second, and the raised part for the multiplicity.
+  figure: factors 2b^3-14b^2+12b :: 2*b*(b-1)*(b-6) ;; factors 6x^2-24 :: 6*(x-2)*(x+2) ;; factors \frac{7b-14}{b^3-6b^2}\cdot 6c\cdot\frac{(c-1)^{-4}c^6(b+c)^{-3}}{b^{-8}(b^3+b^2c)^{-5}} :: 42*b^16*c^7*(b-2)*(b-6)^-1*(c-1)^-4*(b+c)^2
+
+## A given mass distribution   @bench.gyr
+  can: Work a rotation problem from a radius of gyration that is given as a fraction of another radius.
+
+- Radius of gyration as a fraction   @bench.gyr.use
+  can: Turn a radius of gyration, given as a fraction of a radius of the body, into a moment of inertia, and use it.
+  bite: Any body turning about an axis has a radius of gyration k: the radius at which all its mass, gathered into one thin hoop, would turn the same way. So I = m k². For a body of one shape, k is a fixed fraction of any radius of that shape, whatever its size.
+  ? numeric #qgy01: The body shown has a mass of [m = 2.5 kg | 4 kg | 0.8 kg | 12 kg] and an [ref] of [R = 12 cm | 20 cm | 5 cm | 8 cm]. Its radius of gyration is [f] times its [ref]. What is its moment of inertia about its axis?
+    gyration: any
+    anthem: quantity
+    = m * (f * R)^2 -> kg m²
+  ? numeric #qgy02: The body shown has a mass of [m = 2 kg | 5 kg | 0.5 kg] and an [ref] of [R = 10 cm | 25 cm | 4 cm]. Its radius of gyration is [f] times its [ref]. A torque of [T = 0.6 N m | 1.5 N m | 0.08 N m] acts on it about its axis. What is its angular acceleration?
+    gyration: any
+    anthem: quantity
+    = T / (m * (f * R)^2) -> rad/s²
+  ? numeric #qgy03: The body shown has a mass of [m = 3 kg | 1.2 kg | 8 kg] and an [ref] of [R = 15 cm | 6 cm | 30 cm]. Its radius of gyration is [f] times its [ref]. It turns about its axis at [w = 20 rad/s | 45 rad/s | 6 rad/s]. What is its angular momentum?
+    gyration: any
+    anthem: quantity
+    = m * (f * R)^2 * w -> kg m²/s
+  ? numeric #qgy04: The body shown, of mass [m = 2 kg | 0.6 kg | 5 kg], rolls on its outer edge without slipping at [v = 3 m/s | 1.5 m/s | 4 m/s]. Its radius of gyration is [f] times its [ref]. What is its kinetic energy in all, of moving along and of turning?
+    gyration: outer
+    anthem: quantity
+    = 0.5 * m * v^2 * (1 + f^2) -> J
+  ? numeric #qgy05: The body shown hangs by a string wound on its axle, and is let go. Its radius of gyration is [f] times its [ref]. Where gravity gives [g = 9.8 m/s²], with what acceleration does it go down as the string unwinds?
+    gyration: contact
+    anthem: quantity
+    = g / (1 + f^2) -> m/s²
+
+## Free-body diagram in focus   @bench.freebody
+  can: Take one mass out of a system and write the sum of the forces on it.
+
+- One mass at a time   @bench.freebody.focus
+  can: List what acts on one mass of a system, and set up the sum of its forces on each axis.
+  bite: A free-body diagram is about one mass. Everything else in the picture is either something that acts on it or something that does not. Only the Earth acts without touching. Each thing that acts brings a force, and a surface can bring two: one out of the surface and one along it. Their sum on each axis is the mass times its acceleration on that axis.
+  figure: freebody incline ;; freebody table ;; freebody stack
+  ? freebody #qfb00: incline
+
+## Relations of the variable table   @bench.tablerel
+  can: Take one step of the variable table in all its forms.
+
+- One step, every form   @bench.tablerel.build
+  can: Write the relation that one axis of the variable table makes, wherever in the table it is taken.
+  bite: The variable table has three axes: temporal order, frame and extensivity. A step along one axis is one relation, and it has the same shape wherever it is taken. Put an axis in focus and scroll the other two: with extensivity in focus the step from an intensive variable to its extensive partner reads p = m v, F = m a, L = I ω, τ = I α.
+  figure: tablerel
+
 ## French verb phrase   @bench.verb
   can: Build a French verb phrase and say what each piece of it is doing.
 
