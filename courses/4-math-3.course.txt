@@ -630,6 +630,11 @@
     = n * (n - 1) * (n - 2) / 6
     why: $\binom{n}{3}$.
 
+- Simplexes inside simplexes   @m3.simplex.lattice.nest
+  can: Read a polynomial coefficient as a walk through nested simplex numbers.
+  bite: The number of different orders of a string of letters is the factorial of how many there are, over the factorial of how many are alike in each class. Turn a class count and the total follows; turn the total and the last class takes the difference. With two classes you are walking Pascal's triangle. Each further class nests the dots one level deeper: a line of dots, a triangle of lines, a tetrahedron of triangles. Run the tabulation and the dots light up in the order the strings are listed.
+  figure: multinomial 4 3
+
 - Dice   @m3.simplex.lattice.dice
   can: Count the ways to roll a given total without listing them.
   bite: How many ways can 3 dice total 8? If one pip is taken off each die, each shows 0 to 5 and the total is 5, so that the question becomes one of spreading 5 pips over 3 dice, whose answers are the lattice points on a triangle, $\binom{5+2}{2} = 21$ of them. The general count for spreading $s$ pips over $d$ dice is $\binom{s+d-1}{d-1}$. It is exact as long as no die would need more than 5 extra pips. When some could, the arrangements in which a die overflows have to be subtracted.
